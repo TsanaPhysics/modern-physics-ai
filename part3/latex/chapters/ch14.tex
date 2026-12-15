@@ -57,7 +57,7 @@
 
 \subsection{เดินสุ่มตามโอกาส}
 
-ปี ค.ศ. 1953 เมโทรโพลิส (Nicholas Metropolis) และคณะเสนอวิธีสุ่มตำแหน่งให้หนาแน่นตาม $|\psi|^2$ โดยไม่ต้องรู้ค่าทุกจุด
+ปี ค.ศ. 1953 เมโทรโพลิส (Nicholas Metropolis) และคณะเสนอวิธีสุ่มตำแหน่งของโมเลกุลให้หนาแน่นตามโอกาส โดยไม่ต้องรู้ค่าทุกจุด ปี 1965 แมกมิลแลน (William McMillan) นำวิธีนี้มาใช้กับ $|\psi|^2$ ของฮีเลียมเหลว
 \begin{enumerate}[leftmargin=0.75in,itemsep=1pt]
 \item ยืนอยู่ที่ตำแหน่งหนึ่ง ลองก้าวสุ่มไปที่ใหม่
 \item คำนวณ $q=|\psi_{\text{ใหม่}}|^2/|\psi_{\text{เดิม}}|^2$
@@ -268,11 +268,7 @@ E_L=\frac1\psi\left(-\frac{\hbar^2}{2m}\nabla^2\psi+U\psi\right)\qquad \langle E
 
 \textbf{ข้อ 2}\quad ใช้แค่อัตราส่วนของ $|\psi|^2$ ตัวคูณจึงตัดกันหมด
 
-\textbf{ข้อ 3}\quad
-\[
-q=\frac{e^{-2(1.5)}}{e^{-2(1.0)}}=e^{-1.0}=0.37
-\]
-ก้าว 37\% ของครั้งที่ลอง ที่เหลืออยู่ที่เดิมและนับตำแหน่งเดิมซ้ำอีกหนึ่งครั้ง
+\textbf{ข้อ 3}\quad $q=e^{-2(1.5)}/e^{-2(1.0)}=e^{-1.0}=0.37$ ก้าว 37\% ของครั้งที่ลอง ที่เหลืออยู่ที่เดิมและนับตำแหน่งเดิมซ้ำอีกหนึ่งครั้ง
 
 \textbf{ข้อ 4}\quad 8 จิกะไบต์ และ 8 ล้านล้านล้านไบต์ ($8\times10^{18}$)
 
@@ -288,6 +284,8 @@ q=\frac{e^{-2(1.5)}}{e^{-2(1.0)}}=e^{-1.0}=0.37
 \section*{เอกสารอ้างอิง}
 \begin{refs}
 Carleo, G., \& Troyer, M. (2017). Solving the quantum many-body problem with artificial neural networks. \textit{Science, 355}(6325), 602--606. https://doi.org/10.1126/science.aag2302
+
+McMillan, W. L. (1965). Ground state of liquid He$^4$. \textit{Physical Review, 138}(2A), A442--A451. https://doi.org/10.1103/PhysRev.138.A442
 
 Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., \& Teller, E. (1953). Equation of state calculations by fast computing machines. \textit{The Journal of Chemical Physics, 21}(6), 1087--1092. https://doi.org/10.1063/1.1699114
 

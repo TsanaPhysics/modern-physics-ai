@@ -103,29 +103,29 @@ E_{\text{โฟตอน}}\approx E_g+\frac{h^2}{8R^2}\left(\frac1{m_e^*}+\frac1
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=0.88\linewidth,height=2.1in,axis lines=left,xlabel={รัศมีของจุด $R$ (nm)},ylabel={ความยาวคลื่น (nm)},xmin=1.6,xmax=5.2,ymin=390,ymax=740,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25}]
-\addplot[mpInk,line width=1.4pt,domain=1.65:5,samples=80] {1240/(1.74+3.728/x^2-0.2426/x)};
+\addplot[mpInk,line width=1.4pt,domain=1.65:5,samples=80] {1240/(1.74+3.726/x^2-0.27/x)};
 \addplot[mpRed,dashed,line width=1pt,domain=1.6:5.1] {712.6};
-\addplot[only marks,mark=*,mark size=3.6pt,cyan!70!blue] coordinates{(2,486.1)};
-\addplot[only marks,mark=*,mark size=3.6pt,yellow!70!green] coordinates{(2.5,553.6)};
-\addplot[only marks,mark=*,mark size=3.6pt,orange] coordinates{(3,598)};
-\addplot[only marks,mark=*,mark size=3.6pt,red] coordinates{(4,648.3)};
+\addplot[only marks,mark=*,mark size=3.6pt,cyan!70!blue] coordinates{(2,488.8)};
+\addplot[only marks,mark=*,mark size=3.6pt,yellow!70!green] coordinates{(2.5,556.4)};
+\addplot[only marks,mark=*,mark size=3.6pt,orange] coordinates{(3,600.7)};
+\addplot[only marks,mark=*,mark size=3.6pt,red] coordinates{(4,650.7)};
 \node[font=\small,mpRed,anchor=north east] at (axis cs:3.0,708){ผลึกก้อนใหญ่};
 \end{axis}
 \end{tikzpicture}
-\caption[สีของจุดควอนตัมขึ้นกับขนาด]{ความยาวคลื่นที่คำนวณจากสมการ (\ref{eq:brus}) สำหรับแคดเมียมซีลีไนด์ ยิ่งเล็กยิ่งไปทางน้ำเงิน ยิ่งใหญ่ยิ่งเข้าใกล้สีของผลึกก้อนใหญ่}
+\caption[สีของจุดควอนตัมขึ้นกับขนาด]{ความยาวคลื่นที่คำนวณจากสมการ (\ref{eq:brus}) สำหรับแคดเมียมซีลีไนด์ ยิ่งเล็กยิ่งไปทางน้ำเงิน ยิ่งใหญ่ยิ่งเข้าใกล้สีของผลึกก้อนใหญ่ จุดจริงไปทางแดงกว่าเส้นนี้}
 \label{fig:dots11}
 \end{figure}
 
 \begin{example}{ออกแบบสี}{ประยุกต์}
-แคดเมียมซีลีไนด์มี $E_g=1.74\unit{eV}$ มวลยังผลของอิเล็กตรอนและโฮลคือ 0.13 และ 0.45 เท่าของมวลอิเล็กตรอน และ $\varepsilon_r=10.6$ จงหาสีของจุดรัศมี 2.0 นาโนเมตร ให้ $e^2/4\pi\varepsilon_0=1.44\unit{eV\,nm}$
+แคดเมียมซีลีไนด์มี $E_g=1.74\unit{eV}$ มวลยังผลของอิเล็กตรอนและโฮลคือ 0.13 และ 0.45 เท่าของมวลอิเล็กตรอน และ $\varepsilon_r=9.6$ จงหาสีของจุดรัศมี 2.0 นาโนเมตร ให้ $e^2/4\pi\varepsilon_0=1.44\unit{eV\,nm}$
 
-\lead{พจน์ขัง} $\dfrac{0.376}{(2.0)^2}\left(\dfrac1{0.13}+\dfrac1{0.45}\right)=0.0940\times9.91=0.93\unit{eV}$
+\lead{พจน์ขัง} $\dfrac{0.376}{(2.0)^2}\left(\dfrac1{0.13}+\dfrac1{0.45}\right)=0.0940\times9.91=0.932\unit{eV}$
 
-\lead{พจน์ดึงดูด} $\dfrac{1.8(1.44)}{10.6(2.0)}=0.12\unit{eV}$
+\lead{พจน์ดึงดูด} $\dfrac{1.8(1.44)}{9.6(2.0)}=0.135\unit{eV}$
 
-\lead{รวม} $E=1.74+0.93-0.12=2.55\unit{eV}$ ได้ $\lambda=1240/2.55=486\unit{nm}$
+\lead{รวม} $E=1.74+0.932-0.135=2.537\unit{eV}$ ได้ $\lambda=1240/2.537=489\unit{nm}$
 
-\sense สีน้ำเงินอมเขียว ถ้าเพิ่มรัศมีเป็น 3.0 นาโนเมตรจะได้ 598 นาโนเมตรหรือสีส้ม แค่เพิ่มขนาดอีกหนึ่งนาโนเมตรก็เปลี่ยนสี สูตรนี้ใช้กำแพงแข็ง จึงให้พลังงานสูงเกินจริงสำหรับจุดที่เล็กมาก
+\sense สีน้ำเงินอมเขียว ถ้าเพิ่มรัศมีเป็น 3.0 นาโนเมตรจะได้ 601 นาโนเมตรหรือสีส้ม แค่เพิ่มขนาดอีกหนึ่งนาโนเมตรก็เปลี่ยนสี แนวโน้มถูก แต่ตัวเลขยังหยาบ สูตรนี้ใช้กำแพงแข็งจึงให้พลังงานสูงเกินจริง จุดจริงรัศมี 2.0 นาโนเมตรดูดกลืนแสงที่ราว 585 นาโนเมตร (Yu et al., 2003) ไม่ใช่ 489
 \end{example}
 
 \section{กำแพงที่คลื่นซึมได้}
@@ -195,7 +195,7 @@ E_n=\left(n+\tfrac12\right)\hbar\omega\qquad n=0,1,2,\ldots\label{eq:sho}
 \label{fig:sho}
 \end{figure}
 
-ขั้นที่ห่างเท่ากันนี้คือสิ่งที่แพลงก์สมมติไว้ตั้งแต่ปี 1900 อีก 26 ปีต่อมาจึงมีสมการที่อธิบายได้ ต่างกันตรง $\frac12$ ซึ่งเป็นพลังงานจุดศูนย์ มันทำให้ฮีเลียมเหลวไม่ยอมแข็งตัวที่ความดันปกติ ไม่ว่าจะเย็นแค่ไหน
+ขั้นที่ห่างเท่ากันนี้คือสิ่งที่แพลงก์สมมติไว้ตั้งแต่ปี 1900 อีก 26 ปีต่อมาจึงมีสมการที่อธิบายได้ ต่างกันตรง $\frac12$ ซึ่งเป็นพลังงานจุดศูนย์ เมื่อรวมกับแรงดึงดูดระหว่างอะตอมที่อ่อนมาก มันทำให้ฮีเลียมเหลวไม่ยอมแข็งตัวที่ความดันปกติ ไม่ว่าจะเย็นแค่ไหน
 
 \begin{example}{คาร์บอนมอนอกไซด์สั่น}{ประยุกต์}
 โมเลกุลคาร์บอนมอนอกไซด์ดูดกลืนแสงอินฟราเรด 4.67 ไมโครเมตรเมื่อขึ้นจาก $n=0$ ไป $n=1$ จงหา $\hbar\omega$ พลังงานจุดศูนย์ และตอบว่าที่อุณหภูมิห้องโมเลกุลส่วนใหญ่อยู่สถานะใด
@@ -311,7 +311,7 @@ E_1=\frac{0.376}{1836(1.0\times10^{-5})^2}=2.0\times10^6\unit{eV}
 \]
 พลังงานต่ำสุด 1.31 อิเล็กตรอนโวลต์ ขึ้นสองขั้นใช้ 5.25 อิเล็กตรอนโวลต์ ตรงกับแถว spring ในผลของโค้ด
 
-\textbf{ข้อ 10}\quad 554 นาโนเมตร เขียวอมเหลือง
+\textbf{ข้อ 10}\quad 556 นาโนเมตร เขียวอมเหลือง (จุดจริงขนาดนี้ดูดกลืนแสงที่ราว 610 นาโนเมตร เพราะสูตรให้พลังงานสูงเกินจริง)
 
 \textbf{ข้อ 11}\quad 3.8 จิกะอิเล็กตรอนโวลต์มากกว่า $mc^2=0.511\unit{MeV}$ หลายพันเท่า สูตร $p^2/2m$ ใช้ไม่ได้ ต้องใช้ $E\approx pc$
 \[
@@ -338,11 +338,13 @@ E=\frac{\hbar^2a}m=\frac\hbar2\sqrt{\frac km}=\frac12\hbar\omega
 
 \section*{เอกสารอ้างอิง}
 \begin{refs}
-Brus, L. E. (1984). Electron--electron and electron--hole interactions in small semiconductor crystallites. \textit{The Journal of Chemical Physics, 80}(9), 4403--4409. https://doi.org/10.1063/1.447218
+Brus, L. E. (1984). Electron--electron and electron--hole interactions in small semiconductor crystallites: The size dependence of the lowest excited electronic state. \textit{The Journal of Chemical Physics, 80}(9), 4403--4409. https://doi.org/10.1063/1.447218
 
-Murray, C. B., Norris, D. J., \& Bawendi, M. G. (1993). Synthesis and characterization of nearly monodisperse CdE semiconductor nanocrystallites. \textit{Journal of the American Chemical Society, 115}(19), 8706--8715. https://doi.org/10.1021/ja00072a025
+Murray, C. B., Norris, D. J., \& Bawendi, M. G. (1993). Synthesis and characterization of nearly monodisperse CdE (E = sulfur, selenium, tellurium) semiconductor nanocrystallites. \textit{Journal of the American Chemical Society, 115}(19), 8706--8715. https://doi.org/10.1021/ja00072a025
 
 The Royal Swedish Academy of Sciences. (2023). \textit{The Nobel Prize in Chemistry 2023}. https://www.nobelprize.org/prizes/chemistry/2023/
+
+Yu, W. W., Qu, L., Guo, W., \& Peng, X. (2003). Experimental determination of the extinction coefficient of CdTe, CdSe, and CdS nanocrystals. \textit{Chemistry of Materials, 15}(14), 2854--2860. https://doi.org/10.1021/cm034081k
 
 ชีวะ ทัศนา. (2557). \textit{ควอนตัมฟิสิกส์เบื้องต้น 1}. คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี.
 \end{refs}
