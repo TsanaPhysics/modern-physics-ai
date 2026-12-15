@@ -1,0 +1,5 @@
+typical miss (MeV)       count  formula  network     both
+trained on                1770     3.16     3.32     0.33
+hidden at random           435     2.83     3.10     0.38
+first measured after 2016   53     5.52     7.69     0.85
+heavy, Z >= 90             206     6.20     4.13     1.88

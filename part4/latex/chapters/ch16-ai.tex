@@ -1,0 +1,38 @@
+% ปัญญาประดิษฐ์ขั้นที่ 16 : ตอบเป็นช่วง และช่วงต้องตรงกับความจริง
+\section{ปัญญาประดิษฐ์ขั้นที่ 16 : ตอบพร้อมบอกว่ามั่นใจแค่ไหน}\label{sec:ai16}
+
+นักโบราณคดีไม่อยากได้แค่ “2,900 ปี” แต่อยากได้ “2,900 บวกลบเท่าไร” เครื่องก็ควรตอบแบบนั้น เราจึงให้มันมีช่องตอบสองช่อง ช่องแรกคืออายุ $\mu$ ช่องที่สองคือความกว้าง $\sigma$
+
+\lead{ฝึกให้ซื่อสัตย์} ใช้ความควรจะเป็นจากบทที่ 8 ถ้า $t$ คืออายุจริง ค่าสูญเสียคือ
+\[
+J=\ln\sigma+\frac{(t-\mu)^2}{2\sigma^2}
+\]
+ถ้าบอกช่วงแคบแล้วผิด พจน์หลังจะลงโทษหนัก ถ้าบอกช่วงกว้างไว้ก่อน พจน์แรกก็ลงโทษ ทางเดียวที่คุ้มคือบอกตามจริง
+
+\lead{ตรวจการสอบเทียบ} ถ้าเครื่องซื่อสัตย์ คำตอบจริงต้องอยู่ในช่วง $\mu\pm\sigma$ ราว 68 ครั้งใน 100 การตรวจแบบนี้เรียกว่า \textbf{การสอบเทียบ} (calibration)
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.85\linewidth,height=2.1in,axis lines=left,xlabel={อายุจริง (พันปี)},ylabel={อายุที่เครื่องตอบ (พันปี)},xmin=0,xmax=43,ymin=0,ymax=45,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25},legend style={draw=none,fill=none,font=\small,at={(0.02,1.0)},anchor=north west},legend cell align=left]
+\addplot[only marks,mark=*,mark size=1pt,mpBlue] table[x=t,y=m]{figures/age-clean.dat}; \addlegendentry{ตัวอย่างสะอาด}
+\addplot[only marks,mark=*,mark size=1pt,mpLight!90!black] table[x=t,y=m]{figures/age-dirty.dat}; \addlegendentry{มีคาร์บอนใหม่ปน 1\%}
+\addplot[mpGray,line width=.7pt,domain=0:42,samples=2,forget plot]{x};
+\end{axis}
+\end{tikzpicture}
+\caption[อายุที่เครื่องตอบเมื่อตัวอย่างปนเปื้อน]{เครื่องเดียวกัน ตัวอย่างสะอาดเกาะเส้นทแยง พอมีคาร์บอนใหม่ปนแค่ 1\% คำตอบของของเก่าจะน้อยเกินไปอย่างเป็นระบบ}
+\label{fig:age}
+\end{figure}
+
+\begin{tryit}{เครื่องหาอายุที่บอกบวกลบ}
+\texttt{answer} ให้คำตอบสองค่า ส่วน \texttt{J} คือค่าสูญเสียข้างบน ไฟล์เต็มชื่อ \mbox{\texttt{ch16-learn-age.ipynb}}
+
+\lstinputlisting[linerange={17-19,24-24}]{../code/ch16-learn-age.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch16-learn-age.txt}
+\end{tryit}
+
+คอลัมน์ \texttt{inside} ของตัวอย่างสะอาดอยู่แถว 68\% ทุกช่วงอายุ เครื่องยังเรียนรู้เองด้วยว่าของยิ่งเก่า ช่วงต้องยิ่งกว้าง
+
+คอลัมน์สุดท้ายคือเรื่องที่ต้องจำ ตัวอย่างที่ปนเปื้อนทำให้คำตอบจริงหลุดช่วงทั้งหมดเมื่อเกิน 20,000 ปี แต่เครื่องยังบอกบวกลบแคบเหมือนเดิม มันไม่รู้ว่ามีการปนเปื้อน เพราะไม่เคยเห็น \textbf{ช่วงความมั่นใจนับเฉพาะความไม่แน่นอนที่เครื่องรู้จัก สิ่งที่ไม่ได้ใส่ไว้ในการฝึก ไม่มีบวกลบเตือน}

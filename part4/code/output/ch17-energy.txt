@@ -1,0 +1,7 @@
+reaction                            energy out (MeV)  per nucleon
+U-235 + n -> Ba-141 + Kr-92 + 3n           173.3           0.73
+Ra-226 -> Rn-222 + He-4                      4.9           0.02
+H-2 + H-3 -> He-4 + n                       17.6           3.52
+H-2 + He-3 -> He-4 + H-1                    18.4           3.67
+Fe-56 + Fe-56 -> Te-112                    -43.6          -0.39
+Fe-56 -> Al-28 + Al-28                     -26.9          -0.48

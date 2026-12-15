@@ -1,0 +1,144 @@
+% ===== ปก =====
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\begin{tikzpicture}[x=1in,y=1in]
+  \useasboundingbox (0,0) rectangle (6,9);\clip (0,0) rectangle (6,9);
+  \shade[top color=mpNight!70!black,bottom color=mpBlue!80] (0,0) rectangle (6,9);
+  \pgfmathsetseed{11}
+  \foreach \i in {1,...,130}{\pgfmathsetmacro\sx{rnd*6}\pgfmathsetmacro\sy{1.9+rnd*7}\pgfmathsetmacro\sr{0.004+rnd*0.009}\fill[white,opacity=0.6] (\sx,\sy) circle[radius=\sr];}
+  % แผนที่นิวเคลียสจากข้อมูลวัดจริง
+  \begin{axis}[at={(.55in,1.05in)},anchor=south west,width=4.95in,height=3.75in,scale only axis,hide axis,xmin=0,xmax=162,ymin=0,ymax=112]
+  \addplot[only marks,mark=square*,mark size=.85pt,white,opacity=.72] table[x=n,y=z]{figures/chart.dat};
+  \addplot[only marks,mark=square*,mark size=.95pt,mpLight] table[x=n,y=z]{figures/chart-magic.dat};
+  \end{axis}
+\end{tikzpicture}}}
+{\raggedleft\color{white}\thaifont
+\vspace*{0.05in}
+{\fontsize{34}{44}\selectfont\bfseries ฟิสิกส์ยุคใหม่\par}
+{\fontsize{25}{36}\selectfont\bfseries กับปัญญาประดิษฐ์\par}
+\vspace{8pt}
+{\fontsize{15}{22}\selectfont เรียนนิวเคลียสด้วย Python และการเรียนรู้เชิงลึก\par}
+\vspace{8pt}
+{\fontsize{17}{24}\selectfont\bfseries\color{mpLight!75!white} ภาค 4 นิวเคลียสและโลกวันนี้\par}
+\vspace*{\fill}
+{\fontsize{17}{24}\selectfont\bfseries ชีวะ ทัศนา\par}
+\vspace{3pt}{\small ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569\par}}
+\clearpage
+% ===== ข้อมูลหนังสือ =====
+\thispagestyle{empty}
+\vspace*{\fill}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\small\raggedright
+\textbf{ฟิสิกส์ยุคใหม่กับปัญญาประดิษฐ์ ภาค 4 นิวเคลียสและโลกวันนี้}\\เรียนนิวเคลียสด้วย Python และการเรียนรู้เชิงลึก
+
+ชีวะ ทัศนา\\สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม\\คณะวิทยาศาสตร์และเทคโนโลยี\\มหาวิทยาลัยราชภัฏรำไพพรรณี
+
+ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569
+
+ปรับปรุงและเขียนใหม่จาก \textit{นิวเคลียร์ฟิสิกส์เบื้องต้น} (ชีวะ ทัศนา, 2557) บทที่ 18 และ 19 ปัญญาประดิษฐ์และโค้ดเขียนขึ้นใหม่ ภาพประกอบทั้งหมดวาดขึ้นใหม่สำหรับหนังสือเล่มนี้
+
+\textbf{สัญญาอนุญาต} © 2569 ชีวะ ทัศนา เนื้อหาและภาพใช้สัญญา CC BY-NC 4.0 คือแจกจ่ายและดัดแปลงได้เมื่ออ้างชื่อผู้เขียน และไม่ใช้เพื่อการค้า ส่วนโค้ดใช้สัญญา MIT
+
+\textbf{ไฟล์ประกอบ} {\footnotesize\url{\mediaurl}}
+
+\textbf{ภาพปก} นิวเคลียสทุกชนิดที่วัดมวลแล้ว หนึ่งจุดคือหนึ่งชนิด แกนนอนคือจำนวนนิวตรอน แกนตั้งคือจำนวนโปรตอน สีส้มคือชนิดที่มีเลขมหัศจรรย์
+\par}
+\clearpage
+{\hypersetup{linkcolor=mpInk}
+\tableofcontents
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญภาพ}{\linespread{1.12}\selectfont\listoffigures}
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญตาราง}\listoftables}
+\chapter*{อ่านหนังสือเล่มนี้อย่างไร}
+\addcontentsline{toc}{chapter}{อ่านหนังสือเล่มนี้อย่างไร}
+\markboth{อ่านหนังสือเล่มนี้อย่างไร}{}
+
+ภาคนี้มีห้าบท นับต่อจากภาค 3 ซึ่งจบที่บทที่ 14 บทที่ 15 เข้าไปดูว่าอะไรยึดนิวเคลียสไว้ บทที่ 16 ดูว่าเมื่อมันไม่นิ่งจะปล่อยอะไรออกมา และใช้บอกอายุได้อย่างไร บทที่ 17 อธิบายพลังงานจากการแตกและการรวม บทที่ 18 เปิดโทรศัพท์และเครื่องมือแพทย์ดูว่าฟิสิกส์ทั้งชุดอยู่ตรงไหน ส่วนบทที่ 19 ให้เครื่องหากฎจากข้อมูลจริง แล้วถามว่าจะเชื่อได้เมื่อไร
+
+ความรู้ที่ต้องมีคือพีชคณิต เลขยกกำลัง และลอการิทึมระดับมัธยมปลาย ถ้าไม่ได้อ่านภาคก่อน ขอให้จำสี่ข้อ มวลกับพลังงานแลกกันได้ตาม $E=mc^2$ แสงมาเป็นก้อนพลังงาน $hf$ อนุภาคที่ถูกขังมีพลังงานเป็นขั้น และคลื่นของอนุภาคทะลุกำแพงบางได้ ส่วนที่มาของสมการอยู่ท้ายบทและข้ามได้
+
+ทุกบทเดินตามลำดับเดียวกัน
+
+\begin{itemize}[leftmargin=0.75in,itemsep=2pt]
+\item \textbf{ทายก่อนอ่าน} ให้ตอบจริงก่อนพลิกหน้า การทายผิดแล้วรู้ว่าผิดตรงไหน ช่วยให้จำได้นานกว่าการอ่านผ่าน
+\item \textbf{ตัวอย่าง} มีสามระดับ คือแทนค่า วิเคราะห์ และประยุกต์ ทุกข้อปิดด้วย “สมเหตุผลไหม”
+\item \textbf{เข้าใจผิดบ่อย} รวมจุดที่คนส่วนใหญ่พลาด
+\item \textbf{ลองเอง} เป็นโค้ด Python สั้น ๆ ถ้าไม่เคยเขียน ให้อ่านภาคผนวกก่อน
+\item \textbf{สรุปหนึ่งหน้า} กลับไปตอบคำถามเปิดบท
+\end{itemize}
+
+\clearpage
+\section*{บันไดปัญญาประดิษฐ์ขั้นที่ 15 ถึง 19}
+
+สี่ขั้นแรกของภาคนี้เอาเครื่องออกไปทำงานจริง ขั้นสุดท้ายถามว่าจะเชื่อสิ่งที่มันพบได้เมื่อไร ถ้าสนใจเฉพาะฟิสิกส์ ข้ามหัวข้อท้ายบทที่ 15 ถึง 18 ได้ บทที่ 19 อ่านได้หลังจบบทที่ 15
+
+\medskip
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+ขั้น & โจทย์ฟิสิกส์ & แนวคิดของเครื่อง\\
+\midrule
+15 & ทำนายพลังงานยึดเหนี่ยว & ให้สูตรทำก่อน เครื่องเรียนส่วนที่เหลือ\\
+16 & หาอายุจากคาร์บอน-14 & ตอบเป็นช่วง และตรวจว่าช่วงซื่อสัตย์\\
+17 & คุมพลาสมาไม่ให้หนี & นโยบายที่ฝึกในแบบจำลอง\\
+18 & หาสูตรเซลล์สุริยะ & เลือกการทดลองถัดไป\\
+19 & หาเลขมหัศจรรย์ & สลับป้าย และทำนายสิ่งที่ยังไม่เห็น\\
+\bottomrule
+\end{tabular*}\par}
+
+\medskip
+บทที่ 15, 17 (กล่องลองเอง) และ 19 ใช้มวลนิวเคลียสที่วัดจริงจากตาราง AME2020 ส่วนบทที่ 16, 18 และการคุมพลาสมาในบทที่ 17 ใช้ข้อมูลจำลอง จึงใช้สาธิตวิธีการ ไม่ใช่หลักฐานของทฤษฎี
+
+\clearpage
+\section*{ไฟล์ประกอบและวิธีเปิด}
+
+กล่องลองเองทุกกล่องมีสมุดโค้ด (ไฟล์ .ipynb) แจกพร้อมหนังสือในโฟลเดอร์ \texttt{notebooks} มีคำอธิบายกับโค้ดอยู่ด้วยกัน เปิดใช้ได้โดยไม่ต้องติดตั้งโปรแกรม
+
+\begin{enumerate}[leftmargin=0.75in,itemsep=2pt]
+\item เปิดเว็บ colab.research.google.com แล้วลงชื่อเข้าใช้ด้วยบัญชี Google
+\item เลือกอัปโหลด แล้วเลือกไฟล์ที่ต้องการ
+\item กดปุ่มเล่นหน้าช่องโค้ดจากบนลงล่าง
+\end{enumerate}
+\ifx\mediaurl\empty\else\begin{center}\onecode{\mediaurl}{ดาวน์โหลดไฟล์ประกอบทุกบท}\end{center}\fi
+
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+บท & ไฟล์ & เรื่อง\\
+\midrule
+15 & \texttt{ch15-drop.ipynb} & ห้าตัวเลขของหยดของเหลว\\
+15 & \texttt{ch15-learn-rest.ipynb} & เครื่องเรียนส่วนที่สูตรพลาด\\
+16 & \texttt{ch16-decay.ipynb} & อะตอมทอยลูกเต๋า\\
+16 & \texttt{ch16-learn-age.ipynb} & เครื่องหาอายุที่บอกบวกลบ\\
+17 & \texttt{ch17-energy.ipynb} & พลังงานของปฏิกิริยา\\
+17 & \texttt{ch17-learn-control.ipynb} & เครื่องคุมพลาสมา\\
+18 & \texttt{ch18-sunlight.ipynb} & เพดานของเซลล์สุริยะ\\
+18 & \texttt{ch18-learn-next.ipynb} & เครื่องเลือกการทดลองถัดไป\\
+19 & \texttt{ch19-magic.ipynb} & หาเลขมหัศจรรย์จากข้อมูล\\
+19 & \texttt{ch19-shuffle.ipynb} & สลับป้ายแล้วถามใหม่\\
+\bottomrule
+\end{tabular*}\par}
+
+\clearpage
+\section*{สัญลักษณ์ที่ใช้ตลอดภาค 4}
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.62\linewidth}l@{}}
+\toprule
+สัญลักษณ์ & ความหมาย & พบครั้งแรก\\
+\midrule
+$Z,\ N,\ A$ & จำนวนโปรตอน นิวตรอน และเลขมวล & บทที่ 15\\
+$B$ & พลังงานยึดเหนี่ยว (ในบทที่ 18 คือสนามแม่เหล็ก) & บทที่ 15\\
+$R,\ r_0$ & รัศมีนิวเคลียส และ $r_0=1.2\unit{fm}$ & บทที่ 15\\
+$a_V$ ถึง $a_P$ & ค่าห้าตัวของสูตรหยดของเหลว & บทที่ 15\\
+$N,\ N_0$ & จำนวนนิวเคลียสที่เหลือ และตอนเริ่ม & บทที่ 16\\
+$\lambda$ & ค่าคงที่การสลาย (ในบทที่ 18 คือความยาวคลื่น) & บทที่ 16\\
+$T_{1/2}$ & ครึ่งชีวิต & บทที่ 16\\
+$A$ & กัมมันตภาพ (ในบทที่ 15 คือเลขมวล) & บทที่ 16\\
+$\mu,\ \sigma$ & คำตอบของเครื่อง และความกว้างของช่วง & บทที่ 16\\
+$J$ & ฟังก์ชันสูญเสียของเครื่อง & บทที่ 16\\
+$Q$ & พลังงานที่ปล่อยจากปฏิกิริยา & บทที่ 17\\
+$k$ & นิวตรอนที่ไปทำให้แตกต่อ ต่อฟิชชันหนึ่งครั้ง & บทที่ 17\\
+$k_B$ & ค่าคงที่โบลต์ซมันน์ $8.62\times10^{-5}\unit{eV/K}$ & บทที่ 17\\
+$E_g$ & ช่องว่างพลังงาน & บทที่ 18\\
+$p[Z],\ n[N]$ & รายการตัวเลขที่เครื่องเรียน & บทที่ 19\\
+\bottomrule
+\end{tabular*}\par}
+
+\noindent เมกะอิเล็กตรอนโวลต์ (MeV) คือหน่วยพลังงาน $1\unit{MeV}=1.60\times10^{-13}\unit{J}$ หน่วยมวลอะตอม $1\unit{u}=931.5\unit{MeV}/c^2$ และเฟมโตเมตร $1\unit{fm}=10^{-15}\unit{m}$

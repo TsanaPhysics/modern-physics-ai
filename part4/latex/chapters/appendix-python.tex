@@ -1,0 +1,63 @@
+\cleardoublepage
+\chapter*{ภาคผนวก\\Python เท่าที่ต้องใช้}
+\addcontentsline{toc}{chapter}{ภาคผนวก Python เท่าที่ต้องใช้}
+\markboth{ภาคผนวก Python เท่าที่ต้องใช้}{}
+
+ภาคผนวกนี้เหมือนกับในภาค 1 ใส่ไว้ให้ผู้ที่เริ่มอ่านจากภาค 4 โค้ดทั้งเล่มใช้คำสั่งไม่กี่แบบ ถ้าคุณไม่เคยเขียน Python ให้อ่านหน้านี้แล้วพิมพ์ตามหนึ่งรอบ ก่อนเริ่มกล่องลองเองกล่องแรก
+
+\section*{ห้าแบบที่พบบ่อย}
+
+\lead{เก็บค่าและคำนวณ} เครื่องหมาย \texttt{**} คือยกกำลัง ส่วนข้อความหลัง \texttt{\#} เครื่องไม่อ่าน
+\begin{lstlisting}
+beta = 0.8                       # v/c
+gamma = 1 / (1 - beta**2)**0.5
+print(f"{gamma:.3f}")            # 1.667
+\end{lstlisting}
+
+\lead{ทำซ้ำ} บรรทัดที่ย่อหน้าเข้าไปคือส่วนที่ถูกทำซ้ำ
+\begin{lstlisting}
+for beta in (0.1, 0.6, 0.9):
+    print(beta, 1 / (1 - beta**2)**0.5)
+\end{lstlisting}
+
+\lead{ตั้งชื่อให้ขั้นตอน} เขียนสูตรครั้งเดียวแล้วเรียกใช้ได้หลายที่
+\begin{lstlisting}
+def add(u, v):                   # velocities in units of c
+    return (u + v) / (1 + u * v)
+print(add(0.8, 0.6))             # 0.9459...
+\end{lstlisting}
+
+\lead{คิดทีละชุดด้วย NumPy} ตัวเลขทั้งแถวคำนวณพร้อมกันได้
+\begin{lstlisting}
+import numpy as np
+beta = np.array([0.1, 0.6, 0.9])
+print(1 / np.sqrt(1 - beta**2))
+\end{lstlisting}
+
+\lead{หาความชันด้วย PyTorch} บอกว่าอยากรู้ความชันเทียบกับตัวแปรไหน แล้วสั่งย้อนกลับ
+\begin{lstlisting}
+import torch
+w = torch.tensor(0.0, requires_grad=True)
+J = (24 - w)**2
+J.backward()
+print(w.grad)                    # tensor(-48.)
+\end{lstlisting}
+
+\section*{เปิดโค้ดที่ไหน}
+
+วิธีง่ายที่สุดคือ Google Colab ซึ่งมี NumPy และ PyTorch ติดตั้งไว้แล้ว บางไฟล์ต้องใช้ข้อมูล \texttt{nuclei.csv} หรือโค้ดของอีกไฟล์ ช่องแรกของสมุดโค้ดจะดาวน์โหลดให้ วิธีเปิดอยู่ในหน้า “ไฟล์ประกอบและวิธีเปิด” ต้นเล่ม ถ้าจะใช้คอมพิวเตอร์ของตัวเอง ให้ติดตั้ง Python แล้วพิมพ์คำสั่งนี้หนึ่งครั้ง
+\begin{lstlisting}[language={}]
+pip install numpy torch
+\end{lstlisting}
+
+โค้ดที่ฝึกโครงข่าย เช่นในบทที่ 15 ถึง 17 อาจให้ทศนิยมท้าย ๆ ต่างจากในหนังสือ เพราะรุ่นของไลบรารีและชนิดของเครื่องต่างกัน ข้อสรุปควรเหมือนเดิม
+
+\section*{เมื่อโค้ดไม่ทำงาน}
+
+\begin{itemize}[leftmargin=0.75in,itemsep=2pt]
+\item อ่าน \textbf{บรรทัดสุดท้าย} ของข้อความผิดพลาดก่อน มันบอกชนิดของปัญหา
+\item \texttt{IndentationError} แปลว่าย่อหน้าไม่ตรงกัน
+\item \texttt{NameError} แปลว่าใช้ชื่อที่ยังไม่ได้ตั้ง มักเกิดจากข้ามช่องโค้ดข้างบน หรือสะกดผิด
+\item \texttt{ModuleNotFoundError} แปลว่ายังไม่ได้ติดตั้งไลบรารี
+\item ถ้าค่า $J$ กลายเป็น \texttt{nan} ให้ลดอัตราการเรียนรู้ลงสิบเท่า
+\end{itemize}

@@ -1,0 +1,36 @@
+% ปัญญาประดิษฐ์ขั้นที่ 18 : เลือกการทดลองถัดไป
+\section{ปัญญาประดิษฐ์ขั้นที่ 18 : เครื่องเลือกการทดลองถัดไป}\label{sec:ai18}
+
+เซลล์สุริยะสองชั้นมีสูตรให้เลือก 666 แบบในแบบจำลองของเรา ถ้าแต่ละแบบใช้เวลาทำหนึ่งสัปดาห์ ทำครบต้องใช้เกือบ 13 ปี เราอยากเจอของดีในไม่กี่สัปดาห์
+
+\lead{เดาพร้อมบอกว่าไม่แน่ใจ} สูตรที่คล้ายกันให้ผลคล้ายกัน เครื่องจึงเดาผลของแบบที่ยังไม่ทำจากเพื่อนบ้านที่ทำแล้ว ใกล้จุดที่เคยวัดก็มั่นใจ ไกลออกไปก็ไม่แน่ใจ วิธีนี้ชื่อ \textbf{กระบวนการเกาส์} (Gaussian process)
+
+\lead{เลือกจุดที่มีหวัง} คะแนนของแต่ละแบบคือค่าที่เดาได้ บวกสองเท่าของความไม่แน่ใจ แบบที่น่าจะดีได้คะแนนสูง แบบที่ยังไม่มีใครรู้ก็ได้คะแนนสูง แล้วทำแบบที่คะแนนสูงสุดก่อน เรียกว่า \textbf{การหาค่าเหมาะที่สุดแบบเบย์} (Bayesian optimisation)
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.85\linewidth,height=1.95in,axis lines=left,xlabel={จำนวนครั้งที่ทดลอง},ylabel={สูตรที่ดีที่สุดที่เจอ (\%)},xmin=4,xmax=42,ymin=36,ymax=42.6,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25}]
+\addplot[mpGray,dashed,line width=.9pt,domain=4:41,samples=2]{41.8};
+\addplot[mpBlue,line width=1.5pt] table[x=n,y=m]{figures/search.dat};
+\addplot[mpLight!90!black,line width=1.5pt] table[x=n,y=r]{figures/search.dat};
+\node[font=\small,mpBlue,anchor=north west] at (axis cs:14,40.95){เครื่องเลือก};
+\node[font=\small,mpLight!75!black,anchor=north west] at (axis cs:24,39.9){สุ่มเลือก};
+\end{axis}
+\end{tikzpicture}
+\caption[เครื่องเลือกการทดลองเทียบกับการสุ่ม]{ค่าเฉลี่ยจากการค้นหา 50 รอบ เส้นประคือสูตรที่ดีที่สุดใน 666 แบบ เครื่องใช้ราว 10 ครั้งได้เท่ากับที่สุ่ม 40 ครั้ง}
+\label{fig:search}
+\end{figure}
+
+\begin{tryit}{ให้เครื่องวางแผนการทดลอง}
+\texttt{mean} คือค่าที่เดา \texttt{doubt} คือความไม่แน่ใจ ไฟล์เต็มชื่อ \mbox{\texttt{ch18-learn-next.ipynb}}
+
+\lstinputlisting[firstline=28,lastline=34]{../code/ch18-learn-next.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch18-learn-next.txt}
+\end{tryit}
+
+ห้องทดลองจริงทำแบบนี้แล้ว ปี 2020 ทีมของแมคลาวด์ (Benjamin MacLeod) ให้หุ่นยนต์ผสมฟิล์มบางสำหรับเซลล์สุริยะ วัดผล แล้วให้โปรแกรมเลือกสูตรถัดไปเองโดยไม่มีคนสั่งทีละครั้ง
+
+แต่คนยังเป็นผู้เลือกว่าจะวัดอะไรเป็นคะแนน เครื่องของเราไม่รู้จักราคา ความทนแดด หรือตะกั่วที่เป็นพิษ ถ้าไม่ใส่ไว้ในคะแนน มันก็ไม่สนใจ \textbf{เครื่องเลือกคำตอบได้เร็ว แต่คนต้องเลือกคำถามให้ถูก}

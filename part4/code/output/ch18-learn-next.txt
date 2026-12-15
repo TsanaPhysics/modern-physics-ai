@@ -1,0 +1,7 @@
+666 recipes, the best is 41.8% at [1.65 0.95] eV
+experiments   at random   machine chooses
+      5          36.9%          37.8%
+     10          38.4%          40.5%
+     15          39.1%          41.2%
+     20          39.8%          41.3%
+     40          40.5%          41.5%

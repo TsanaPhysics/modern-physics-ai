@@ -1,0 +1,10 @@
+volume    15.46 MeV
+surface   17.02 MeV
+charge     0.70 MeV
+balance   22.62 MeV
+pairs     12.31 MeV
+2411 nuclei, typical miss 3.24 MeV
+Fe-56   measured   492.3  formula   493.3
+Sn-132  measured  1102.8  formula  1089.4
+Pb-208  measured  1636.4  formula  1626.3
+U-235   measured  1783.9  formula  1787.9
