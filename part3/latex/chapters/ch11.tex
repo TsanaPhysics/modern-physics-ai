@@ -1,0 +1,348 @@
+\chapteropen{อนุภาคในบ่อศักย์}{%
+  \fill[mpNight!50!black] (0,0) rectangle (6,2.2);
+  \foreach \x/\r/\c in {1.05/.28/blue!70!cyan,2.2/.38/green!70!black,3.5/.5/yellow!80!orange,4.95/.64/red!85!black}{
+   \foreach \q in {1,.8,...,.2}{\fill[\c,opacity=.08] (\x,4.1) circle[radius=\r+.42*\q];}
+   \shade[ball color=\c] (\x,4.1) circle[radius=\r];
+   \draw[white,line width=1.3pt] (\x-\r,2.75)--(\x-\r,2.4)--(\x+\r,2.4)--(\x+\r,2.75);
+   }
+}{ทำไมจุดควอนตัมทำจากสารเดียวกัน\\แต่ต่างขนาด จึงส่องคนละสี}
+
+\section*{ทายก่อนอ่าน}
+
+ขวดสี่ใบบรรจุผลึกจิ๋วของสารชนิดเดียวกัน ต่างกันแค่ขนาดไม่กี่นาโนเมตร ฉายแสงอัลตราไวโอเลตแล้วขวดหนึ่งเรืองน้ำเงิน อีกขวดเรืองแดง ขวดที่มีผลึก\textbf{เล็กที่สุด}เป็นสีอะไร
+
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=0.75in,itemsep=2pt]
+\item แดง เพราะเล็กจึงมีพลังงานน้อย
+\item น้ำเงิน เพราะยิ่งขังแคบพลังงานยิ่งสูง
+\item สีเดียวกันหมด เพราะเป็นสารเดียวกัน ความต่างมาจากสิ่งเจือปน
+\end{enumerate}
+
+\subsection*{จบบทนี้แล้วคุณจะทำได้}
+\begin{itemize}[leftmargin=0.75in,itemsep=1pt]
+\item อธิบายด้วยภาพว่าทำไมการขังทำให้พลังงานเป็นขั้น
+\item หาระดับพลังงานและสีของแสงจากบ่อศักย์
+\item เทียบบ่อกำแพงแข็ง บ่อตื้น และสปริง
+\item อธิบายว่าเครื่องหาสถานะพลังงานต่ำสุดได้โดยไม่มีข้อมูลฝึกอย่างไร
+\end{itemize}
+
+\section{กีตาร์ที่เล่นได้บางโน้ต}
+
+ดีดสายกีตาร์แล้วได้โน้ตหนึ่ง กดนิ้วให้สายสั้นลงได้โน้ตที่สูงขึ้น สายที่ตรึงสองปลายสั่นได้เฉพาะแบบที่ลงตัว คือครึ่งคลื่นพอดี หนึ่งคลื่นพอดี หรือหนึ่งคลื่นครึ่ง แบบอื่นจะหักล้างตัวเองหมด
+
+อิเล็กตรอนที่ถูกขังก็เป็นคลื่นที่ตรึงสองปลาย ใช้เหตุผลเดียวกันได้เลย ให้กล่องกว้าง $L$ มีกำแพงสูงไม่จำกัด คลื่นออกไปไม่ได้ $\psi$ จึงเป็นศูนย์ที่ขอบ ครึ่งคลื่นต้องลงพอดี $n$ ลูก
+\begin{equation}
+L=n\,\frac\lambda2\qquad n=1,2,3,\ldots\label{eq:fit}
+\end{equation}
+ใช้ $p=h/\lambda=nh/2L$ และ $E=p^2/2m$ จะได้
+\begin{equation}
+E_n=\frac{n^2h^2}{8mL^2}=n^2E_1\label{eq:well}
+\end{equation}
+พลังงานเป็นขั้นโดยไม่ต้องสมมติ มันมาจากคลื่นบวกกับการขัง เลข $n$ เรียกว่า \textbf{เลขควอนตัม} (quantum number) ส่วนฟังก์ชันคลื่นคือ
+\begin{equation}
+\psi_n(x)=\sqrt{\frac2L}\,\sin\frac{n\pi x}L\label{eq:wellpsi}
+\end{equation}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=.34cm,font=\small]
+ \foreach \o/\p in {0/1,5.4/2}{
+ \begin{scope}[xshift=\o cm]
+  \draw[mpNight,line width=2pt] (0,11.8)--(0,0)--(3.6,0)--(3.6,11.8);
+  \foreach \n in {1,2,3}{\draw[mpGray,dashed,line width=.5pt] (0,\n*\n)--(3.6,\n*\n);
+   \ifnum\p=1 \draw[mpBlue,line width=1.3pt,domain=0:3.6,samples=80] plot (\x,{\n*\n+1.15*sin(\n*50*\x)});
+   \else \fill[mpLight!45,domain=0:3.6,samples=80] plot (\x,{\n*\n+1.9*sin(\n*50*\x)^2})--(3.6,\n*\n)--(0,\n*\n)--cycle;\fi}
+  \node[below] at (0,0){$0$}; \node[below] at (3.6,0){$L$};
+ \end{scope}}
+ \foreach \n/\l in {1/{$E_1$},2/{$4E_1$},3/{$9E_1$}} \node at (4.5,\n*\n){\l};
+ \node at (1.8,-2.2){(ก) $\psi_n$}; \node at (7.2,-2.2){(ข) $|\psi_n|^2$};
+\end{tikzpicture}
+\caption[ฟังก์ชันคลื่นและโอกาสในบ่อกำแพงแข็ง]{สามสถานะแรกในบ่อกำแพงแข็ง วางไว้ที่ความสูงตามพลังงาน สถานะที่ $n$ มีจุดที่ไม่มีทางพบอนุภาค $n-1$ จุด ไม่นับที่ขอบ}
+\label{fig:wellstates}
+\end{figure}
+
+\subsection{หยุดนิ่งไม่ได้}
+
+$n$ เริ่มที่ 1 ไม่ใช่ 0 เพราะ $n=0$ แปลว่าไม่มีคลื่น คือไม่มีอนุภาค พลังงานต่ำสุดจึงไม่ใช่ศูนย์ เรียกว่า \textbf{พลังงานจุดศูนย์} (zero-point energy) หลักความไม่แน่นอนบอกเรื่องเดียวกัน ถ้าอนุภาคอยู่ในที่จำกัด โมเมนตัมจะเป็นศูนย์พอดีไม่ได้
+
+\begin{example}{กล่องขนาดอะตอม}{แทนค่า}
+อิเล็กตรอนถูกขังในกล่องกว้าง 0.300 นาโนเมตร จงหา (ก) สามระดับแรก (ข) ความยาวคลื่นของโฟตอนเมื่อตกจาก $n=2$ ไป $n=1$
+
+\lead{สูตรลัด} สำหรับอิเล็กตรอน $\dfrac{h^2}{8m}=0.376\unit{eV\,nm^2}$
+
+\lead{(ก)} $E_1=\dfrac{0.376}{(0.300)^2}=4.18\unit{eV}$ ได้ $E_2=4E_1=16.7\unit{eV}$ และ $E_3=9E_1=37.6\unit{eV}$
+
+\lead{(ข)} $\lambda=\dfrac{1240}{16.7-4.18}=99\unit{nm}$
+
+\sense พลังงานระดับไม่กี่อิเล็กตรอนโวลต์ถึงสิบกว่าอิเล็กตรอนโวลต์ และแสงอัลตราไวโอเลต คือขนาดที่พบในอะตอมจริง แบบจำลองที่หยาบขนาดนี้ยังให้ขนาดที่ถูก
+\end{example}
+
+\begin{example}{ลูกบอลในห้องเรียน}{วิเคราะห์}
+ลูกบอล 0.500 กิโลกรัมอยู่ในสนามกว้าง 100 เมตร จงหาพลังงานต่ำสุด แล้วหา $n$ เมื่อมันกลิ้งด้วยอัตราเร็ว 1.0 เมตรต่อวินาที
+
+\lead{พลังงานต่ำสุด} $E_1=\dfrac{(6.63\times10^{-34})^2}{8(0.500)(100)^2}=1.1\times10^{-71}\unit{J}$
+
+\lead{หา $n$} $p=nh/2L$ จึงได้
+\[
+n=\frac{2Lmv}h=\frac{2(100)(0.500)(1.0)}{6.63\times10^{-34}}=1.5\times10^{35}
+\]
+
+\sense ขั้นพลังงานมีอยู่จริง แต่ถี่จนไม่มีเครื่องมือใดแยกได้ เราจึงเห็นพลังงานของลูกบอลต่อเนื่อง ฟิสิกส์ใหม่กลับเป็นฟิสิกส์เดิมเมื่อ $n$ ใหญ่มาก เรียกว่า \textbf{หลักความสมนัย} (correspondence principle)
+\end{example}
+
+\section{จุดควอนตัม : เลือกสีด้วยขนาด}
+
+\textbf{จุดควอนตัม} (quantum dot) คือผลึกสารกึ่งตัวนำกว้างไม่กี่นาโนเมตร ใช้ในจอโทรทัศน์และการติดสีเซลล์ เอคิมอฟ บรูส และบาเวนดี (Ekimov, Brus, Bawendi) ได้รับรางวัลโนเบลสาขาเคมีปี 2023 จากการค้นพบและวิธีทำให้ได้ขนาดสม่ำเสมอ
+
+เมื่อจุดดูดกลืนแสง อิเล็กตรอนตัวหนึ่งหลุดจากที่ เหลือที่ว่างเรียกว่า \textbf{โฮล} (hole) ซึ่งเคลื่อนได้เหมือนอนุภาคประจุบวก ทั้งคู่ถูกขังอยู่ในจุดเดียวกัน เมื่ออิเล็กตรอนกลับลงที่เดิมจึงปล่อยโฟตอน สำหรับจุดรูปทรงกลมรัศมี $R$
+\begin{equation}
+E_{\text{โฟตอน}}\approx E_g+\frac{h^2}{8R^2}\left(\frac1{m_e^*}+\frac1{m_h^*}\right)-\frac{1.8\,e^2}{4\pi\varepsilon_0\varepsilon_rR}\label{eq:brus}
+\end{equation}
+พจน์แรกคือพลังงานของผลึกก้อนใหญ่ พจน์ที่สองคือสมการ (\ref{eq:well}) ของอิเล็กตรอนกับโฮล พจน์ที่สามคือแรงดึงดูดระหว่างทั้งคู่ $m^*$ คือ \textbf{มวลยังผล} (effective mass) ซึ่งรวมผลของอะตอมในผลึกไว้แล้ว
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.88\linewidth,height=2.1in,axis lines=left,xlabel={รัศมีของจุด $R$ (nm)},ylabel={ความยาวคลื่น (nm)},xmin=1.6,xmax=5.2,ymin=390,ymax=740,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25}]
+\addplot[mpInk,line width=1.4pt,domain=1.65:5,samples=80] {1240/(1.74+3.728/x^2-0.2426/x)};
+\addplot[mpRed,dashed,line width=1pt,domain=1.6:5.1] {712.6};
+\addplot[only marks,mark=*,mark size=3.6pt,cyan!70!blue] coordinates{(2,486.1)};
+\addplot[only marks,mark=*,mark size=3.6pt,yellow!70!green] coordinates{(2.5,553.6)};
+\addplot[only marks,mark=*,mark size=3.6pt,orange] coordinates{(3,598)};
+\addplot[only marks,mark=*,mark size=3.6pt,red] coordinates{(4,648.3)};
+\node[font=\small,mpRed,anchor=north east] at (axis cs:3.0,708){ผลึกก้อนใหญ่};
+\end{axis}
+\end{tikzpicture}
+\caption[สีของจุดควอนตัมขึ้นกับขนาด]{ความยาวคลื่นที่คำนวณจากสมการ (\ref{eq:brus}) สำหรับแคดเมียมซีลีไนด์ ยิ่งเล็กยิ่งไปทางน้ำเงิน ยิ่งใหญ่ยิ่งเข้าใกล้สีของผลึกก้อนใหญ่}
+\label{fig:dots11}
+\end{figure}
+
+\begin{example}{ออกแบบสี}{ประยุกต์}
+แคดเมียมซีลีไนด์มี $E_g=1.74\unit{eV}$ มวลยังผลของอิเล็กตรอนและโฮลคือ 0.13 และ 0.45 เท่าของมวลอิเล็กตรอน และ $\varepsilon_r=10.6$ จงหาสีของจุดรัศมี 2.0 นาโนเมตร ให้ $e^2/4\pi\varepsilon_0=1.44\unit{eV\,nm}$
+
+\lead{พจน์ขัง} $\dfrac{0.376}{(2.0)^2}\left(\dfrac1{0.13}+\dfrac1{0.45}\right)=0.0940\times9.91=0.93\unit{eV}$
+
+\lead{พจน์ดึงดูด} $\dfrac{1.8(1.44)}{10.6(2.0)}=0.12\unit{eV}$
+
+\lead{รวม} $E=1.74+0.93-0.12=2.55\unit{eV}$ ได้ $\lambda=1240/2.55=486\unit{nm}$
+
+\sense สีน้ำเงินอมเขียว ถ้าเพิ่มรัศมีเป็น 3.0 นาโนเมตรจะได้ 598 นาโนเมตรหรือสีส้ม แค่เพิ่มขนาดอีกหนึ่งนาโนเมตรก็เปลี่ยนสี สูตรนี้ใช้กำแพงแข็ง จึงให้พลังงานสูงเกินจริงสำหรับจุดที่เล็กมาก
+\end{example}
+
+\section{กำแพงที่คลื่นซึมได้}
+
+กำแพงจริงสูงจำกัด สมมติสูง $U_0$ และ $E<U_0$ ในฟิสิกส์เดิม อนุภาคเข้าไปในกำแพงไม่ได้ เพราะพลังงานจลน์จะติดลบ แต่สมการ (\ref{eq:tise}) มีคำตอบในกำแพงเป็นคลื่นที่ไม่แกว่งและลดลงเรื่อย ๆ
+\begin{equation}
+\psi\propto e^{-\kappa x}\qquad \kappa=\frac{\sqrt{2m(U_0-E)}}\hbar\label{eq:kappa}
+\end{equation}
+$1/\kappa$ คือระยะที่คลื่นซึมเข้าไป สำหรับอิเล็กตรอน $\kappa=5.12\sqrt{U_0-E}$ ต่อนาโนเมตร เมื่อพลังงานเป็นอิเล็กตรอนโวลต์
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.88\linewidth,height=2.2in,axis lines=left,xlabel={ตำแหน่ง (nm)},ylabel={พลังงาน (eV)},xmin=-.5,xmax=.52,ymin=-1.5,ymax=14.5,label style={font=\small},tick label style={font=\small}]
+\fill[mpGray!22] (axis cs:-.5,-1.5) rectangle (axis cs:-.25,14.5); \fill[mpGray!22] (axis cs:.25,-1.5) rectangle (axis cs:.5,14.5);
+\foreach \e in {1.12,4.46,9.91}{\addplot[mpGray,dashed,line width=.5pt,domain=-.5:.5,samples=2]{\e};}
+\addplot[mpBlue,line width=1.3pt] table[x=x,y=a]{figures/well.dat};
+\addplot[mpBlue,line width=1.3pt] table[x=x,y=b]{figures/well.dat};
+\addplot[mpBlue,line width=1.3pt] table[x=x,y=c]{figures/well.dat};
+\node[font=\small] at (axis cs:-.385,13){กำแพง 25 eV}; \node[font=\small] at (axis cs:.385,13){กำแพง 25 eV};
+\end{axis}
+\end{tikzpicture}
+\caption[ฟังก์ชันคลื่นในบ่อที่กำแพงสูงจำกัด]{สามสถานะแรกของอิเล็กตรอนในบ่อกว้าง 0.50 นาโนเมตร คลื่นซึมเข้ากำแพง และสถานะที่พลังงานสูงกว่าซึมได้ลึกกว่า}
+\label{fig:finite}
+\end{figure}
+
+\begin{table}[htb]
+\caption{ระดับพลังงานของอิเล็กตรอนในบ่อกว้าง 0.50 นาโนเมตร (eV)}
+\label{tab:finite}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+$n$ & กำแพงแข็ง & กำแพง 25 eV & โอกาสพบในกำแพง\\
+\midrule
+1 & 1.50 & 1.12 & 0.6\%\\
+2 & 6.02 & 4.46 & 2.6\%\\
+3 & 13.5 & 9.91 & 6.6\%\\
+4 & 24.1 & 17.2 & 15\%\\
+5 & 37.6 & 24.8 & 59\%\\
+6 & 54.1 & ไม่มี & --\\
+\bottomrule
+\end{tabular*}\par}
+\end{table}
+
+คลื่นที่ซึมออกไปได้เปรียบเสมือนกล่องกว้างขึ้น พลังงานจึงต่ำกว่ากำแพงแข็งทุกระดับ และบ่อลึกจำกัดขังได้จำนวนสถานะจำกัด สถานะที่ 5 แทบหลุดจากบ่อ อยู่ในกำแพงมากกว่าอยู่ในบ่อด้วยซ้ำ
+
+\section{สปริงควอนตัม}
+
+อะตอมสองตัวในโมเลกุลยึดกันเหมือนมีสปริง พลังงานศักย์คือ $U=\frac12kx^2$ ถ้าสปริงแกว่งด้วยความถี่เชิงมุม $\omega=\sqrt{k/m}$ สมการชเรอดิงเงอร์ให้
+\begin{equation}
+E_n=\left(n+\tfrac12\right)\hbar\omega\qquad n=0,1,2,\ldots\label{eq:sho}
+\end{equation}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.5cm,font=\small,>={Stealth}]
+ \draw[mpNight,line width=1.6pt,domain=-1.5:1.5,samples=40] plot (\x,{2.3*\x*\x});
+ \foreach \n/\w in {0/.466,1/.807,2/1.043,3/1.234}{\draw[mpBlue,line width=1.2pt] (-\w,{\n+.5})--(\w,{\n+.5});\node[right,mpBlue] at (1.5,{\n+.5}){$n=\n$};}
+ \draw[<->,mpRed] (-1.9,1.5)--(-1.9,2.5) node[midway,left]{$\hbar\omega$};
+ \node at (0,-.9){(ก) สปริง : ขั้นเท่ากัน};
+ \begin{scope}[xshift=6.2cm]
+ \draw[mpNight,line width=1.6pt] (-1.2,5)--(-1.2,0)--(1.2,0)--(1.2,5);
+ \foreach \n/\e in {1/.5,2/2,3/4.5}{\draw[mpBlue,line width=1.2pt] (-1.2,\e)--(1.2,\e);\node[right,mpBlue] at (1.3,\e){$n=\n$};}
+ \node at (0,-.9){(ข) กล่อง : ขั้นห่างขึ้น};
+ \end{scope}
+\end{tikzpicture}
+\caption[ระดับพลังงานของสปริงเทียบกับกล่อง]{รูปทรงของศักย์กำหนดระยะระหว่างขั้น สปริงกว้างขึ้นเมื่อพลังงานสูง ขั้นจึงห่างเท่ากันตลอด ตรงกับก้อนพลังงานที่แพลงก์สมมติในบทที่ 6}
+\label{fig:sho}
+\end{figure}
+
+ขั้นที่ห่างเท่ากันนี้คือสิ่งที่แพลงก์สมมติไว้ตั้งแต่ปี 1900 อีก 26 ปีต่อมาจึงมีสมการที่อธิบายได้ ต่างกันตรง $\frac12$ ซึ่งเป็นพลังงานจุดศูนย์ มันทำให้ฮีเลียมเหลวไม่ยอมแข็งตัวที่ความดันปกติ ไม่ว่าจะเย็นแค่ไหน
+
+\begin{example}{คาร์บอนมอนอกไซด์สั่น}{ประยุกต์}
+โมเลกุลคาร์บอนมอนอกไซด์ดูดกลืนแสงอินฟราเรด 4.67 ไมโครเมตรเมื่อขึ้นจาก $n=0$ ไป $n=1$ จงหา $\hbar\omega$ พลังงานจุดศูนย์ และตอบว่าที่อุณหภูมิห้องโมเลกุลส่วนใหญ่อยู่สถานะใด
+
+\lead{ขั้นพลังงาน} $\hbar\omega=\dfrac{1240\unit{eV\,nm}}{4670\unit{nm}}=0.266\unit{eV}$ พลังงานจุดศูนย์คือครึ่งหนึ่ง $0.133\unit{eV}$
+
+\lead{เทียบกับความร้อน} ที่ 293 เคลวิน $k_BT=0.0252\unit{eV}$ อัตราส่วน $0.266/0.0252=10.5$ โอกาสขึ้นไปขั้นแรกราว $e^{-10.5}\approx3\times10^{-5}$
+
+\sense เกือบทั้งหมดอยู่สถานะต่ำสุด ขั้นสูงกว่าความร้อนที่มีสิบเท่า เหมือนตัวสั่นความถี่สูงในบทที่ 6 ที่ซื้ออะไรไม่ได้ แสงย่านนี้คือวิธีที่เครื่องวัดมลพิษนับโมเลกุลชนิดนี้
+\end{example}
+
+\input{chapters/ch11-ai}
+\begin{misconception}
+\textbf{“อนุภาคกระโดดผ่านจุดที่โอกาสเป็นศูนย์”}\\
+สถานะ $n=2$ เป็นคลื่นทั้งลูกที่อยู่สองฝั่งพร้อมกัน ไม่มีลูกบอลเล็กที่ต้องวิ่งข้าม
+
+\textbf{“อิเล็กตรอนในกำแพงมีพลังงานจลน์ติดลบ”}\\
+ถ้าจับมันในกำแพงจริง การวัดนั้นให้พลังงานเพิ่มแก่มัน จะเห็นพลังงานจลน์ติดลบไม่ได้
+
+\textbf{“สีของจุดควอนตัมคือสีย้อม”}\\
+สีมาจากขนาด ใช้อะตอมชนิดเดียวกันได้ทุกสีในช่วงกว้าง
+\end{misconception}
+
+\begin{tryit}{หาขั้นพลังงานของบ่อทุกรูปทรง}
+แบ่งตำแหน่งเป็น 2,000 จุด แล้วสมการชเรอดิงเงอร์กลายเป็นตารางตัวเลข คำสั่ง \texttt{eigvalsh} หาค่าพลังงานที่เป็นไปได้ให้ ไฟล์เต็มชื่อ \mbox{\texttt{ch11-levels.ipynb}}
+
+\lstinputlisting[firstline=4]{../code/ch11-levels.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch11-levels.txt}
+
+\textbf{ลองเปลี่ยนแล้วสังเกต} สร้างบ่อคู่ที่มีกำแพงบาง ๆ คั่นกลาง ระดับพลังงานจะจับเป็นคู่
+\end{tryit}
+
+\Needspace*{3.2in}
+\begin{chapsummary}
+\textbf{คำตอบของคำถามเปิดบท}\\
+ข้อ B ถูก ยิ่งขังแคบ คลื่นยิ่งสั้น โมเมนตัมและพลังงานยิ่งสูง พลังงานขังแปรผกผันกับขนาดยกกำลังสอง จุดเล็กจึงปล่อยโฟตอนพลังงานสูงคือสีน้ำเงิน
+
+\textbf{แนวคิดหลัก}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item คลื่นบวกการขังเท่ากับพลังงานเป็นขั้น
+\item พลังงานต่ำสุดไม่เป็นศูนย์
+\item กำแพงสูงจำกัดยอมให้คลื่นซึมเข้าไป และขังได้จำนวนสถานะจำกัด
+\item รูปทรงของศักย์กำหนดระยะระหว่างขั้น
+\end{itemize}
+
+\textbf{สมการที่ต้องใช้เป็น}
+\[
+E_n=\frac{n^2h^2}{8mL^2}\qquad \kappa=\frac{\sqrt{2m(U_0-E)}}\hbar\qquad E_n=\left(n+\tfrac12\right)\hbar\omega
+\]
+
+\textbf{ถามตัวเองก่อนปิดบท}\\
+ถ้ากำแพงบางมาก คลื่นที่ซึมเข้าไปยังไม่ทันหมด จะเกิดอะไรที่อีกฝั่ง
+\end{chapsummary}
+
+\section*{แบบฝึกหัดบทที่ 11}
+\noindent ให้ $h^2/8m=0.376\unit{eV\,nm^2}$ สำหรับอิเล็กตรอน โปรตอนหนัก 1,836 เท่าของอิเล็กตรอน ข้อคี่มีเฉลยละเอียด ข้อคู่มีเฉพาะคำตอบ
+
+\subsection*{ทบทวนแนวคิด}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1pt]
+\item ถ้ากล่องกว้างขึ้นสองเท่า พลังงานต่ำสุดเปลี่ยนกี่เท่า และแสงที่ปล่อยเลื่อนไปทางสีใด
+\item ทำไมระดับพลังงานในบ่อลึกจำกัดจึงต่ำกว่าในบ่อกำแพงแข็งที่กว้างเท่ากัน
+\end{enumerate}
+
+\subsection*{ฝึกคำนวณ}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1pt,start=3]
+\item ต้องใช้บ่อกำแพงแข็งกว้างเท่าไร อิเล็กตรอนจึงปล่อยแสง 660 นาโนเมตรเมื่อตกจาก $n=2$ ไป $n=1$
+\item จากตัวอย่างที่ 11.1 จงหาความยาวคลื่นเมื่อตกจาก $n=3$ ไป $n=2$
+\item โปรตอนถูกขังในบ่อกว้าง 10 เฟมโตเมตร ขนาดราวนิวเคลียส จงหาพลังงานต่ำสุด
+\item โปรตอนถูกขังในบ่อกว้าง 0.10 นาโนเมตร จงหาพลังงานต่ำสุด
+\item อิเล็กตรอนอยู่ในสถานะ $n=5$ ของบ่อกำแพงแข็ง จงหาโอกาสพบในช่วง $0.2L$ ถึง $0.4L$
+\item อิเล็กตรอนพลังงาน 1.12 อิเล็กตรอนโวลต์อยู่ในบ่อกำแพงสูง 25 อิเล็กตรอนโวลต์ จงหาระยะซึม $1/\kappa$
+\item อิเล็กตรอนยึดด้วยแรงแบบสปริงที่มี $k=90.5\unit{eV/nm^2}$ จงหาพลังงานต่ำสุด และพลังงานที่ต้องใช้ขึ้นจาก $n=0$ ไป $n=2$
+\end{enumerate}
+
+\subsection*{คิดต่อยอด}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1pt,start=10]
+\item ใช้สมการ (\ref{eq:brus}) หาสีของจุดแคดเมียมซีลีไนด์รัศมี 2.5 นาโนเมตร
+\item มีคนใช้สมการ (\ref{eq:well}) หาพลังงานของอิเล็กตรอนในบ่อกว้าง 10 เฟมโตเมตร ได้ 3.8 จิกะอิเล็กตรอนโวลต์ ทำไมคำตอบนี้ใช้ไม่ได้ และค่าที่ถูกควรราวเท่าไร
+\item ในผลของ \texttt{ch11-learn-energy} พลังงานลดลงเรื่อย ๆ แต่ไม่เคยต่ำกว่า 1.12 ทำไม
+\end{enumerate}
+
+\clearpage
+\section*{เฉลยแบบฝึกหัด}
+\begin{solutions}
+\textbf{ข้อ 1}\quad $E\propto1/L^2$ พลังงานเหลือหนึ่งในสี่ ระยะระหว่างขั้นก็เหลือหนึ่งในสี่ โฟตอนจึงมีพลังงานน้อยลง เลื่อนไปทางแดงหรืออินฟราเรด
+
+\textbf{ข้อ 2}\quad คลื่นซึมเข้ากำแพง ความยาวคลื่นจึงยาวขึ้น เหมือนกล่องกว้างขึ้น
+
+\textbf{ข้อ 3}\quad โฟตอนมีพลังงาน $1240/660=1.88\unit{eV}$ เท่ากับ $E_2-E_1=3E_1$
+\[
+L=\sqrt{\frac{3(0.376)}{1.88}}=0.775\unit{nm}
+\]
+
+\textbf{ข้อ 4}\quad 59 นาโนเมตร
+
+\textbf{ข้อ 5}\quad $L=10\unit{fm}=1.0\times10^{-5}\unit{nm}$
+\[
+E_1=\frac{0.376}{1836(1.0\times10^{-5})^2}=2.0\times10^6\unit{eV}
+\]
+ราว 2 เมกะอิเล็กตรอนโวลต์ ตรงกับขนาดพลังงานในนิวเคลียส และเทียบกับ 938 แล้วน้อย จึงไม่ต้องใช้สัมพัทธภาพ
+
+\textbf{ข้อ 6}\quad 0.020 อิเล็กตรอนโวลต์
+
+\textbf{ข้อ 7}\quad ที่ $n=5$ มีก้อนโอกาสห้าก้อนเท่ากัน แต่ละก้อนกว้าง $0.2L$ ช่วงที่ถามคือก้อนที่สองพอดี จึงได้ $1/5=0.20$ ไม่ต้องอินทิเกรต
+
+\textbf{ข้อ 8}\quad 0.040 นาโนเมตร
+
+\textbf{ข้อ 9}\quad ใช้ $\hbar\omega=\hbar c\sqrt{k/mc^2}$ และ $\hbar c=197.3\unit{eV\,nm}$
+\[
+\hbar\omega=197.3\sqrt{\frac{90.5}{0.511\times10^6}}=2.63\unit{eV}
+\]
+พลังงานต่ำสุด 1.31 อิเล็กตรอนโวลต์ ขึ้นสองขั้นใช้ 5.25 อิเล็กตรอนโวลต์ ตรงกับแถว spring ในผลของโค้ด
+
+\textbf{ข้อ 10}\quad 554 นาโนเมตร เขียวอมเหลือง
+
+\textbf{ข้อ 11}\quad 3.8 จิกะอิเล็กตรอนโวลต์มากกว่า $mc^2=0.511\unit{MeV}$ หลายพันเท่า สูตร $p^2/2m$ ใช้ไม่ได้ ต้องใช้ $E\approx pc$
+\[
+pc=\frac{hc}{2L}=\frac{1240\unit{MeV\,fm}}{2(10\unit{fm})}=62\unit{MeV}
+\]
+อิเล็กตรอนพลังงานสูงขนาดนี้ไม่มีแรงใดในนิวเคลียสขังไว้ได้ นี่คือเหตุผลหนึ่งที่รู้ว่าในนิวเคลียสไม่มีอิเล็กตรอน
+
+\textbf{ข้อ 12}\quad 1.12 คือพลังงานสถานะพื้น ไม่มีรูปทรงใดให้พลังงานเฉลี่ยต่ำกว่านี้
+\end{solutions}
+
+\section*{ที่มาของพลังงานสปริง (ข้ามได้)}
+
+\lead{ขั้นที่ 1 เดารูปทรง} ลอง $\psi=e^{-ax^2}$ ซึ่งสูงตรงกลางและหายไปเมื่อไกลออกไป หาอนุพันธ์สองครั้งได้ $(4a^2x^2-2a)\,\psi$
+
+\lead{ขั้นที่ 2 แทนลงสมการ} (\ref{eq:tise}) แล้วตัด $\psi$ ทิ้ง
+\[
+\left(\frac k2-\frac{2\hbar^2a^2}m\right)x^2+\frac{\hbar^2a}m=E
+\]
+
+\lead{ขั้นที่ 3 ต้องจริงทุก $x$} ตัวคูณของ $x^2$ จึงต้องเป็นศูนย์ ได้ $a=\sqrt{km}/2\hbar$ และที่เหลือคือ
+\[
+E=\frac{\hbar^2a}m=\frac\hbar2\sqrt{\frac km}=\frac12\hbar\omega
+\]
+
+\section*{เอกสารอ้างอิง}
+\begin{refs}
+Brus, L. E. (1984). Electron--electron and electron--hole interactions in small semiconductor crystallites. \textit{The Journal of Chemical Physics, 80}(9), 4403--4409. https://doi.org/10.1063/1.447218
+
+Murray, C. B., Norris, D. J., \& Bawendi, M. G. (1993). Synthesis and characterization of nearly monodisperse CdE semiconductor nanocrystallites. \textit{Journal of the American Chemical Society, 115}(19), 8706--8715. https://doi.org/10.1021/ja00072a025
+
+The Royal Swedish Academy of Sciences. (2023). \textit{The Nobel Prize in Chemistry 2023}. https://www.nobelprize.org/prizes/chemistry/2023/
+
+ชีวะ ทัศนา. (2557). \textit{ควอนตัมฟิสิกส์เบื้องต้น 1}. คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี.
+\end{refs}

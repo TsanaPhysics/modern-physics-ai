@@ -1,0 +1,38 @@
+% ปัญญาประดิษฐ์ขั้นที่ 11 : เรียนโดยไม่มีข้อมูล หลักแปรผัน
+\section{ปัญญาประดิษฐ์ขั้นที่ 11 : เรียนโดยไม่มีข้อมูล}\label{sec:ai11}
+
+ทุกขั้นก่อนหน้านี้เริ่มด้วยข้อมูล ครั้งนี้ไม่มีข้อมูลเลยสักจุด มีแค่กฎของธรรมชาติข้อเดียว
+
+\lead{หลักแปรผัน} (variational principle) เดารูปคลื่นแบบใดก็ได้ แล้วคำนวณพลังงานเฉลี่ยของมัน ค่าที่ได้จะ\textbf{ไม่ต่ำกว่า}พลังงานสถานะพื้นเสมอ ใครเดาได้พลังงานต่ำกว่า คนนั้นใกล้ความจริงกว่า
+\begin{equation}
+J[\psi]=\frac{\displaystyle\int\left(\frac{\hbar^2}{2m}\left|\frac{d\psi}{dx}\right|^2+U|\psi|^2\right)dx}{\displaystyle\int|\psi|^2dx}\;\ge\;E_1\label{eq:variational}
+\end{equation}
+พจน์แรกลงโทษคลื่นที่ชัน พจน์หลังลงโทษคลื่นที่เข้าไปในกำแพง ฟังก์ชันสูญเสียจึงเป็นพลังงานโดยตรง ไม่ต้องมีเฉลย
+
+\lead{หาสถานะถัดไป} เมื่อได้สถานะพื้นแล้ว ให้เริ่มใหม่โดยตัดส่วนที่ซ้ำกับสถานะที่พบแล้วออกทุกก้าว เครื่องจะหล่นลงสู่ขั้นที่เหลือต่ำสุด
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\foreach \i/\c/\l/\co in {0/a/{เริ่มต้น}/mpGray,1/b/{1,000 ก้าว}/mpLight!85!black,2/c/{20,000 ก้าว}/mpBlue}{
+\begin{axis}[at={(\i*1.52in,0)},width=1.4in,height=1.05in,scale only axis=true,xmin=-1,xmax=1,ymin=-1.1,ymax=1.1,xtick={-.25,.25},xticklabels={,},ytick=\empty,axis line style={mpGray},xlabel={\l},label style={font=\small}]
+\fill[mpGray!20] (axis cs:-1,-1.1) rectangle (axis cs:-.25,1.1); \fill[mpGray!20] (axis cs:.25,-1.1) rectangle (axis cs:1,1.1);
+\addplot[\co,line width=1pt] table[x=x,y=\c]{figures/shape.dat};
+\end{axis}}
+\end{tikzpicture}
+\caption[คลื่นที่เครื่องปรับจากค่าสุ่ม]{รูปคลื่นที่เครื่องปรับเพื่อลดพลังงานอย่างเดียว แถบเทาคือกำแพง สุดท้ายได้คลื่นลูกเดียวที่ซึมเข้ากำแพงเล็กน้อย}
+\label{fig:shape}
+\end{figure}
+\begin{tryit}{เริ่มจากความมั่ว จบที่สถานะควอนตัม}
+คลื่นคือตัวเลข 200 ตัว เริ่มจากค่าสุ่มล้วน ๆ บ่อเดียวกับตารางที่ \ref{tab:finite} ไฟล์เต็มชื่อ \mbox{\texttt{ch11-learn-energy.ipynb}}
+
+\lstinputlisting[firstline=6,lastline=23]{../code/ch11-learn-energy.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch11-learn-energy.txt}
+\end{tryit}
+
+
+เครื่องไม่เคยเห็นสมการ (\ref{eq:tise}) และไม่เคยเห็นคำตอบ แต่ได้ 1.12, 4.45 และ 9.87 เทียบกับ 1.12, 4.46 และ 9.91 ในตาราง ส่วนต่างเล็กน้อยมาจากการแบ่งตำแหน่งหยาบกว่า
+
+นี่คือวิธีคิดที่ต่างออกไป \textbf{เมื่อฟิสิกส์บอกได้ว่าคำตอบไหนดีกว่า เราไม่ต้องมีเฉลยให้เครื่อง} บทที่ 14 จะใช้หลักเดียวกันกับอะตอมที่ไม่มีใครแก้สมการด้วยมือได้

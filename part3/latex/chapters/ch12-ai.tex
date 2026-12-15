@@ -1,0 +1,32 @@
+% ปัญญาประดิษฐ์ขั้นที่ 12 : โจทย์ย้อนกลับ คำตอบที่ไม่ได้มีหนึ่งเดียว
+\section{ปัญญาประดิษฐ์ขั้นที่ 12 : ย้อนจากผลไปหาเหตุ}\label{sec:ai12}
+
+รู้กำแพงแล้วหาโอกาสทะลุ คือโจทย์ไปข้างหน้า แต่ในห้องทดลองมักกลับกัน เราวัดโอกาสทะลุได้ และอยากรู้ว่ากำแพงที่มองไม่เห็นสูงและหนาเท่าไร แบบนี้เรียกว่า \textbf{โจทย์ย้อนกลับ} (inverse problem) แพทย์อ่านภาพสแกน นักธรณีวิทยาหาน้ำมันจากคลื่นไหวสะเทือน ล้วนเป็นโจทย์แบบนี้
+
+\lead{ไหลย้อนผ่านฟิสิกส์} เขียนสมการ (\ref{eq:T}) เป็นโค้ด เครื่องหาความชันของมันได้เหมือนหาความชันของโครงข่าย จึงปรับความสูงและความหนาให้โอกาสทะลุตรงกับที่วัด
+
+\lead{ปัญหา} กำแพงหลายแบบให้ผลใกล้กันมาก ถ้าดูแค่พลังงานช่วงแคบ กำแพงสูงแต่บางกับกำแพงเตี้ยแต่หนาแยกกันแทบไม่ออก ภาพที่ \ref{fig:barrier} คือคำตอบที่เครื่องให้
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.85\linewidth,height=2.1in,axis lines=left,xlabel={ความสูงที่เครื่องตอบ (eV)},ylabel={ความหนาที่ตอบ (nm)},xmin=3.4,xmax=6.9,ymin=.4,ymax=.63,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25},legend style={draw=none,font=\small,at={(0.98,0.98)},anchor=north east},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}]
+\addplot[only marks,mark=*,mark size=1.8pt,mpLight!85!black] table[x=h,y=w]{figures/barrier-narrow.dat}; \addlegendentry{วัดพลังงานช่วงแคบ}
+\addplot[only marks,mark=*,mark size=1.8pt,mpBlue] table[x=h,y=w]{figures/barrier-wide.dat}; \addlegendentry{วัดพลังงานช่วงกว้าง}
+\end{axis}
+\end{tikzpicture}
+\caption[คำตอบของโจทย์ย้อนกลับกระจายเป็นแนว]{คำตอบจากข้อมูลจำลอง 20 ชุด ข้อมูลช่วงแคบให้คำตอบเรียงเป็นแนวเฉียง ทุกจุดอธิบายข้อมูลของตัวเองได้ดี ข้อมูลช่วงกว้างรวบเหลือจุดเดียว}
+\label{fig:barrier}
+\end{figure}
+สองสีในภาพใช้ข้อมูล 12 จุดเท่ากัน เครื่องมือเดียวกัน ความคลาดเคลื่อนเท่ากัน แต่ความสูงแม่นต่างกันกว่ายี่สิบเท่า ค่าเฉลี่ยก็ถูกทั้งคู่ ถ้าทำชุดเดียวแล้วได้ 6.4 ทั้งที่กำแพงจริงสูง 5.0 คุณจะไม่รู้เลยว่าผิด เพราะมันเข้ากับข้อมูลพอดี
+
+สิ่งที่แก้ปัญหาไม่ใช่เครื่องที่ใหญ่ขึ้น แต่เป็นการออกแบบการทดลอง \textbf{ก่อนถามว่าเครื่องตอบอะไร ให้ถามว่าข้อมูลแยกคำตอบที่ต่างกันออกจากกันได้ไหม}
+
+\begin{tryit}{เดากำแพงที่มองไม่เห็น}
+กำแพงจริงสูง 5.00 อิเล็กตรอนโวลต์ หนา 0.500 นาโนเมตร ข้อมูลจำลอง 12 จุด คลาดเคลื่อน 5\% ทำซ้ำ 20 ชุด ครั้งแรกวัดพลังงานช่วงแคบ ครั้งที่สองวัดช่วงกว้าง \texttt{through} คือสมการ (\ref{eq:T}) ส่วน \texttt{LBFGS} คือตัวปรับที่เหมาะกับหุบเขาแบน ไฟล์เต็มชื่อ \mbox{\texttt{ch12-learn-barrier.ipynb}}
+
+\lstinputlisting[firstline=16,lastline=23]{../code/ch12-learn-barrier.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch12-learn-barrier.txt}
+\end{tryit}

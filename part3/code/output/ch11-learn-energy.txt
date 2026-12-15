@@ -1,0 +1,7 @@
+step     0   E =   786.21 eV
+step   100   E =   206.56 eV
+step  1000   E =    13.95 eV
+step  5000   E =     1.12 eV
+state 1      E =     1.12 eV
+state 2      E =     4.45 eV
+state 3      E =     9.87 eV

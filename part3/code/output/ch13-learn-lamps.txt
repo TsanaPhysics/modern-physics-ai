@@ -1,0 +1,12 @@
+say yes if P >     0.1    0.5    0.9
+H  missed         0.1%   0.3%   0.5%
+H  false alarm    0.1%   0.0%   0.0%
+He missed         0.0%   0.0%   0.1%
+He false alarm    0.0%   0.0%   0.0%
+Ne missed         0.0%   0.0%   0.0%
+Ne false alarm    0.0%   0.0%   0.0%
+Na missed         0.7%   1.5%   3.3%
+Na false alarm    4.4%   0.8%   0.1%
+Hg missed         0.0%   0.0%   0.1%
+Hg false alarm    0.1%   0.0%   0.0%
+Na false alarm with He 1.8%, without He 0.2%

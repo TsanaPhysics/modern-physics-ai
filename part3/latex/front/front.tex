@@ -1,0 +1,144 @@
+% ===== ปก =====
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\begin{tikzpicture}[x=1in,y=1in]
+  \useasboundingbox (0,0) rectangle (6,9);\clip (0,0) rectangle (6,9);
+  \shade[top color=mpNight!70!black,bottom color=mpBlue!80] (0,0) rectangle (6,9);
+  \pgfmathsetseed{11}
+  \foreach \i in {1,...,130}{\pgfmathsetmacro\sx{rnd*6}\pgfmathsetmacro\sy{1.9+rnd*7}\pgfmathsetmacro\sr{0.004+rnd*0.009}\fill[white,opacity=0.6] (\sx,\sy) circle[radius=\sr];}
+  % กลุ่มเมฆ 2p ของไฮโดรเจน และระดับพลังงาน
+  \foreach \i in {1,...,1500}{\pgfmathsetmacro\a{rnd*360}\pgfmathsetmacro\r{.23*(-ln(1-.98*rnd)-ln(1-.98*rnd)-ln(1-.98*rnd)-ln(1-.98*rnd))}\pgfmathsetmacro\q{rnd}\pgfmathsetmacro\pp{sin(\a)^2}\ifdim\q pt<\pp pt\fill[mpLight!55!white,opacity=.85] ({3+\r*cos(\a)},{3.45+\r*sin(\a)}) circle[radius=.013];\fi}
+  \fill[white] (3,3.45) circle[radius=.05];
+  \foreach \y in {1.45,2.2,2.48,2.61,2.68}{\draw[white,opacity=.55,line width=.8pt] (4.55,\y)--(5.5,\y);}
+  \draw[mpLight,line width=1pt,-{Stealth}] (5,2.2)--(5,1.47);
+\end{tikzpicture}}}
+{\raggedleft\color{white}\thaifont
+\vspace*{0.05in}
+{\fontsize{34}{44}\selectfont\bfseries ฟิสิกส์ยุคใหม่\par}
+{\fontsize{25}{36}\selectfont\bfseries กับปัญญาประดิษฐ์\par}
+\vspace{8pt}
+{\fontsize{15}{22}\selectfont เรียนอะตอมด้วย Python และการเรียนรู้เชิงลึก\par}
+\vspace{8pt}
+{\fontsize{17}{24}\selectfont\bfseries\color{mpLight!75!white} ภาค 3 โลกควอนตัม\par}
+\vspace*{\fill}
+{\fontsize{17}{24}\selectfont\bfseries ชีวะ ทัศนา\par}
+\vspace{3pt}{\small ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569\par}}
+\clearpage
+% ===== ข้อมูลหนังสือ =====
+\thispagestyle{empty}
+\vspace*{\fill}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\small\raggedright
+\textbf{ฟิสิกส์ยุคใหม่กับปัญญาประดิษฐ์ ภาค 3 โลกควอนตัม}\\เรียนอะตอมด้วย Python และการเรียนรู้เชิงลึก
+
+ชีวะ ทัศนา\\สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม\\คณะวิทยาศาสตร์และเทคโนโลยี\\มหาวิทยาลัยราชภัฏรำไพพรรณี
+
+ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569
+
+ปรับปรุงและเขียนใหม่จาก \textit{ควอนตัมฟิสิกส์เบื้องต้น 1} (ชีวะ ทัศนา, 2557) เรื่องอะตอมไฮโดรเจน ตารางธาตุ ปัญญาประดิษฐ์และโค้ดเขียนขึ้นใหม่ ภาพประกอบทั้งหมดวาดขึ้นใหม่สำหรับหนังสือเล่มนี้
+
+\textbf{สัญญาอนุญาต} © 2569 ชีวะ ทัศนา เนื้อหาและภาพใช้สัญญา CC BY-NC 4.0 คือแจกจ่ายและดัดแปลงได้เมื่ออ้างชื่อผู้เขียน และไม่ใช้เพื่อการค้า ส่วนโค้ดใช้สัญญา MIT
+
+\textbf{ไฟล์ประกอบ} {\footnotesize\url{\mediaurl}}
+
+\textbf{ภาพปก} กลุ่มเมฆโอกาสของอิเล็กตรอนในไฮโดรเจน สถานะ 2p แต่ละจุดคือการวัดหนึ่งครั้ง มุมล่างขวาคือระดับพลังงาน ลูกศรคือการกระโดดที่ปล่อยแสง
+\par}
+\clearpage
+{\hypersetup{linkcolor=mpInk}
+\tableofcontents
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญภาพ}{\linespread{1.12}\selectfont\listoffigures}
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญตาราง}\listoftables}
+\chapter*{อ่านหนังสือเล่มนี้อย่างไร}
+\addcontentsline{toc}{chapter}{อ่านหนังสือเล่มนี้อย่างไร}
+\markboth{อ่านหนังสือเล่มนี้อย่างไร}{}
+
+ภาคนี้มีห้าบท นับต่อจากภาค 2 ซึ่งจบที่บทที่ 9 บทที่ 10 สร้างสมการที่บอกว่าคลื่นของอนุภาคเดินอย่างไร บทที่ 11 ขังคลื่นไว้แล้วพบว่าพลังงานเป็นขั้น บทที่ 12 ให้คลื่นเจอกำแพงแล้วพบว่ามันทะลุได้ บทที่ 13 ใช้ทั้งหมดอธิบายอะตอมและตารางธาตุ ส่วนบทที่ 14 ให้โครงข่ายเดาคลื่นของอะตอมที่ไม่มีใครเขียนสูตรได้ ควรอ่านตามลำดับ
+
+ความรู้ที่ต้องมีคือพีชคณิตและพลังงานระดับมัธยมปลาย ถ้าไม่ได้อ่านภาค 2 ขอให้จำสามข้อ อนุภาคมีความยาวคลื่น $\lambda=h/p$ แสงความถี่ $f$ มาเป็นก้อนพลังงาน $hf$ และกำลังสองของฟังก์ชันคลื่นคือโอกาสพบอนุภาค แคลคูลัสมากกว่าภาคก่อน สมการหลักมีอนุพันธ์อันดับสอง แต่เราแปลเป็นคำว่า “คลื่นโค้งแค่ไหน” ทุกครั้ง ส่วนที่มาของสมการอยู่ท้ายบทและข้ามได้
+
+ทุกบทเดินตามลำดับเดียวกัน
+
+\begin{itemize}[leftmargin=0.75in,itemsep=2pt]
+\item \textbf{ทายก่อนอ่าน} ให้ตอบจริงก่อนพลิกหน้า การทายผิดแล้วรู้ว่าผิดตรงไหน ช่วยให้จำได้นานกว่าการอ่านผ่าน
+\item \textbf{ตัวอย่าง} มีสามระดับ คือแทนค่า วิเคราะห์ และประยุกต์ ทุกข้อปิดด้วย “สมเหตุผลไหม”
+\item \textbf{เข้าใจผิดบ่อย} รวมจุดที่คนส่วนใหญ่พลาด
+\item \textbf{ลองเอง} เป็นโค้ด Python สั้น ๆ ถ้าไม่เคยเขียน ให้อ่านภาคผนวกก่อน
+\item \textbf{สรุปหนึ่งหน้า} กลับไปตอบคำถามเปิดบท
+\end{itemize}
+
+\clearpage
+\section*{บันไดปัญญาประดิษฐ์ขั้นที่ 10 ถึง 14}
+
+ภาค 2 ถามว่าจะเชื่อเครื่องได้แค่ไหน ภาคนี้ตอบด้วยการให้กฎฟิสิกส์ช่วยบังคับและช่วยตรวจ ถ้าสนใจเฉพาะฟิสิกส์ ข้ามหัวข้อท้ายบทที่ 10 ถึง 13 ได้ แต่ถ้าจะอ่านบทที่ 14 ควรอ่านหัวข้อท้ายบทที่ 11 ก่อน
+
+\medskip
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+ขั้น & โจทย์ฟิสิกส์ & แนวคิดของเครื่อง\\
+\midrule
+10 & เรียนว่าคลื่นเดินอย่างไร & ความผิดสะสม และกฎอนุรักษ์\\
+11 & หาพลังงานของบ่อ & หลักแปรผัน เรียนโดยไม่มีข้อมูล\\
+12 & หากำแพงจากการทะลุ & โจทย์ย้อนกลับที่มีหลายคำตอบ\\
+13 & อ่านธาตุจากเส้นสี & หลายคำตอบพร้อมกัน และเกณฑ์ตัดสิน\\
+14 & แก้อะตอมฮีเลียม & โครงข่ายเป็นฟังก์ชันคลื่น\\
+\bottomrule
+\end{tabular*}\par}
+
+\medskip
+ข้อมูลในหัวข้อเหล่านี้จำลองขึ้นทั้งหมด จึงใช้สาธิตวิธีการ ไม่ใช่หลักฐานของทฤษฎี หลักฐานจริงอยู่ในเนื้อหาฟิสิกส์ของแต่ละบท
+
+\clearpage
+\section*{ไฟล์ประกอบและวิธีเปิด}
+
+กล่องลองเองทุกกล่องมีสมุดโค้ด (ไฟล์ .ipynb) แจกพร้อมหนังสือในโฟลเดอร์ \texttt{notebooks} มีคำอธิบายกับโค้ดอยู่ด้วยกัน เปิดใช้ได้โดยไม่ต้องติดตั้งโปรแกรม
+
+\begin{enumerate}[leftmargin=0.75in,itemsep=2pt]
+\item เปิดเว็บ colab.research.google.com แล้วลงชื่อเข้าใช้ด้วยบัญชี Google
+\item เลือกอัปโหลด แล้วเลือกไฟล์ที่ต้องการ
+\item กดปุ่มเล่นหน้าช่องโค้ดจากบนลงล่าง
+\end{enumerate}
+\ifx\mediaurl\empty\else\begin{center}\onecode{\mediaurl}{ดาวน์โหลดไฟล์ประกอบทุกบท}\end{center}\fi
+
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+บท & ไฟล์ & เรื่อง\\
+\midrule
+10 & \texttt{ch10-packet.ipynb} & กลุ่มคลื่นที่แผ่ออก\\
+10 & \texttt{ch10-learn-step.ipynb} & เครื่องเรียนกฎการเดินของคลื่น\\
+11 & \texttt{ch11-levels.ipynb} & ระดับพลังงานของบ่อสามแบบ\\
+11 & \texttt{ch11-learn-energy.ipynb} & หาพลังงานโดยไม่มีข้อมูล\\
+12 & \texttt{ch12-alpha.ipynb} & ครึ่งชีวิตจากการทะลุ\\
+12 & \texttt{ch12-learn-barrier.ipynb} & ย้อนหากำแพงจากกระแส\\
+13 & \texttt{ch13-lines.ipynb} & เส้นสีของไฮโดรเจน\\
+13 & \texttt{ch13-learn-lamps.ipynb} & เครื่องอ่านธาตุในหลอดไฟ\\
+14 & \texttt{ch14-walk.ipynb} & นักเดินสุ่มในไฮโดรเจน\\
+14 & \texttt{ch14-helium.ipynb} & โครงข่ายแก้อะตอมฮีเลียม\\
+\bottomrule
+\end{tabular*}\par}
+
+\clearpage
+\section*{สัญลักษณ์ที่ใช้ตลอดภาค 3}
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.62\linewidth}l@{}}
+\toprule
+สัญลักษณ์ & ความหมาย & พบครั้งแรก\\
+\midrule
+$\Psi(x,t)$ & ฟังก์ชันคลื่นที่ขึ้นกับเวลา & บทที่ 10\\
+$\psi(x)$ & ฟังก์ชันคลื่นส่วนที่ขึ้นกับตำแหน่ง & บทที่ 10\\
+$U$ & พลังงานศักย์ & บทที่ 10\\
+$E$ & พลังงานรวม & บทที่ 10\\
+$\hbar$ & $h/2\pi=1.055\times10^{-34}\unit{J\,s}$ & บทที่ 10\\
+$k,\ \omega$ & เลขคลื่น และความถี่เชิงมุม & บทที่ 10\\
+$L$ & ความกว้างของบ่อหรือกำแพง & บทที่ 11\\
+$n$ & เลขควอนตัมของระดับพลังงาน & บทที่ 11\\
+$\kappa$ & อัตราที่คลื่นลดลงในกำแพง & บทที่ 11\\
+$J$ & ฟังก์ชันสูญเสียของเครื่อง & บทที่ 11\\
+$T$ & โอกาสทะลุผ่าน (ในภาค 2 คืออุณหภูมิ) & บทที่ 12\\
+$Z$ & จำนวนโปรตอนในนิวเคลียส & บทที่ 12\\
+$a_0$ & รัศมีโบร์ $0.0529\unit{nm}$ & บทที่ 13\\
+$\ell,\ m_\ell,\ m_s$ & เลขควอนตัมของรูปร่าง ทิศทาง และสปิน & บทที่ 13\\
+$E_L$ & พลังงานเฉพาะที่ & บทที่ 14\\
+\bottomrule
+\end{tabular*}\par}
+
+\noindent อิเล็กตรอนโวลต์ (eV) คือหน่วยพลังงาน $1\unit{eV}=1.60\times10^{-19}\unit{J}$ ค่าที่ใช้บ่อยคือ $hc=1240\unit{eV\,nm}$ และสำหรับอิเล็กตรอน $\hbar^2/2m=0.0381\unit{eV\,nm^2}$

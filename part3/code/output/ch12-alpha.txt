@@ -1,0 +1,6 @@
+nucleus   E (MeV)  chance per hit  half-life (s)  measured (s)
+Th-232      4.08          2e-39          5e+17         4e+17
+U-238       4.27          6e-39          1e+17         1e+17
+Ra-226      4.87          2e-32          3e+10         5e+10
+Po-210      5.41          3e-27          3e+05         1e+07
+Po-212      8.95          9e-15          6e-08         3e-07
