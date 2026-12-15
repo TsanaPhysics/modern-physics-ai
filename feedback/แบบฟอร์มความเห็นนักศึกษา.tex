@@ -1,0 +1,64 @@
+% คอมไพล์ด้วย xelatex (ต้องมีฟอนต์ Sarabun)
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=11mm,bottom=10mm,left=15mm,right=15mm]{geometry}
+\usepackage{fontspec,xcolor,colortbl,tabularx,array,amssymb}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setmainfont{Sarabun}[BoldFont={Sarabun Bold}]
+\definecolor{ink}{HTML}{1F2430}\definecolor{acc}{HTML}{2F6B3A}\definecolor{ln}{HTML}{9AA3AD}
+\color{ink}\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlength{\lineskiplimit}{-6pt}\linespread{1.15}\arrayrulecolor{ln}
+\newcommand{\bx}{\raisebox{-.1ex}{$\square$}\,}
+\newcommand{\dl}{\leaders\hbox to 3pt{\hss\textcolor{ln}{.}\hss}\hfill\kern0pt}
+\newcommand{\bl}[1]{\hbox to #1{\dl}}
+\newcommand{\ul}{\leavevmode\dl\hbox{}\par}
+\newcommand{\hd}[2]{\vspace{6.5pt}{\bfseries\color{acc}#1\enspace #2}\par\vspace{2pt}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\begin{document}
+{\LARGE\bfseries\color{acc} แบบความเห็นผู้ทดลองอ่าน}\par\vspace{2pt}
+{\large ฟิสิกส์ยุคใหม่กับปัญญาประดิษฐ์ (ฉบับร่าง)}\par\vspace{3pt}
+ใช้หนึ่งแผ่นต่อหนึ่งบท ใช้เวลากรอกราว 10 นาที \textbf{ไม่ต้องเขียนชื่อ} ไม่มีผลต่อคะแนน ไม่อยากตอบข้อใดเว้นได้
+เรากำลังตรวจหนังสือ ไม่ได้ตรวจคุณ ถ้าอ่านไม่เข้าใจ แปลว่าหนังสือต้องแก้\par
+\vspace{3pt}\textcolor{acc}{\rule{\linewidth}{.8pt}}
+
+\hd{1}{ผู้อ่านและบทที่อ่าน}
+ภาค \bl{11mm} บทที่ \bl{13mm}\quad ฉบับ\enspace\bx พิมพ์\enspace\bx จอ\quad อ่าน\enspace\bx จบบท\enspace\bx หยุดที่หน้า \bl{11mm}\quad ใช้เวลา \bl{11mm} นาที\par\vspace{4pt}
+ชั้นปี \bl{11mm} สาขา \bl{40mm}\quad เคยเขียน Python\enspace\bx ไม่เคย\enspace\bx เล็กน้อย\enspace\bx ใช้ประจำ
+
+\hd{2}{วงกลมตัวเลขที่ตรงกับคุณ (1 = ไม่จริงเลย ถึง 5 = จริงมาก)}
+{\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}Y*{5}{C{7mm}}@{}}
+\hline
+ภาษาอ่านเข้าใจได้โดยไม่ต้องอ่านซ้ำหลายรอบ&1&2&3&4&5\\\hline
+ตัวอย่างและภาพช่วยให้เข้าใจมากขึ้น&1&2&3&4&5\\\hline
+คณิตศาสตร์ในบทนี้ตามได้ทุกขั้น&1&2&3&4&5\\\hline
+เข้าใจว่าปัญญาประดิษฐ์ในบทนี้ทำอะไร และผิดพลาดได้อย่างไร&1&2&3&4&5\\\hline
+อยากอ่านบทต่อไป&1&2&3&4&5\\\hline
+\end{tabularx}}
+
+\hd{3}{จุดที่สะดุด (ไม่เข้าใจ พิมพ์ผิด คำนวณไม่ตรง หรือภาพดูยาก)}
+{\renewcommand{\arraystretch}{1.7}
+\begin{tabularx}{\linewidth}{|C{14mm}|Y|}
+\hline หน้า&ข้อความหรือภาพใด และสะดุดเพราะอะไร\\\hline
+&\\\hline &\\\hline &\\\hline &\\\hline
+\end{tabularx}}
+
+\hd{4}{สมุดโค้ด}
+\bx ไม่ได้ลอง (ข้ามไปข้อ 5)\enspace\bx ลองบน Google Colab\enspace\bx ลองบนเครื่องตัวเอง\quad ชื่อไฟล์ \dl\hbox{}\par\vspace{3pt}
+ผล\enspace\bx รันผ่าน ได้ผลตรงกับในเล่ม\enspace\bx รันผ่าน แต่ผลต่างไป\enspace\bx รันไม่ผ่าน\par\vspace{3pt}
+ถ้าไม่ผ่าน คัดลอกบรรทัดสุดท้ายของข้อความผิดพลาด \ul
+
+\hd{5}{ไม่เปิดหนังสือ อธิบายเรื่องสำคัญที่สุดของบทนี้ให้เพื่อนฟังใน 2–3 ประโยค}
+\vspace{5pt}\ul\vspace{8pt}\ul\vspace{8pt}\ul
+
+\hd{6}{ถ้าแก้ได้อย่างเดียว ควรแก้อะไร}
+\vspace{5pt}\ul\vspace{8pt}\ul
+
+\hd{7}{ส่วนใดดีอยู่แล้ว อย่าตัดออก}
+\vspace{5pt}\ul\vspace{8pt}\ul
+
+\vfill
+\textcolor{acc}{\rule{\linewidth}{.8pt}}\par\vspace{2pt}
+{\small ขอบคุณ กรุณาส่งคืนผู้สอน\hfill หนังสือและสมุดโค้ด: github.com/TsanaPhysics/modern-physics-ai}
+\end{document}
