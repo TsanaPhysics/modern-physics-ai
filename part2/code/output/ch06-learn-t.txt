@@ -1,0 +1,4 @@
+model       T (K)   train     test
+Rayleigh       95   1.318    3.361
+Wien         1959   0.016    0.498
+Planck       1967   0.017    0.021

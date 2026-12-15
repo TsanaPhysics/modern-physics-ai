@@ -1,0 +1,5 @@
+light         W        photon (eV)  photons/s   Kmax (eV)
+red laser       1e+00      1.91       3.3e+18      none
+green laser     5e-03      2.33       1.3e+16      none
+blue LED        5e-03      2.76       1.1e+16      0.30
+UV lamp         1e-06      4.13       1.5e+12      1.67

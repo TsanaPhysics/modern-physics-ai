@@ -1,0 +1,39 @@
+% ปัญญาประดิษฐ์ขั้นที่ 8 : ความควรจะเป็นสูงสุด หลุมหลอก
+\section{ปัญญาประดิษฐ์ขั้นที่ 8 : เรียนจากจุดที่ทายไม่ได้}\label{sec:ai8}
+
+ทุกขั้นที่ผ่านมา เครื่องทายตัวเลขแล้วเทียบกับคำตอบที่ถูก แต่อิเล็กตรอนแต่ละตัวตกแบบสุ่ม ไม่มีใครบอกได้ว่าจุดถัดไป “ควร” อยู่ตรงไหน เครื่องจะเรียนอะไรจากของที่ทายไม่ได้
+
+คำตอบคือให้เครื่องทาย \textbf{โอกาส} แทนตำแหน่ง แล้วดูว่าจุดที่เกิดขึ้นจริงน่าแปลกใจแค่ไหน ถ้าแบบจำลองบอกว่าตรงนั้นมีโอกาสสูง จุดที่ตกตรงนั้นก็ไม่แปลก
+\begin{equation}
+J(\lambda)=-\frac1n\sum_{i=1}^{n}\ln P(x_i;\lambda)\label{eq:nll}
+\end{equation}
+$P$ คือริ้วการแทรกสอดที่ฟิสิกส์ทำนายสำหรับความยาวคลื่น $\lambda$ ลอการิทึมเปลี่ยนผลคูณของโอกาสให้เป็นผลบวก และเครื่องหมายลบทำให้โอกาสมากแปลว่า $J$ น้อย การหาค่าที่ทำให้ข้อมูลน่าแปลกใจน้อยที่สุดเรียกว่า \textbf{ความควรจะเป็นสูงสุด} (maximum likelihood) แบบจำลองภาษาที่อยู่หลังแชตบอตก็เริ่มฝึกด้วยหลักนี้ โดยทายโอกาสของคำถัดไป
+
+\begin{tryit}{เครื่องหาความยาวคลื่นจากจุดบนจอ}
+อุปกรณ์เหมือนตัวอย่างที่ 8.3 จำลองจุด 200 จุดจาก $\lambda=5.36$ พิโกเมตร แล้วให้เครื่องเริ่มเดาจากห้าค่า เลข 0.001 กันไม่ให้หาลอการิทึมของศูนย์ ไฟล์เต็มชื่อ \mbox{\texttt{ch08-learn-lambda.ipynb}}
+
+\lstinputlisting[firstline=14,lastline=25]{../code/ch08-learn-lambda.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch08-learn-lambda.txt}
+\end{tryit}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.88\linewidth,height=1.8in,axis lines=left,xlabel={ความยาวคลื่นที่เดา (pm)},ylabel={$J$},
+ xmin=2.5,xmax=9.2,ymin=3.8,ymax=5.6,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25}]
+\addplot[mpBlue,line width=1.1pt] table[x=lam,y=J]{figures/likelihood.dat};
+\addplot[only marks,mark=*,mark size=2.2pt,mpLight] coordinates{(5.372,3.991)};
+\addplot[only marks,mark=*,mark size=2.2pt,mpRed] coordinates{(3.355,4.635)(8.389,4.550)};
+\node[font=\small,anchor=west] at (axis cs:5.75,4.12){คำตอบ 5.37};
+\node[font=\small,mpRed] at (axis cs:3.5,4.2){หลุมหลอก}; \node[font=\small,mpRed] at (axis cs:8.4,4.2){หลุมหลอก};
+\end{axis}
+\end{tikzpicture}
+\caption[ฟังก์ชันสูญเสียที่มีหลายหลุม]{$J$ ของจุด 200 จุด มีหลุมลึกจริงหลุมเดียว ถ้าเริ่มไกลเกินไป เครื่องจะติดหลุมหลอกข้างทาง}
+\label{fig:nll}
+\end{figure}
+
+จุด 200 จุดที่ดูมั่วให้ 5.372 ผิดจาก 5.36 เพียง 0.2\% แต่สองในห้าครั้งได้คำตอบผิด เพราะ $J$ ไม่ได้เป็นถ้วยใบเดียวเหมือนในบทที่ 1 การเดินลงตามความชันเห็นแค่พื้นตรงที่ยืน มันหยุดที่ก้นหลุมแรกที่เจอ เรียกว่า \textbf{ค่าต่ำสุดเฉพาะที่} (local minimum)
+
+ทางแก้ที่ใช้กันจริงคือเริ่มจากหลายจุดแล้วเลือก $J$ ต่ำสุด หรือใช้ฟิสิกส์ช่วยเดาจุดเริ่ม ในที่นี้สูตรลัด (\ref{eq:shortcut}) ให้ 5.48 ซึ่งอยู่ในหลุมที่ถูกตั้งแต่แรก

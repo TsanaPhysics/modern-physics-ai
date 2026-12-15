@@ -1,0 +1,145 @@
+% ===== ปก =====
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\begin{tikzpicture}[x=1in,y=1in]
+  \useasboundingbox (0,0) rectangle (6,9);\clip (0,0) rectangle (6,9);
+  \shade[top color=mpNight!70!black,bottom color=mpBlue!80] (0,0) rectangle (6,9);
+  \pgfmathsetseed{11}
+  \foreach \i in {1,...,130}{\pgfmathsetmacro\sx{rnd*6}\pgfmathsetmacro\sy{1.9+rnd*7}\pgfmathsetmacro\sr{0.004+rnd*0.009}\fill[white,opacity=0.6] (\sx,\sy) circle[radius=\sr];}
+  % ช่องคู่ คลื่น และจุดอิเล็กตรอน
+  \begin{scope}[yshift=-0.45in]
+  \fill[white] (3,1.75) circle[radius=.07];
+  \draw[white,line width=4pt] (1.2,2.25)--(2.52,2.25) (2.68,2.25)--(3.32,2.25) (3.48,2.25)--(4.8,2.25);
+  \foreach \r in {.25,.5,...,2.3}{\draw[mpLight,opacity=.55,line width=1pt] (2.6,2.25)++(25:\r) arc[start angle=25,end angle=155,radius=\r]; \draw[mpLight,opacity=.55,line width=1pt] (3.4,2.25)++(25:\r) arc[start angle=25,end angle=155,radius=\r];}
+  \fill[mpNight!60!black] (.7,4.7) rectangle (5.3,5.6);
+  \foreach \i in {1,...,700}{\pgfmathsetmacro\xx{.75+rnd*4.5}\pgfmathsetmacro\pp{cos((\xx-3)*230)^2}\pgfmathsetmacro\qq{rnd}\ifdim\qq pt<\pp pt\pgfmathsetmacro\yy{4.74+rnd*.82}\fill[white] (\xx,\yy) circle[radius=.013];\fi}
+  \end{scope}
+\end{tikzpicture}}}
+{\raggedleft\color{white}\thaifont
+\vspace*{0.05in}
+{\fontsize{34}{44}\selectfont\bfseries ฟิสิกส์ยุคใหม่\par}
+{\fontsize{25}{36}\selectfont\bfseries กับปัญญาประดิษฐ์\par}
+\vspace{8pt}
+{\fontsize{15}{22}\selectfont เรียนควอนตัมด้วย Python และการเรียนรู้เชิงลึก\par}
+\vspace{8pt}
+{\fontsize{17}{24}\selectfont\bfseries\color{mpLight!75!white} ภาค 2 คลื่นหรืออนุภาค\par}
+\vspace*{\fill}
+{\fontsize{17}{24}\selectfont\bfseries ชีวะ ทัศนา\par}
+\vspace{3pt}{\small ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569\par}}
+\clearpage
+% ===== ข้อมูลหนังสือ =====
+\thispagestyle{empty}
+\vspace*{\fill}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\small\raggedright
+\textbf{ฟิสิกส์ยุคใหม่กับปัญญาประดิษฐ์ ภาค 2 คลื่นหรืออนุภาค}\\เรียนควอนตัมด้วย Python และการเรียนรู้เชิงลึก
+
+ชีวะ ทัศนา\\สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม\\คณะวิทยาศาสตร์และเทคโนโลยี\\มหาวิทยาลัยราชภัฏรำไพพรรณี
+
+ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569
+
+ปรับปรุงและเขียนใหม่จาก \textit{ควอนตัมฟิสิกส์เบื้องต้น 1} (ชีวะ ทัศนา, 2557) เนื้อหาปัญญาประดิษฐ์และโค้ดเขียนขึ้นใหม่ ภาพประกอบทั้งหมดวาดขึ้นใหม่สำหรับหนังสือเล่มนี้
+
+\textbf{สัญญาอนุญาต} © 2569 ชีวะ ทัศนา เนื้อหาและภาพใช้สัญญา CC BY-NC 4.0 คือแจกจ่ายและดัดแปลงได้เมื่ออ้างชื่อผู้เขียน และไม่ใช้เพื่อการค้า ส่วนโค้ดใช้สัญญา MIT
+
+\textbf{ไฟล์ประกอบ} {\footnotesize\url{\mediaurl}}
+
+\textbf{ภาพปก} อิเล็กตรอนออกจากแหล่งกำเนิดด้านล่างทีละตัว ผ่านช่องคู่อย่างคลื่น แล้วตกบนจอด้านบนเป็นจุด จุดจำนวนมากเรียงกันเป็นริ้ว
+\par}
+\clearpage
+{\hypersetup{linkcolor=mpInk}
+\tableofcontents
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญภาพ}{\linespread{1.12}\selectfont\listoffigures}
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญตาราง}\listoftables}
+\chapter*{อ่านหนังสือเล่มนี้อย่างไร}
+\addcontentsline{toc}{chapter}{อ่านหนังสือเล่มนี้อย่างไร}
+\markboth{อ่านหนังสือเล่มนี้อย่างไร}{}
+
+ภาคนี้มีสี่บท นับต่อจากภาค 1 ซึ่งจบที่บทที่ 5 บทที่ 6 เริ่มจากวัตถุร้อนที่ฟิสิกส์เดิมอธิบายไม่ได้ จนพลังงานต้องแบ่งเป็นก้อน บทที่ 7 แสดงว่าแสงเองก็เป็นก้อน บทที่ 8 กลับด้านแล้วพบว่าสสารเป็นคลื่น ส่วนบทที่ 9 ถามว่าเครื่องมองเห็นคลื่นนั้นจากจุดไม่กี่จุดได้หรือไม่ ควรอ่านตามลำดับ
+
+ความรู้ที่ต้องมีคือพีชคณิต ไฟฟ้าและคลื่นระดับมัธยมปลาย ถ้าไม่ได้อ่านภาค 1 ขอให้จำผลสามข้อจากบทที่ 4 มวลเป็นค่าคงที่ พลังงานรวมคือ $E=\gamma mc^2$ โดย $\gamma=1/\sqrt{1-v^2/c^2}$ และ $E^2=(pc)^2+(mc^2)^2$ แคลคูลัสใช้ในส่วนที่มาของสมการท้ายบท ซึ่งข้ามได้ และในหัวข้อปัญญาประดิษฐ์
+
+ทุกบทเดินตามลำดับเดียวกัน
+
+\begin{itemize}[leftmargin=0.75in,itemsep=2pt]
+\item \textbf{ทายก่อนอ่าน} ให้ตอบจริงก่อนพลิกหน้า การทายผิดแล้วรู้ว่าผิดตรงไหน ช่วยให้จำได้นานกว่าการอ่านผ่าน
+\item \textbf{ตัวอย่าง} มีสามระดับ คือแทนค่า วิเคราะห์ และประยุกต์ ทุกข้อปิดด้วย “สมเหตุผลไหม”
+\item \textbf{เข้าใจผิดบ่อย} รวมจุดที่คนส่วนใหญ่พลาด
+\item \textbf{ลองเอง} เป็นโค้ด Python สั้น ๆ ถ้าไม่เคยเขียน ให้อ่านภาคผนวกก่อน
+\item \textbf{สรุปหนึ่งหน้า} กลับไปตอบคำถามเปิดบท
+\end{itemize}
+
+\clearpage
+\section*{บันไดปัญญาประดิษฐ์ขั้นที่ 6 ถึง 9}
+
+ภาค 1 เดินมาแล้วห้าขั้น ตั้งแต่ฟังก์ชันสูญเสียจนถึงโครงข่ายลึก ภาคนี้ถามเรื่องที่นักวิทยาศาสตร์ต้องถามเสมอ ว่าจะเชื่อสิ่งที่เครื่องเรียนมาได้แค่ไหน ถ้าสนใจเฉพาะฟิสิกส์ ข้ามหัวข้อท้ายบทที่ 6 ถึง 8 ได้ แต่ถ้าจะอ่านบทที่ 9 ควรอ่านให้ครบก่อน
+
+\medskip
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+ขั้น & โจทย์ฟิสิกส์ & แนวคิดของเครื่อง\\
+\midrule
+6 & หาอุณหภูมิจากสีของแสง & การเลือกแบบจำลอง และการปรับสเกล\\
+7 & หาค่าคงตัวของพลังค์ & ความไม่แน่นอนของคำตอบ ด้วยบูตสแตรป\\
+8 & หาความยาวคลื่นจากจุดบนจอ & ความควรจะเป็นสูงสุด และหลุมหลอก\\
+9 & ดูว่าจอมีริ้วหรือไม่ & คอนโวลูชัน การเรียนเกิน และเพดานของข้อมูล\\
+\bottomrule
+\end{tabular*}\par}
+
+\medskip
+ข้อมูลในหัวข้อเหล่านี้จำลองขึ้นทั้งหมด จึงใช้สาธิตวิธีการ ไม่ใช่หลักฐานของทฤษฎี หลักฐานจริงอยู่ในเนื้อหาฟิสิกส์ของแต่ละบท
+
+\clearpage
+\section*{ไฟล์ประกอบและวิธีเปิด}
+
+กล่องลองเองทุกกล่องมีสมุดโค้ด (ไฟล์ .ipynb) แจกพร้อมหนังสือในโฟลเดอร์ \texttt{notebooks} มีคำอธิบายกับโค้ดอยู่ด้วยกัน เปิดใช้ได้โดยไม่ต้องติดตั้งโปรแกรม
+
+\begin{enumerate}[leftmargin=0.75in,itemsep=2pt]
+\item เปิดเว็บ colab.research.google.com แล้วลงชื่อเข้าใช้ด้วยบัญชี Google
+\item เลือกอัปโหลด แล้วเลือกไฟล์ที่ต้องการ
+\item กดปุ่มเล่นหน้าช่องโค้ดจากบนลงล่าง
+\end{enumerate}
+\ifx\mediaurl\empty\else\begin{center}\onecode{\mediaurl}{ดาวน์โหลดไฟล์ประกอบทุกบท}\end{center}\fi
+
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+บท & ไฟล์ & เรื่อง\\
+\midrule
+6 & \texttt{ch06-planck.ipynb} & แสงที่ตาเห็นจากวัตถุร้อน\\
+6 & \texttt{ch06-learn-t.ipynb} & เครื่องเลือกสูตรและหาอุณหภูมิ\\
+7 & \texttt{ch07-photons.ipynb} & นับโฟตอนทีละก้อน\\
+7 & \texttt{ch07-learn-h.ipynb} & เครื่องหาค่าคงตัวของพลังค์\\
+8 & \texttt{ch08-dots.ipynb} & อิเล็กตรอนทีละตัว\\
+8 & \texttt{ch08-learn-lambda.ipynb} & เครื่องหาความยาวคลื่นจากจุด\\
+9 & \texttt{ch09-conv.ipynb} & เลื่อนเคอร์เนลด้วยมือ\\
+9 & \texttt{ch09-cnn.ipynb} & ท่องจำกับเลื่อนหา\\
+9 & \texttt{ch09-ceiling.ipynb} & เพดานของข้อมูล และมั่นใจแต่ผิด\\
+\bottomrule
+\end{tabular*}\par}
+
+\clearpage
+\section*{สัญลักษณ์ที่ใช้ตลอดภาค 2}
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.62\linewidth}l@{}}
+\toprule
+สัญลักษณ์ & ความหมาย & พบครั้งแรก\\
+\midrule
+$T$ & อุณหภูมิในหน่วยเคลวิน (ในภาค 1 คือคาบ) & บทที่ 6\\
+$\lambda,\ f$ & ความยาวคลื่น และความถี่ & บทที่ 6\\
+$h$ & ค่าคงตัวของพลังค์ $6.63\times10^{-34}\unit{J\,s}$ & บทที่ 6\\
+$k_B$ & ค่าคงตัวโบลต์ซมันน์ $1.38\times10^{-23}\unit{J/K}$ & บทที่ 6\\
+$\sigma$ & ค่าคงตัวสเตฟาน--โบลต์ซมันน์ & บทที่ 6\\
+$J$ & ฟังก์ชันสูญเสียของเครื่อง & บทที่ 6\\
+$\Phi$ & ฟังก์ชันงานของโลหะ & บทที่ 7\\
+$V_s$ & ศักย์หยุดยั้ง & บทที่ 7\\
+$K,\ p$ & พลังงานจลน์ และโมเมนตัม & บทที่ 7\\
+$\lambda_C$ & ความยาวคลื่นคอมป์ตัน $h/mc$ & บทที่ 7\\
+$\Psi$ & ฟังก์ชันคลื่น & บทที่ 8\\
+$\omega,\ k$ & ความถี่เชิงมุม และเลขคลื่น & บทที่ 8\\
+$\hbar$ & $h/2\pi$ & บทที่ 8\\
+$\Delta x,\ \Delta p$ & ความไม่แน่นอนของตำแหน่ง และโมเมนตัม & บทที่ 8\\
+$k_j$ & น้ำหนักของเคอร์เนล & บทที่ 9\\
+\bottomrule
+\end{tabular*}\par}
+
+\noindent อิเล็กตรอนโวลต์ (eV) คือหน่วยพลังงาน $1\unit{eV}=1.60\times10^{-19}\unit{J}$ ค่าที่ใช้บ่อยคือ $hc=1240\unit{eV\,nm}$

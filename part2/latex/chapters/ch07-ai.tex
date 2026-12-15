@@ -1,0 +1,42 @@
+% ปัญญาประดิษฐ์ขั้นที่ 7 : ความไม่แน่ใจ การสุ่มซ้ำ
+\section{ปัญญาประดิษฐ์ขั้นที่ 7 : เครื่องที่บอกว่าไม่แน่ใจ}\label{sec:ai7}
+
+มิลลิแกนไม่ได้บอกแค่ว่า $h$ เท่ากับ 6.57 เขาบอกด้วยว่าผิดได้ราวครึ่งเปอร์เซ็นต์ ตัวเลขหลังทำให้ตัวเลขแรกมีค่า ส่วนโครงข่ายในบทที่ 5 ตอบผิดไปเจ็ดเท่าโดยไม่เตือนสักคำ เราจะสอนเครื่องให้บอกความไม่แน่ใจอย่างไร
+
+\lead{แบบจำลอง} สมการของไอน์สไตน์เขียนเป็นเส้นตรงได้ $V_s=w_1f+w_0$ โดย $w_1=h/e$ และ $w_0=-\Phi/e$ สำหรับเส้นตรง ก้นถ้วยของ $J$ หาได้ด้วยสูตรเลย ไม่ต้องเดินลงทีละก้าว
+
+\lead{สุ่มซ้ำ} ถ้าทำการทดลองใหม่ ข้อมูลจะเปลี่ยนนิดหน่อยและคำตอบก็เปลี่ยน เราทำซ้ำจริงพันครั้งไม่ไหว จึงเลียนแบบด้วยการหยิบจากข้อมูล 8 จุดที่มี หยิบแล้วใส่คืน จนได้ 8 จุดชุดใหม่ซึ่งบางจุดซ้ำและบางจุดหายไป ให้เครื่องเรียนใหม่ทุกชุด แล้วดูว่าคำตอบกระจายแค่ไหน วิธีนี้ชื่อ \textbf{บูตสแตรป} (bootstrap)
+
+\begin{tryit}{เครื่องที่บอกความไม่แน่ใจ}
+ข้อมูลจำลองของโซเดียม 8 ความถี่ คลาดเคลื่อน 0.05 โวลต์ ไฟล์เต็มชื่อ \mbox{\texttt{ch07-learn-h.ipynb}}
+
+\lstinputlisting[firstline=15,lastline=20]{../code/ch07-learn-h.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch07-learn-h.txt}
+\end{tryit}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.88\linewidth,height=1.95in,axis lines=left,xlabel={$f$ ($10^{14}$ Hz)},ylabel={$V_s$ (V)},
+ xmin=5,xmax=20.8,ymin=-.6,ymax=6.9,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25}]
+\addplot[name path=lo,draw=none] table[x=f,y=lo]{figures/boot.dat};
+\addplot[name path=hi,draw=none] table[x=f,y=hi]{figures/boot.dat};
+\addplot[mpLight,opacity=.35] fill between[of=lo and hi];
+\addplot[mpBlue,line width=1.1pt] table[x=f,y=true]{figures/boot.dat};
+\addplot[only marks,mark=*,mark size=1.9pt,mpRed] table[x=f,y=V]{figures/boot-data.dat};
+\node[font=\small,mpRed,anchor=west] at (axis cs:8.6,.45){ข้อมูล 8 จุด};
+\node[font=\small,mpLight!70!black,anchor=east] at (axis cs:16.3,5.4){แถบความไม่แน่ใจ};
+\node[font=\small,mpBlue,anchor=west] at (axis cs:15.2,3.1){ค่าจริง};
+\end{axis}
+\end{tikzpicture}
+\caption[แถบความไม่แน่ใจจากการสุ่มซ้ำ]{แถบกว้างสองเท่าของค่าเบี่ยงเบนมาตรฐานทั้งสองข้าง แคบตรงที่มีข้อมูล และบานออกเมื่อถามไกลจากข้อมูล}
+\label{fig:boot}
+\end{figure}
+
+เครื่องได้ $h=4.20\pm0.16$ ในหน่วย $10^{-15}\unit{eV\,s}$ ค่าจริง 4.14 อยู่ในช่วงนี้ ตัวเลขหลังเครื่องหมาย $\pm$ ไม่ได้สัญญาว่าคำตอบถูก มันบอกว่าถ้าทดลองใหม่ คำตอบน่าจะขยับราวเท่านี้
+
+ดูสามบรรทัดสุดท้ายด้วย ที่ $f=8$ ในช่วงข้อมูล เครื่องไม่แน่ใจแค่ 0.02 โวลต์ ที่ $f=20$ เพิ่มเป็น 0.20 นี่คือคำเตือนที่โครงข่ายในบทที่ 5 ไม่มี
+
+แต่ระวังข้อหนึ่ง แถบนี้คิดว่ากฎเป็นเส้นตรงจริง ถ้ากฎผิด แถบจะแคบและผิดได้พร้อมกัน \textbf{ความไม่แน่ใจที่คำนวณได้ ไม่รวมความไม่รู้ว่าเลือกแบบจำลองผิด}

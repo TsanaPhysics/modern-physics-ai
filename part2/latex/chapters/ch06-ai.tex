@@ -1,0 +1,46 @@
+% ปัญญาประดิษฐ์ขั้นที่ 6 : การเลือกแบบจำลอง การปรับขนาดตัวแปร
+\section{ปัญญาประดิษฐ์ขั้นที่ 6 : เลือกระหว่างสามทฤษฎี}\label{sec:ai6}
+
+ในภาค 1 เราบอกกฎให้เครื่อง แล้วให้มันหาตัวเลข คราวนี้มีกฎสามข้อแย่งกันอธิบายแสงจากเตาเดียวกัน คือเรย์ลีกับจีนส์ แพลงก์ และสูตรที่วีนเสนอไว้ก่อนแพลงก์ ซึ่งเหมือนกฎของแพลงก์แต่ไม่มี $-1$
+\begin{equation}
+R_\lambda\propto\frac1{\lambda^5}\,e^{-hc/\lambda k_BT}\label{eq:wienlaw}
+\end{equation}
+เครื่องบอกได้ไหมว่าสูตรไหนดีที่สุด
+
+\lead{น้ำหนักสองตัว} เครื่องต้องหาอุณหภูมิ $T$ กับความสว่างรวม เพราะไม่รู้ว่าเครื่องวัดอยู่ห่างเตาแค่ไหน
+
+\lead{ปรับขนาดตัวแปร} อุณหภูมิเป็นเลขหลักพัน ความสว่างเป็นเลขหลักหน่วย ถ้าใช้ก้าวขนาดเดียวกัน ตัวหนึ่งจะเดินช้าเกินไปหรืออีกตัวจะกระโดดเลย เราจึงเก็บอุณหภูมิในหน่วย 1,000 เคลวิน และเทียบลอการิทึมของความแรงแทนความแรง การทำเช่นนี้เรียกว่า \textbf{การปรับขนาด} (scaling) เป็นงานแรกก่อนฝึกเครื่องแทบทุกครั้ง
+
+\lead{เก็บข้อสอบไว้} ฝึกด้วยแสงช่วง 0.8 ถึง 2 ไมโครเมตรเท่านั้น แล้วสอบด้วยช่วง 4 ถึง 12 ไมโครเมตร
+
+\begin{tryit}{เครื่องหาอุณหภูมิเตา}
+ข้อมูลจำลองจากกฎของแพลงก์ที่ 1,973 เคลวิน เติมความคลาดเคลื่อน 2\% คำสั่ง \texttt{Adam} คือการเคลื่อนลงตามความชันที่ปรับความยาวก้าวให้เอง ไฟล์เต็มชื่อ \mbox{\texttt{ch06-learn-t.ipynb}}
+
+\lstinputlisting[firstline=17,lastline=24]{../code/ch06-learn-t.py}
+
+ผลลัพธ์ที่ได้ สองหลักท้ายคือความผิดเฉลี่ยของลอการิทึม
+\lstinputlisting[language={}]{../code/output/ch06-learn-t.txt}
+\end{tryit}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.9\linewidth,height=1.9in,axis lines=left,xlabel={ความยาวคลื่น ($\mu$m)},ylabel={เทียบกับค่าจริง},ylabel shift=2pt,
+ xmin=.75,xmax=13,ymin=0,ymax=1.25,xtick={1,2,4,8,12},xticklabels={1,2,4,8,12},label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25}]
+\fill[mpLight,opacity=.13] (axis cs:.8,0) rectangle (axis cs:2,1.2);
+\addplot[mpRed,dashed,line width=1.2pt] table[x=l,y=wien]{figures/rubens.dat};
+\addplot[mpBlue,line width=1.2pt] table[x=l,y=planck]{figures/rubens.dat};
+\addplot[only marks,mark=*,mark size=1.4pt,mpLight!80!black] table[x=l,y=y]{figures/rubens-train.dat};
+\addplot[only marks,mark=o,mark size=1.8pt,mpNight] table[x=l,y=y]{figures/rubens-test.dat};
+\node[font=\small,mpLight!70!black] at (axis cs:1.27,.2){ข้อมูลฝึก};
+\node[font=\small,mpRed,anchor=east] at (axis cs:5.2,.58){วีน};
+\node[font=\small,mpNight,anchor=south] at (axis cs:5.4,1.04){ข้อมูลทดสอบบนเส้นของแพลงก์};
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption[กฎของวีนและแพลงก์เมื่อเจอข้อมูลใหม่]{ในช่วงที่ใช้ฝึก สองสูตรแยกกันไม่ออก ยิ่งคลื่นยาวสูตรของวีนยิ่งต่ำกว่าความจริง ที่ปลายขวาเหลือราวครึ่งเดียว}
+\label{fig:rubens}
+\end{figure}
+
+เรย์ลีกับจีนส์สอบตกตั้งแต่ข้อมูลฝึก เลขอุณหภูมิ 95 ที่ได้จึงไม่มีความหมาย แต่วีนกับแพลงก์เสมอกัน ได้ 0.016 กับ 0.017 ถ้าดูแค่นี้จะบอกว่าวีนดีกว่านิดหน่อยด้วยซ้ำ ข้อสอบที่เก็บไว้จึงเป็นตัวตัดสิน วีนผิด 0.498 แพลงก์ผิด 0.021
+
+เหตุการณ์จริงเดินแบบเดียวกัน สูตรของวีนเคยตรงกับทุกการวัดที่มี จนกระทั่งปี 1900 รูเบินส์ (Heinrich Rubens) กับควร์ลบาอุม (Ferdinand Kurlbaum) วัดไปถึงคลื่นที่ยาวมากและพบว่ามันผิด แพลงก์จึงต้องหาสูตรใหม่ \textbf{ข้อมูลที่แยกทฤษฎีออกจากกันได้มีค่ากว่าข้อมูลจำนวนมากในที่เดิม}
