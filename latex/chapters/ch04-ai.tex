@@ -1,0 +1,64 @@
+% ปัญญาประดิษฐ์ขั้นที่ 4 : การจำแนก softmax และขีดจำกัดของเส้นตรง
+\section{ปัญญาประดิษฐ์ขั้นที่ 4 : อนุภาคตัวนี้คืออะไร}\label{sec:ai4}
+
+เครื่องตรวจวัดที่เครื่องชนอนุภาคไม่ได้เห็นป้ายชื่อของอนุภาค มันวัดได้แค่โมเมนตัมจากความโค้งของเส้นทางในสนามแม่เหล็ก และอัตราเร็วจากเวลาที่ใช้วิ่ง เราต้องบอกให้ได้ว่าตัวไหนคือไพออน (pion) เคออน (kaon) หรือโปรตอน งานแบบนี้เรียกว่า \textbf{การจำแนก} (classification)
+
+\subsection{ให้ฟิสิกส์ตอบก่อน}
+
+ในบทนี้เราใช้ $E^2=(pc)^2+(mc^2)^2$ และรู้ว่า $v/c=pc/E$ กำจัด $E$ ออกจะได้
+\begin{equation}
+(mc^2)^2=(pc)^2\left(\frac{1}{\beta^2}-1\right)\qquad \beta=\frac vc\label{eq:massid}
+\end{equation}
+มวลเป็นค่าประจำตัว จึงใช้แทนป้ายชื่อได้
+
+\begin{example}{อ่านป้ายชื่อจากมวล}{ประยุกต์}
+อนุภาคตัวหนึ่งมี $pc=1.00$ GeV และอัตราเร็ว $0.897c$ มันคือตัวไหน ไพออนมี $mc^2=0.140$ เคออน $0.494$ และโปรตอน $0.938$ GeV
+
+\lead{แทนค่า}
+\[
+mc^2=(1.00\unit{GeV})\sqrt{\frac{1}{(0.897)^2}-1}=0.493\unit{GeV}
+\]
+
+\sense ตรงกับเคออน ต่างไปไม่ถึงหนึ่งเปอร์เซ็นต์ ส่วนอีกสองตัวห่างไปมาก
+\end{example}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\linewidth,height=2.5in,axis lines=left,xlabel={โมเมนตัม $pc$ (GeV)},ylabel={อัตราเร็ว $v/c$},
+ xmin=0.25,xmax=2.15,ymin=0.25,ymax=1.08,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!20}]
+\addplot[only marks,mark=*,mark size=1pt,mpLight] table[x=p,y=b]{figures/pion.dat};
+\addplot[only marks,mark=triangle*,mark size=1.3pt,mpBlue] table[x=p,y=b]{figures/kaon.dat};
+\addplot[only marks,mark=square*,mark size=1pt,mpRed] table[x=p,y=b]{figures/proton.dat};
+\node[font=\small,mpLight!80!black,anchor=west] at (axis cs:0.42,1.035){ไพออน};
+\node[font=\small,mpBlue,anchor=west] at (axis cs:0.29,0.78){เคออน};
+\node[font=\small,mpRed,anchor=west] at (axis cs:0.92,0.56){โปรตอน};
+\end{axis}
+\end{tikzpicture}
+\caption[อนุภาคสามชนิดในเครื่องตรวจวัดจำลอง]{อนุภาคจำลอง 600 ตัว อัตราเร็วมีความคลาดเคลื่อน 0.01 แต่ละชนิดเรียงเป็นเส้นโค้งตามสมการ (\ref{eq:massid}) และเริ่มซ้อนกันเมื่อโมเมนตัมสูง}
+\label{fig:pid}
+\end{figure}
+
+\subsection{ให้เครื่องตอบบ้าง}
+
+เครื่องให้คะแนน $s_k$ กับอนุภาคแต่ละชนิด โดยคูณข้อมูลเข้าด้วยน้ำหนักแล้วบวกกัน จากนั้นเปลี่ยนคะแนนเป็นความน่าจะเป็นด้วย \textbf{ซอฟต์แมกซ์} (softmax)
+\begin{equation}
+P_k=\frac{e^{s_k}}{\sum_j e^{s_j}}\label{eq:softmax}
+\end{equation}
+ทุกค่าเป็นบวกและรวมกันได้ 1 เครื่องทายชนิดที่มีความน่าจะเป็นสูงสุด ส่วนการฝึกใช้การเคลื่อนลงตามความชันเหมือนเดิม
+
+\begin{tryit}{เครื่องแยกอนุภาค}
+ฝึกสองแบบด้วยอนุภาคจำลอง 3,000 ตัว แล้วสอบด้วยอีก 3,000 ตัวที่ไม่เคยเห็น ส่วนที่ตัดมาคือหัวใจของการฝึก ไฟล์เต็มชื่อ \mbox{\texttt{ch04-classify.ipynb}}
+
+\lstinputlisting[firstline=17,lastline=21]{../code/ch04-classify.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch04-classify.txt}
+
+\textbf{ลองเปลี่ยนแล้วสังเกต} แก้ความคลาดเคลื่อนของเวลาใน \texttt{particles.py} จาก 0.01 เป็น 0.03 แบบไหนแย่ลงมากกว่า
+\end{tryit}
+
+แบบที่ป้อนโมเมนตัมกับอัตราเร็วตรง ๆ ทายถูก 94.2\% แบบที่ป้อน $(mc^2)^2$ จากสมการ (\ref{eq:massid}) ทายถูก 99.0\%
+
+เหตุผลอยู่ในภาพที่ \ref{fig:pid} เครื่องแบบนี้แบ่งพื้นที่ได้ด้วย \textbf{เส้นตรง} เท่านั้น แต่เส้นแบ่งจริงโค้ง ฟิสิกส์ช่วยดัดพื้นที่ให้แบ่งด้วยเส้นตรงได้ แล้วถ้าเราไม่รู้ฟิสิกส์ เครื่องจะดัดเส้นแบ่งเองได้ไหม นั่นคือหน้าที่ของการเรียนรู้เชิงลึกในบทที่ 5
+

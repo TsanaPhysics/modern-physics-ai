@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>นาฬิกาแสง : ฟิสิกส์ยุคใหม่ บทที่ 2</title>
+<style>
+:root{--night:#14213d;--blue:#23528f;--light:#e08a00;--ink:#1f2430;--gray:#667080;--bg:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"IBM Plex Sans Thai",Thonburi,Tahoma,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 18px 48px}h1{font-size:1.7rem;margin:0 0 4px;color:var(--blue);line-height:1.3}h2{font-size:1.15rem;margin:30px 0 6px}
+p{margin:6px 0}canvas{width:100%;display:block;border-radius:8px;background:var(--night)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}.ctl label{flex:1 1 320px;display:flex;gap:10px;align-items:center}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--light);height:28px}output,td{font-variant-numeric:tabular-nums}
+button{font:inherit;padding:7px 18px;border:0;border-radius:6px;background:var(--blue);color:#fff;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--light);outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin-top:8px}td{padding:8px 4px;border-bottom:1px solid #d5dae3}td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+small{color:var(--gray)}
+</style></head><body><main>
+<h1>นาฬิกาแสงสองเรือน</h1>
+<p>แสงวิ่งเร็วเท่ากันทั้งสองเรือน ก่อนเลื่อนแถบ ลองทายว่าเรือนที่เคลื่อนที่จะเดินช้าลงแค่ไหน</p>
+<div class="ctl"><label for="b">อัตราเร็ว <input id="b" type="range" min="0" max="0.998" step="0.001" value="0.6"><output id="bo" for="b"></output></label>
+<button id="play">หยุด</button><button id="reset">เริ่มใหม่</button></div>
+<canvas id="cv" height="300" role="img" aria-label="ภาพเคลื่อนไหวนาฬิกาแสงที่หยุดนิ่งและนาฬิกาแสงที่เคลื่อนที่"></canvas>
+<h2>มิวออนที่เกิดสูง 10.0 กิโลเมตร ด้วยอัตราเร็วนี้</h2>
+<table><tbody>
+<tr><td>ตัวประกอบลอเรนตซ์ γ</td><td id="g"></td></tr>
+<tr><td>อายุเฉลี่ยที่คนบนพื้นวัดได้</td><td id="tau"></td></tr>
+<tr><td>ความหนาของอากาศที่มิวออนวัดได้</td><td id="len"></td></tr>
+<tr><td>จำนวนที่ถึงพื้น จากหนึ่งล้านตัว</td><td id="n"></td></tr>
+<tr><td>จำนวนที่ถึงพื้น ถ้าเวลาไม่ยืด</td><td id="n0"></td></tr>
+</tbody></table>
+<p><small>ใช้ c = 3.00 × 10⁸ m/s อายุเฉลี่ยขณะหยุดนิ่ง 2.20 ไมโครวินาที และถือว่ามิวออนมีอัตราเร็วคงตัว ประกอบหนังสือฟิสิกส์ยุคใหม่ บทที่ 2 โดย ชีวะ ทัศนา</small></p>
+</main><script>
+const $=i=>document.getElementById(i),cv=$('cv'),x=cv.getContext('2d');let beta=.6,t=0,tau=0,last=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,W=0;const H=300,T=2,c=3e8;
+const gam=b=>1/Math.sqrt(1-b*b),f=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;cv.width=W*r;cv.height=H*r;cv.style.height=H+'px';x.setTransform(r,0,0,r,0,0)}
+function info(){const g=gam(beta);$('bo').textContent=beta.toFixed(3)+' c';$('g').textContent=f(g,g<10?3:1);$('tau').textContent=f(2.2*g,2)+' µs';$('len').textContent=f(1e4/g,0)+' m';
+ const s=k=>beta?1e6*Math.exp(-1e4/(beta*c)/(2.2e-6*k)):0,p=v=>v<.1?'น้อยกว่า 0.1':f(v,v<10?1:0);$('n').textContent=p(s(g));$('n0').textContent=p(s(1))}
+function clock(cx,top,phase,n,title,trail){const w=46,d=150,p=phase%1,y=p<.5?top+d-2*d*p:top+2*d*(p-.5);
+ x.fillStyle='#aab4c6';x.fillRect(cx-w/2,top-6,w,6);x.fillRect(cx-w/2,top+d,w,6);
+ if(trail){x.strokeStyle='rgba(224,138,0,.75)';x.lineWidth=2;x.beginPath();trail.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke()}
+ x.fillStyle='#ffb52e';x.beginPath();x.arc(cx,y,7,0,7);x.fill();return y}
+// หน้าจอ: แสงวิ่ง 2d=300px ในเวลา T วินาที => c=150 px/s
+function draw(){const g=gam(beta),top=62,d=150,C=2*d/T,left=Math.max(110,W*.2),x0=left+80,span=Math.max(60,W-x0-40);x.clearRect(0,0,W,H);
+ const v=beta*C,dist=v*t,loop=span,cx=x0+(dist%loop);clock(left-40,top,t/T);
+ // เส้นทางแสงนับจากรอบปัจจุบันของหน้าจอ
+ const t0=v?t-(dist%loop)/v:t,tr=[],yy=s=>{const p=(s/(g*T))%1;return p<.5?top+d-2*d*p:top+2*d*(p-.5)};
+ if(v)for(let s=t0;s<t;s+=.03)tr.push([x0+v*(s-t0),yy(s)]);tr.push([cx,yy(t)]);clock(cx,top,t/(g*T),0,'',tr);
+ x.fillStyle='#fff';x.font='16px Sarabun,Thonburi,Tahoma,sans-serif';x.textAlign='center';x.fillText('อยู่นิ่ง',left-40,34);x.textAlign='left';x.fillText('เคลื่อนที่',x0-23,34);
+ x.font='bold 20px Sarabun,Thonburi,Tahoma,sans-serif';x.textAlign='center';x.fillText(Math.floor(t/T)+' ติ๊ก',left-40,256);x.textAlign='left';x.fillText(Math.floor(t/(g*T)+1e-9)+' ติ๊ก',x0-23,256);
+ x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=1;x.beginPath();x.moveTo(left+30,20);x.lineTo(left+30,280);x.stroke()}
+function loop(n){if(run)t+=Math.min(.05,(n-last)/1000||0);last=n;draw();requestAnimationFrame(loop)}
+function btn(){$('play').textContent=run?'หยุด':'เล่น'}
+$('b').oninput=e=>{beta=+e.target.value;t=0;info()};$('play').onclick=()=>{run=!run;btn()};$('reset').onclick=()=>{t=0};addEventListener('resize',size);
+const q=new URLSearchParams(location.search);if(q.has('t')){t=+q.get('t');run=false}if(q.has('b')){beta=+q.get('b');$('b').value=beta}
+size();info();btn();requestAnimationFrame(loop);
+</script></body></html>

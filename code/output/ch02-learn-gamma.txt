@@ -1,0 +1,3 @@
+model      gamma  J(train)   J(test)
+Newton      1.00  0.440968  0.222357
+learned    15.77  0.000005  0.000009

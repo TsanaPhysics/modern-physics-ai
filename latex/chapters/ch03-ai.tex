@@ -1,0 +1,63 @@
+% ปัญญาประดิษฐ์ขั้นที่ 3 : นิวรอน ฟังก์ชันกระตุ้น การเลือกตัวแทนข้อมูล
+\section{ปัญญาประดิษฐ์ขั้นที่ 3 : นิวรอนที่รู้จักไอน์สไตน์}\label{sec:ai3}
+
+โครงข่ายประสาทเทียมสร้างจากชิ้นส่วนเล็ก ๆ ชิ้นเดียวซ้ำกันจำนวนมาก ชิ้นนั้นเรียกว่า \textbf{นิวรอน} (neuron) มันทำงานสองขั้นดังภาพที่ \ref{fig:neuron} คือเอาข้อมูลเข้าคูณน้ำหนักแล้วบวกกัน จากนั้นส่งผลบวกผ่าน \textbf{ฟังก์ชันกระตุ้น} (activation function) ซึ่งเป็นเส้นโค้ง
+\begin{equation}
+y=\tanh(w_1x_1+w_2x_2)\label{eq:neuron}
+\end{equation}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>={Stealth}]
+ \node[circle,draw=mpBlue,line width=.9pt,minimum size=.85cm] (a) at (0,1) {$x_1$};
+ \node[circle,draw=mpBlue,line width=.9pt,minimum size=.85cm] (b) at (0,-1) {$x_2$};
+ \node[circle,draw=mpLight,fill=mpLight!12,line width=1.2pt,minimum size=1.25cm] (s) at (3.2,0) {$\sum$};
+ \node[draw=mpLight,fill=mpLight!12,line width=1.2pt,minimum width=1.7cm,minimum height=1.25cm] (t) at (5.9,0) {};
+ \draw[mpGray!60] (5.15,0)--(6.65,0) (5.9,-.5)--(5.9,.5);
+ \draw[mpBlue,line width=1.2pt] plot[domain=-.72:.72,samples=40] (5.9+\x,{.45*tanh(4*\x)});
+ \draw[->,line width=.9pt] (a)--(s) node[midway,above]{$w_1$};
+ \draw[->,line width=.9pt] (b)--(s) node[midway,below]{$w_2$};
+ \draw[->,line width=.9pt] (s)--(t); \draw[->,line width=.9pt] (t)--(8.1,0) node[right]{$y$};
+ \node at (3.2,-1.15){คูณแล้วบวก}; \node at (5.9,-1.15){$\tanh$};
+\end{tikzpicture}
+\caption[นิวรอนหนึ่งตัว]{นิวรอนหนึ่งตัว ไม่ว่าผลบวกจะมากแค่ไหน $\tanh$ ก็ส่งค่าออกมาระหว่าง $-1$ กับ $1$}
+\label{fig:neuron}
+\end{figure}
+
+ดูเส้นโค้ง $\tanh$ ให้ดี มันมีเพดานที่ 1 เข้าใกล้ได้แต่ไม่ถึง เหมือนอัตราเร็วที่มีเพดานที่ $c$ ความเหมือนนี้ไม่ใช่เรื่องบังเอิญ
+
+\subsection{ตัวแปรที่บวกกันตรง ๆ ได้}
+
+นิยามปริมาณใหม่ชื่อ \textbf{แรพิดิตี} (rapidity) ใช้สัญลักษณ์ $\varphi$ โดยให้ $v/c=\tanh\varphi$ เอกลักษณ์ของ $\tanh$ บอกว่า
+\begin{equation}
+\tanh(\varphi_1+\varphi_2)=\frac{\tanh\varphi_1+\tanh\varphi_2}{1+\tanh\varphi_1\tanh\varphi_2}\label{eq:rapid}
+\end{equation}
+ข้างขวาคือสมการบวกความเร็ว (\ref{eq:vadd}) ในหน่วยของ $c$ พอดี ความเร็วใกล้แสงบวกกันตรง ๆ ไม่ได้ แต่แรพิดิตีบวกได้
+
+\begin{example}{บวกด้วยแรพิดิตี}{แทนค่า}
+ใช้แรพิดิตีหาคำตอบของตัวอย่างที่ 3.1 ซึ่งยานวิ่ง $0.80c$ ยิงหัวสำรวจ $0.60c$
+
+\lead{แปลงเป็นแรพิดิตี} $\tanh^{-1}0.80=1.0986$ และ $\tanh^{-1}0.60=0.6931$
+
+\lead{บวกแล้วแปลงกลับ} $\tanh(1.0986+0.6931)=\tanh 1.7918=0.946$
+
+\sense ได้ $0.946c$ เท่าเดิม และไม่ว่าแรพิดิตีจะบวกกันได้มากแค่ไหน $\tanh$ ก็ไม่เกิน 1 เพดานความเร็วจึงติดมากับสูตรเอง
+\end{example}
+
+เทียบสมการ (\ref{eq:rapid}) กับ (\ref{eq:neuron}) จะเห็นว่าสูตรบวกความเร็วของไอน์สไตน์คือนิวรอน $\tanh$ หนึ่งตัวที่มีน้ำหนัก $w_1=w_2=1$ ถ้าเป็นเช่นนั้นจริง เครื่องต้องเรียนน้ำหนักนี้จากตัวอย่างได้เอง
+
+\begin{tryit}{นิวรอนตัวเดียวเรียนบวกความเร็ว}
+ให้ตัวอย่าง 200 คู่ แล้วฝึกสองแบบ แบบแรกป้อนความเร็ว แบบที่สองป้อนแรพิดิตี ไฟล์เต็มชื่อ \mbox{\texttt{ch03-neuron.ipynb}}
+
+\lstinputlisting[firstline=8]{../code/ch03-neuron.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch03-neuron.txt}
+
+\textbf{ลองเปลี่ยนแล้วสังเกต} ฝึกแบบแรกเพิ่มเป็น 50,000 รอบ ความผิดลดลงไหม
+\end{tryit}
+
+นิวรอนเดียวกัน ตัวอย่างชุดเดียวกัน แต่ผลต่างกันมาก เมื่อป้อนความเร็ว มันผิดได้ถึง $0.43c$ เมื่อป้อนแรพิดิตี มันได้น้ำหนัก 1.000 ทั้งคู่และแทบไม่ผิดเลย
+
+บทเรียนคือ \textbf{การเลือกตัวแปรที่ป้อนสำคัญไม่แพ้ตัวเครื่อง} ตัวแปรที่ป้อนเรียกว่า \textbf{ลักษณะเด่น} (feature) คนที่รู้ฟิสิกส์เลือกได้ดีกว่า เพราะรู้ว่าปริมาณไหนทำให้กฎเรียบง่าย
+

@@ -1,0 +1,10 @@
+step    0   J = 1.0932
+step  500   J = 0.0193
+step 1000   J = 0.0179
+step 1500   J = 0.0174
+step 2000   J = 0.0169
+new particles: 98.8% correct
+rows = true, columns = guess (pion, kaon, proton)
+[945, 26, 0]
+[9, 1008, 0]
+[0, 0, 1012]

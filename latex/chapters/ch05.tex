@@ -1,0 +1,342 @@
+\chapteropen{การเรียนรู้เชิงลึก}{%
+  \fill[mpNight!50!black] (0,0) rectangle (6,1.75);
+  \foreach \ya in {3.2,4.0,4.8}{\foreach \yb in {2.6,3.3,4.0,4.7,5.4}{\draw[white,opacity=.28,line width=.6pt] (0.9,\ya)--(2.3,\yb);}}
+  \foreach \ya in {2.6,3.3,4.0,4.7,5.4}{\foreach \yb in {2.6,3.3,4.0,4.7,5.4}{\draw[white,opacity=.28,line width=.6pt] (2.3,\ya)--(3.7,\yb);}}
+  \foreach \ya in {2.6,3.3,4.0,4.7,5.4}{\draw[white,opacity=.28,line width=.6pt] (3.7,\ya)--(5.1,4.0);}
+  \draw[mpLight,line width=1.8pt] (0.9,4.8)--(2.3,4.0)--(3.7,4.7)--(5.1,4.0);
+  \foreach \y in {3.2,4.0,4.8}{\fill[white] (0.9,\y) circle[radius=.075];}
+  \foreach \y in {2.6,3.3,4.0,4.7,5.4}{\fill[white] (2.3,\y) circle[radius=.075] (3.7,\y) circle[radius=.075];}
+  \fill[mpLight] (5.1,4.0) circle[radius=.13];
+}{เครื่องที่ไม่รู้จักไอน์สไตน์\\เรียนสัมพัทธภาพได้แค่ไหน}
+
+\section*{ทายก่อนอ่าน}
+
+เราให้โครงข่ายประสาทเทียมดูค่า $\gamma$ ที่อัตราเร็วตั้งแต่ 0 ถึง $0.9c$ จนมันตอบในช่วงนี้ได้ถูกแทบทุกทศนิยม แล้วถามมันว่าที่ $0.999c$ ค่า $\gamma$ เป็นเท่าไร คำตอบจริงคือ 22.4 มันจะตอบอย่างไร
+
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=0.75in,itemsep=2pt]
+\item ตอบใกล้ 22 เพราะมันจับแนวโน้มของกราฟได้แล้ว
+\item ตอบผิดไปมาก และไม่บอกว่าไม่แน่ใจ
+\item แจ้งว่าตอบไม่ได้ เพราะอยู่นอกช่วงที่เรียนมา
+\end{enumerate}
+
+\subsection*{จบบทนี้แล้วคุณจะทำได้}
+\begin{itemize}[leftmargin=0.75in,itemsep=1pt]
+\item คำนวณคำตอบของโครงข่ายเล็ก ๆ ด้วยมือ
+\item อธิบายการแพร่ย้อนกลับด้วยกฎลูกโซ่
+\item อ่านและแก้โค้ด PyTorch ที่ฝึกโครงข่ายได้
+\item บอกได้ว่าเมื่อไรควรเชื่อคำตอบของเครื่อง และใส่ฟิสิกส์ช่วยมันอย่างไร
+\end{itemize}
+
+\section{ปัญหาที่ค้างจากบทที่แล้ว}
+
+ท้ายบทที่ 4 เครื่องที่แบ่งพื้นที่ด้วยเส้นตรงแยกอนุภาคถูก 94.2\% ถ้าเราป้อนสูตรมวลให้ มันขึ้นเป็น 99.0\% สูตรนั้นได้มาฟรีเพราะเรารู้สัมพัทธภาพ
+
+แต่งานจำนวนมากไม่มีสูตรให้ ไม่มีใครเขียนสมการที่บอกว่าใบไม้ในภาพเป็นโรคอะไร หรือเสียงในคลิปคือคำว่าอะไร เราจึงอยากได้เครื่องที่สร้างลักษณะเด่นขึ้นเอง วิธีที่ได้ผลคือเอานิวรอนจากบทที่ 3 มาต่อกันเป็นชั้น
+
+\section{จากนิวรอนเดียวสู่โครงข่าย}
+
+ภาพที่ \ref{fig:net} คือ \textbf{โครงข่ายประสาทเทียม} (neural network) ข้อมูลเข้าทางซ้าย ผ่าน \textbf{ชั้นซ่อน} (hidden layer) แล้วออกเป็นคำตอบทางขวา ชั้นซ่อนแต่ละชั้นทำสองขั้นเหมือนนิวรอนตัวเดียว คือคูณแล้วบวก ตามด้วยเส้นโค้ง
+\begin{equation}
+\mathbf h=\tanh(\mathbf W\mathbf x+\mathbf b)\label{eq:layer}
+\end{equation}
+$\mathbf W$ คือตารางน้ำหนัก ส่วน $\mathbf b$ คือ \textbf{ไบแอส} (bias) ตัวเลขที่เลื่อนผลบวกขึ้นลง ถ้ามีชั้นซ่อนหลายชั้นต่อกัน เราเรียกว่า \textbf{การเรียนรู้เชิงลึก} (deep learning) คำว่าลึกหมายถึงจำนวนชั้น ไม่ได้หมายถึงความเข้าใจลึกซึ้ง
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  nn/.style={circle,draw=mpBlue,fill=mpBlue!8,line width=.8pt,minimum size=.5cm,inner sep=0pt}]
+ \foreach \i/\y in {1/.6,2/-.6}{\node[nn] (a\i) at (0,\y){};}
+ \foreach \i/\y in {1/1.5,2/.5,3/-.5,4/-1.5}{\node[nn,draw=mpLight,fill=mpLight!14] (b\i) at (2.6,\y){};\node[nn,draw=mpLight,fill=mpLight!14] (c\i) at (5.2,\y){};}
+ \foreach \i/\y in {1/1,2/0,3/-1}{\node[nn] (d\i) at (7.8,\y){};}
+ \foreach \i in {1,2}{\foreach \j in {1,...,4}{\draw[mpGray!60] (a\i)--(b\j);}}
+ \foreach \i in {1,...,4}{\foreach \j in {1,...,4}{\draw[mpGray!60] (b\i)--(c\j);}}
+ \foreach \i in {1,...,4}{\foreach \j in {1,2,3}{\draw[mpGray!60] (c\i)--(d\j);}}
+ \node[left=2pt] at (a1.west){$pc$}; \node[left=2pt] at (a2.west){$v/c$};
+ \node[right=2pt] at (d1.east){ไพออน}; \node[right=2pt] at (d2.east){เคออน}; \node[right=2pt] at (d3.east){โปรตอน};
+ \node at (0,-2.2){ข้อมูลเข้า}; \node at (2.6,-2.2){ชั้นซ่อน 1}; \node at (5.2,-2.2){ชั้นซ่อน 2}; \node at (7.8,-2.2){คำตอบ};
+\end{tikzpicture}
+\caption[โครงข่ายประสาทเทียมที่มีสองชั้นซ่อน]{โครงข่ายที่มีสองชั้นซ่อน เส้นแต่ละเส้นคือน้ำหนักหนึ่งตัว ในโค้ดจริงใช้นิวรอนชั้นละ 16 ตัว ในภาพวาดไว้ 4 ตัวให้เห็นชัด}
+\label{fig:net}
+\end{figure}
+
+\subsection{ทำไมต้องมีเส้นโค้ง}
+
+ลองตัด $\tanh$ ออกแล้วต่อสองชั้น $y=w_2(w_1x)=(w_2w_1)x$ ผลคือเส้นตรงเส้นเดียว จะต่อกี่ร้อยชั้นก็ยังเป็นเส้นตรง เส้นโค้งระหว่างชั้นคือสิ่งที่ทำให้ความลึกมีความหมาย
+
+\begin{example}{โครงข่ายที่เล็กที่สุด}{แทนค่า}
+โครงข่ายมีนิวรอนซ่อนหนึ่งตัว $h=\tanh(w_1x)$ แล้วตอบ $y=w_2h$ ให้ $x=1.00$, $w_1=0.500$ และ $w_2=2.00$ ถ้าคำตอบที่ถูกคือ $t=1.50$ จงหา $y$ และ $J=(y-t)^2$
+
+\lead{ชั้นซ่อน} $h=\tanh(0.500)=0.4621$
+
+\lead{คำตอบ} $y=(2.00)(0.4621)=0.9242$
+
+\lead{ความผิด} $J=(0.9242-1.50)^2=0.332$
+
+\sense เครื่องตอบต่ำไป การแก้ที่ถูกต้องเพิ่ม $w_1$ หรือ $w_2$ หรือทั้งคู่ ตัวอย่างถัดไปจะหาว่าต้องเพิ่มตัวละเท่าไร
+\end{example}
+
+\section{เรียนจากความผิด}
+
+ในบทที่ 1 มีน้ำหนักตัวเดียว หาความชันได้ทันที คราวนี้ $w_1$ อยู่ลึกเข้าไปหนึ่งชั้น มันมีผลต่อ $J$ ผ่าน $h$ และ $y$ เราจึงใช้กฎลูกโซ่ไล่ย้อนจากคำตอบกลับไปหาต้นทาง
+\begin{align}
+\frac{\partial J}{\partial w_2}&=\frac{\partial J}{\partial y}\,\frac{\partial y}{\partial w_2}=2(y-t)\,h\label{eq:bp2}\\
+\frac{\partial J}{\partial w_1}&=\frac{\partial J}{\partial y}\,\frac{\partial y}{\partial h}\,\frac{\partial h}{\partial w_1}=2(y-t)\,w_2\,(1-h^2)\,x\label{eq:bp1}
+\end{align}
+โดยใช้ว่าอนุพันธ์ของ $\tanh a$ คือ $1-\tanh^2a$
+
+สังเกตว่า $2(y-t)$ ปรากฏในทั้งสองบรรทัด คำนวณครั้งเดียวแล้วส่งย้อนไปใช้ต่อได้ โครงข่ายที่มีน้ำหนักนับล้านจึงหาความชันครบทุกตัวได้ในเวลาไม่กี่เท่าของการคำนวณคำตอบ วิธีนี้คือ \textbf{การแพร่ย้อนกลับ} (backpropagation) ซึ่งรูเมลฮาร์ต ฮินตัน และวิลเลียมส์ ทำให้เป็นที่รู้จักในปี 1986
+
+\begin{example}{แก้ความผิดย้อนกลับ}{วิเคราะห์}
+จากตัวอย่างที่ 5.1 จงแก้น้ำหนักหนึ่งครั้งด้วย $\eta=0.100$ แล้วดูว่า $J$ ลดลงหรือไม่
+
+\lead{ความผิดที่ปลายทาง} $2(y-t)=2(0.9242-1.50)=-1.152$
+
+\lead{ชั้นนอก} $\partial J/\partial w_2=(-1.152)(0.4621)=-0.532$
+
+\lead{ชั้นใน} $\partial J/\partial w_1=(-1.152)(2.00)(1-0.4621^2)(1.00)=-1.811$
+
+\lead{แก้ทั้งคู่} $w_2=2.00+0.0532=2.053$ และ $w_1=0.500+0.1811=0.681$
+
+\lead{ตรวจ} $h=\tanh(0.681)=0.592$ ได้ $y=1.216$ และ $J=0.081$
+
+\sense น้ำหนักทั้งสองเพิ่มขึ้นตามที่คาด และความผิดลดเหลือราวหนึ่งในสี่จากการแก้ครั้งเดียว
+\end{example}
+
+\section{ให้เครื่องดัดเส้นแบ่งเอง}
+
+กลับไปที่อนุภาคสามชนิด คราวนี้ป้อนแค่โมเมนตัมกับอัตราเร็ว ไม่บอกสูตรมวล เราใช้ไลบรารี PyTorch ซึ่งทำการแพร่ย้อนกลับให้ในคำสั่งเดียว ผลเทียบกับสองวิธีเดิมอยู่ในตารางที่ \ref{tab:pid}
+
+\begin{table}[htb]
+\caption{สามวิธีแยกอนุภาค สอบด้วยอนุภาคใหม่ชุดเดียวกัน 3,000 ตัว}
+\label{tab:pid}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+วิธี & ข้อมูลที่ป้อน & ทายถูก\\
+\midrule
+เส้นแบ่งตรง & $pc$ และ $v/c$ & 94.2\%\\
+เส้นแบ่งตรงกับสูตรมวล & $(mc^2)^2$ & 99.0\%\\
+โครงข่ายลึก & $pc$ และ $v/c$ & 98.8\%\\
+\bottomrule
+\end{tabular*}\par}
+\end{table}
+
+\begin{tryit}{โครงข่ายลึกแยกอนุภาค}
+ส่วนที่ตัดมาคือการสร้างและฝึกโครงข่าย ไฟล์เต็มชื่อ \mbox{\texttt{ch05-deep.ipynb}}
+
+\lstinputlisting[firstline=15,lastline=29]{../code/ch05-deep.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch05-deep.txt}
+\end{tryit}
+
+ตารางที่ \ref{tab:pid} มีสองเรื่องให้คิด เรื่องแรก โครงข่ายดัดเส้นแบ่งเองได้จริง จาก 94.2\% ขึ้นมาเป็น 98.8\% โดยไม่มีใครบอกสูตร
+
+เรื่องที่สอง มันไม่ได้ชนะสูตรมวล ความต่าง 0.2\% คืออนุภาค 6 ตัวจาก 3,000 น้อยเกินกว่าจะบอกว่าใครดีกว่า แต่สูตรมวลใช้ตัวแปรเดียว ส่วนโครงข่ายนี้มีน้ำหนักและไบแอส 371 ตัว \textbf{ถ้ามีกฎฟิสิกส์ที่ดีอยู่แล้ว ให้ใช้กฎนั้นก่อน}
+
+\subsection{อ่านว่าผิดตรงไหน}
+
+ตารางตัวเลขท้ายผลลัพธ์เรียกว่า \textbf{เมทริกซ์ความสับสน} (confusion matrix) แถวคือชนิดจริง หลักคือชนิดที่เครื่องทาย โปรตอนถูกทุกตัว ส่วนที่ผิดคือไพออนสลับกับเคออน 35 ตัว ซึ่งตรงกับภาพที่ \ref{fig:pid} ที่สองชนิดนี้ซ้อนกันเมื่อโมเมนตัมสูง ตรงนั้นทั้งคู่วิ่งเกือบเท่าแสง เครื่องจับเวลาแยกไม่ออก ต่อให้โครงข่ายใหญ่แค่ไหนก็แก้ไม่ได้ ต้องแก้ที่เครื่องวัด
+
+\section{ท่องจำหรือเข้าใจ}
+
+ถึงเวลาตอบคำถามเปิดบท โครงข่ายสองชั้นซ่อนดู $\gamma$ ที่อัตราเร็ว 0 ถึง $0.9c$ จำนวน 200 ค่า แล้วถูกถามทั้งในและนอกช่วง
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.88\linewidth,height=1.95in,axis lines=left,xlabel={$v/c$},ylabel={$\gamma$},
+ xmin=0,xmax=1.04,ymin=0,ymax=7.8,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25}]
+\fill[mpLight,opacity=.10] (axis cs:0,0) rectangle (axis cs:0.9,7.6);
+\addplot[mpBlue,line width=1.1pt] table[x=b,y=true]{figures/gamma.dat};
+\addplot[mpRed,dashed,line width=1.1pt] table[x=b,y=net]{figures/gamma.dat};
+\node[font=\small,mpLight!75!black] at (axis cs:0.42,6.9){ช่วงที่ใช้ฝึก};
+\node[font=\small,mpBlue,anchor=east] at (axis cs:0.965,5.4){ค่าจริง};
+\node[font=\small,mpRed,anchor=east] at (axis cs:0.885,3.3){โครงข่าย};
+\end{axis}
+\end{tikzpicture}
+\caption[โครงข่ายทำนายแกมมาในและนอกช่วงที่ฝึก]{ในแถบสีสองเส้นทับกันสนิท พอพ้น $0.9c$ ค่าจริงพุ่งขึ้น แต่โครงข่ายเริ่มแบน}
+\label{fig:extra}
+\end{figure}
+
+\begin{tryit}{ถามเครื่องนอกห้องเรียน}
+ไฟล์ชื่อ \mbox{\texttt{ch05-extrapolate.ipynb}} ผลลัพธ์ที่ได้คือ
+\lstinputlisting[language={}]{../code/output/ch05-extrapolate.txt}
+
+\textbf{ลองเปลี่ยนแล้วสังเกต}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item ขยายช่วงฝึกเป็น 0 ถึง $0.98c$ คำตอบที่ $0.99c$ ดีขึ้นแค่ไหน
+\item ให้เครื่องเรียน $1/\gamma^2$ แทน $\gamma$ แล้วแปลงกลับ นอกช่วงดีขึ้นไหม
+\end{enumerate}
+\end{tryit}
+
+ที่ $0.999c$ ค่าจริงคือ 22.37 เครื่องตอบ 3.13 และตอบด้วยท่าทีเดียวกับตอนที่ตอบถูก ไม่มีคำเตือนใด ๆ เพราะโครงข่ายแบบนี้ไม่ได้ถูกสร้างมาให้บอกความไม่แน่ใจ
+
+การตอบในช่วงที่เคยเห็นเรียกว่า \textbf{การประมาณในช่วง} (interpolation) การตอบนอกช่วงเรียกว่า \textbf{การประมาณนอกช่วง} (extrapolation) โครงข่ายเก่งอย่างแรก แต่ไว้ใจไม่ได้ในอย่างหลัง ส่วนสูตรของไอน์สไตน์ได้มาจากสัจพจน์สองข้อ จึงใช้ได้ทุกอัตราเร็วที่ต่ำกว่าแสง
+
+\section{ใส่ฟิสิกส์ลงในเครื่อง}
+
+ถ้าเรารู้กฎบางข้ออยู่แล้ว เราใส่กฎนั้นลงในฟังก์ชันสูญเสียได้ วิธีนี้ชื่อ \textbf{โครงข่ายที่มีฟิสิกส์กำกับ} (physics-informed neural network)
+
+ลองกับมิวออนที่วิ่งด้วย $0.998c$ ให้ $N$ เป็นสัดส่วนที่เหลือ อายุเฉลี่ยที่คนบนพื้นวัดได้คือ $\gamma\tau=34.8$ ไมโครวินาที กฎการสลายเขียนได้ว่า
+\begin{equation}
+\frac{dN}{dt}=-\frac{N}{\gamma\tau}\label{eq:decay}
+\end{equation}
+
+เรามีข้อมูลแค่ 4 จุดในช่วง 15 ไมโครวินาทีแรก แต่อยากรู้ไปถึง 100 ไมโครวินาที จึงลงโทษเครื่องสองทาง
+\begin{equation}
+J=\underbrace{\frac14\sum_{i=1}^{4}\left(N(t_i)-y_i\right)^2}_{\text{ไม่ตรงข้อมูล}}+\underbrace{\frac1{101}\sum_{j=0}^{100}\left(\gamma\tau\frac{dN}{dt}+N\right)^2_{t=t_j}}_{\text{ผิดกฎฟิสิกส์}}\label{eq:pinn}
+\end{equation}
+พจน์แรกเทียบกับค่า $y_i$ ที่วัดได้ 4 จุด พจน์ที่สองคิดที่เวลา 101 ค่าตลอดช่วง โดยไม่ต้องมีผลการวัดที่เวลานั้น
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.88\linewidth,height=1.85in,axis lines=left,xlabel={เวลา ($\mu$s)},ylabel={สัดส่วนที่เหลือ},ylabel shift=3pt,
+ xmin=0,xmax=106,ymin=0,ymax=1.1,label style={font=\small},tick label style={font=\small},ymajorgrids,grid style={mpGray!25}]
+\addplot[mpBlue,line width=2.6pt,opacity=.35] table[x=t,y=true]{figures/pinn.dat};
+\addplot[mpRed,dashed,line width=1.1pt] table[x=t,y=plain]{figures/pinn.dat};
+\addplot[mpNight,line width=1pt] table[x=t,y=physics]{figures/pinn.dat};
+\addplot[only marks,mark=*,mark size=2.2pt,mpLight] table[x=t,y=y]{figures/pinn-data.dat};
+\node[font=\small,mpRed,anchor=west] at (axis cs:56,0.64){เรียนจากข้อมูลอย่างเดียว};
+\node[font=\small,mpNight,anchor=west] at (axis cs:17,0.12){ข้อมูลกับฟิสิกส์};
+\node[font=\small,mpLight!80!black,anchor=west] at (axis cs:14,0.8){ข้อมูล 4 จุด};
+\end{axis}
+\end{tikzpicture}
+\caption[โครงข่ายที่มีและไม่มีฟิสิกส์กำกับ]{แถบสีฟ้าคือค่าจริง เส้นเข้มที่มีฟิสิกส์กำกับทับค่าจริงตลอดช่วง เส้นประแดงเริ่มออกนอกทางหลังข้อมูลหมด}
+\label{fig:pinn}
+\end{figure}
+
+\begin{tryit}{ฟิสิกส์ในฟังก์ชันสูญเสีย}
+คำสั่ง \texttt{grad} หา $dN/dt$ ของโครงข่าย ไฟล์เต็มชื่อ \mbox{\texttt{ch05-pinn.ipynb}}
+
+\lstinputlisting[firstline=17,lastline=25]{../code/ch05-pinn.py}
+
+ผลลัพธ์ที่ได้
+\lstinputlisting[language={}]{../code/output/ch05-pinn.txt}
+
+\textbf{ลองเปลี่ยนแล้วสังเกต} เปลี่ยน \texttt{life} เฉพาะในบรรทัด \texttt{J = J + ...} เป็น 2.20 เหมือนคนที่ลืมเวลายืด แล้วดูว่า $J$ ยังลดลงใกล้ศูนย์ไหม
+\end{tryit}
+
+ที่ 100 ไมโครวินาที ค่าจริงคือ 0.056 เครื่องที่มีฟิสิกส์ได้ 0.057 เครื่องที่มีแต่ข้อมูลได้ 0.296 ผิดไปห้าเท่า
+
+อย่าลืมว่าเราบอกกฎที่ถูกให้มัน สำหรับโจทย์นี้แก้สมการด้วยมือก็ได้คำตอบแล้ว วิธีนี้มีประโยชน์จริงเมื่อสมการแก้ด้วยมือไม่ได้ หรือเมื่อรู้กฎแต่ไม่รู้ค่าคงที่บางตัว
+
+\section{เครื่องเรียนรู้ในงานฟิสิกส์จริง}
+
+\lead{หาอนุภาคใหม่} ปี 2014 บัลดี (Pierre Baldi) และคณะแสดงด้วยข้อมูลจำลองของเครื่องชนอนุภาคว่า โครงข่ายลึกแยกสัญญาณออกจากพื้นหลังได้ดีกว่าวิธีเดิมสูงสุด 8\% โดยไม่ต้องให้คนออกแบบตัวแปรช่วย
+
+\lead{ฟังคลื่นความโน้มถ่วง} ปี 2018 จอร์จ (Daniel George) กับอูเอร์ตา (E. A. Huerta) ฝึกโครงข่ายให้หาคลื่นความโน้มถ่วงในข้อมูลจริงของไลโก ได้ความไวใกล้เคียงวิธีมาตรฐาน แต่ใช้การคำนวณน้อยกว่ามาก
+
+\lead{ค้นหาสมการ} ปี 2020 อูเดรสคูกับเท็กมาร์ก (Udrescu \& Tegmark) สร้างโปรแกรมที่รับตารางตัวเลขแล้วคืนสูตร เมื่อทดสอบกับ 100 สมการจากตำราของไฟน์แมน มันหาพบครบทุกสมการ
+
+ความสัมพันธ์นี้ไม่ได้ไปทางเดียว รางวัลโนเบลสาขาฟิสิกส์ปี 2024 มอบให้ฮอปฟีลด์ (John Hopfield) กับฮินตัน (Geoffrey Hinton) ผู้วางรากฐานโครงข่ายประสาทเทียมโดยใช้แนวคิดจากฟิสิกส์เชิงสถิติ
+
+\subsection{ตรวจคำตอบจากแชตบอต}
+
+แชตบอตที่คุณใช้ถามการบ้านก็เป็นโครงข่ายลึก มันอธิบายเก่ง แต่ตอบผิดด้วยน้ำเสียงมั่นใจได้เหมือนโครงข่ายในภาพที่ \ref{fig:extra} ก่อนเชื่อคำตอบฟิสิกส์ ให้ตรวจสามข้อ
+
+\begin{enumerate}[leftmargin=0.75in,itemsep=2pt]
+\item \textbf{หน่วย} สองข้างของสมการหน่วยตรงกันไหม
+\item \textbf{กรณีสุดขั้ว} เมื่อ $v$ น้อยมากได้สูตรนิวตันไหม เมื่อ $v$ ใกล้ $c$ ได้ผลที่เป็นไปได้ไหม
+\item \textbf{แทนเลขเอง} คำนวณซ้ำด้วยมือหรือด้วย Python อย่างน้อยหนึ่งชุด
+\end{enumerate}
+
+ทั้งสามข้อคือ “สมเหตุผลไหม” ที่คุณฝึกมาตลอดเล่ม
+
+\begin{misconception}
+\textbf{“ยิ่งโครงข่ายใหญ่ยิ่งถูก”}\\
+ขนาดช่วยได้เมื่อข้อมูลมีคำตอบอยู่ในนั้น ถ้าเครื่องวัดแยกไพออนกับเคออนไม่ออก โครงข่ายก็แยกไม่ออก
+
+\textbf{“ทายถูก 99\% แปลว่าเครื่องเข้าใจ”}\\
+ความเข้าใจต้องสอบนอกช่วงที่เคยเห็น โครงข่ายในบทนี้สอบตก
+
+\textbf{“มีปัญญาประดิษฐ์แล้วไม่ต้องเรียนฟิสิกส์”}\\
+แรพิดิตี สูตรมวล และกฎการสลาย ล้วนเป็นฟิสิกส์ที่คนใส่ให้เครื่อง
+\end{misconception}
+
+\begin{chapsummary}
+\textbf{คำตอบของคำถามเปิดบท}\\
+ข้อ B ถูก เครื่องตอบ 3.13 แทน 22.4 และไม่เตือน มันเรียนรูปร่างกราฟในช่วงที่เห็น ไม่ได้เรียนเหตุผล
+
+\textbf{แนวคิดหลัก}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item โครงข่ายคือนิวรอนต่อกันเป็นชั้น โดยมีเส้นโค้งคั่นระหว่างชั้น
+\item การแพร่ย้อนกลับคือกฎลูกโซ่ที่ไล่จากคำตอบกลับไปหาน้ำหนัก
+\item เครื่องเชื่อได้ในช่วงที่เคยฝึก และไว้ใจไม่ได้นอกช่วง
+\item ใส่ฟิสิกส์ได้ทั้งทางตัวแปรที่ป้อนและทางฟังก์ชันสูญเสีย
+\end{itemize}
+
+\textbf{สมการที่ต้องใช้เป็น}
+\[
+\mathbf h=\tanh(\mathbf W\mathbf x+\mathbf b)\qquad w_{\text{ใหม่}}=w-\eta\,\frac{\partial J}{\partial w}\qquad P_k=\frac{e^{s_k}}{\sum_je^{s_j}}
+\]
+
+\textbf{ถามตัวเองก่อนปิดบท}\\
+ถ้าเพื่อนเอาผลจากปัญญาประดิษฐ์มาให้ดู คุณจะถามอะไรก่อน
+\end{chapsummary}
+
+\section*{แบบฝึกหัดบทที่ 5}
+\noindent ข้อคี่มีเฉลยละเอียด ข้อคู่มีเฉพาะคำตอบ
+
+\subsection*{ทบทวนแนวคิด}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=4pt]
+\item เพื่อนฝึกโครงข่ายแล้วรายงานว่าทายถูก 100\% โดยวัดจากข้อมูลที่ใช้ฝึก ผลนี้เชื่อได้แค่ไหน ควรทำอะไรเพิ่ม
+\item ถ้าเปลี่ยน $\tanh$ ทุกตัวในโครงข่ายเป็น $f(a)=3a$ โครงข่ายจะแบ่งพื้นที่ด้วยเส้นโค้งได้ไหม
+\end{enumerate}
+
+\subsection*{ฝึกคำนวณ}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=4pt,start=3]
+\item โครงข่ายในหัวข้อ 5.5 มีข้อมูลเข้า 1 ค่า ชั้นซ่อนสองชั้น ชั้นละ 32 ตัว และคำตอบ 1 ค่า มีน้ำหนักกับไบแอสรวมกี่ตัว
+\item ใช้โครงข่ายในตัวอย่างที่ 5.1 แต่ให้ $w_1=0.300$ และ $w_2=1.50$ จงหา $y$
+\item ใช้ตัวอย่างที่ 5.1 แต่เปลี่ยนคำตอบที่ถูกเป็น $t=1.00$ จงหา $\partial J/\partial w_1$ และ $\partial J/\partial w_2$
+\item จากเมทริกซ์ความสับสนในหัวข้อ 5.4 ไพออนกับเคออนถูกทายถูกชนิดละกี่เปอร์เซ็นต์
+\end{enumerate}
+
+\subsection*{คิดต่อยอด}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=4pt,start=7]
+\item ถ้าใส่ค่า 2.20 ไมโครวินาทีแทน 34.8 ในพจน์ฟิสิกส์ของสมการ (\ref{eq:pinn}) โครงข่ายจะเป็นอย่างไร และเราใช้อาการนี้ตรวจอะไรได้
+\item แชตบอตตอบว่ายานที่วิ่ง $0.80c$ ยิงหัวสำรวจไปข้างหน้าด้วย $0.60c$ หัวสำรวจจะเร็ว $1.40c$ เทียบกับโลก การตรวจข้อไหนในสามข้อจับผิดได้เร็วที่สุด และคำตอบที่ถูกคืออะไร
+\end{enumerate}
+
+\clearpage
+\section*{เฉลยแบบฝึกหัด}
+\begin{solutions}
+\textbf{ข้อ 1}\quad ยังเชื่อไม่ได้ เครื่องอาจแค่จำคำตอบ ต้องสอบด้วยข้อมูลที่ไม่เคยใช้ฝึก และถ้าจะใช้งานนอกช่วงเดิม ต้องมีข้อมูลทดสอบในช่วงใหม่นั้นด้วย
+
+\textbf{ข้อ 2}\quad ไม่ได้ ผลคูณของเส้นตรงยังเป็นเส้นตรง
+
+\textbf{ข้อ 3}\quad แต่ละชั้นมีน้ำหนักเท่ากับจำนวนเข้าคูณจำนวนออก และมีไบแอสเท่ากับจำนวนออก
+\[
+(1\times32+32)+(32\times32+32)+(32\times1+1)=64+1056+33=1153
+\]
+
+\textbf{ข้อ 4}\quad 0.437
+
+\textbf{ข้อ 5}\quad จากตัวอย่างที่ 5.1 $h=0.4621$ และ $y=0.9242$ ดังนั้น $2(y-t)=-0.1515$
+\[
+\frac{\partial J}{\partial w_2}=(-0.1515)(0.4621)=-0.0700
+\]
+\[
+\frac{\partial J}{\partial w_1}=(-0.1515)(2.00)(1-0.4621^2)=-0.238
+\]
+ความชันเล็กกว่าเดิมเพราะคำตอบใกล้ถูกแล้ว ก้าวจึงสั้นลงเอง
+
+\textbf{ข้อ 6}\quad ไพออน 97.3\% และเคออน 99.1\%
+
+\textbf{ข้อ 7}\quad พจน์ฟิสิกส์บังคับให้สัดส่วนลดเร็วมาก จนที่ 15 ไมโครวินาทีควรเหลือราว 0.1\% แต่ข้อมูลบอกว่าเหลือราว 65\% เครื่องทำตามทั้งสองอย่างพร้อมกันไม่ได้ $J$ จึงค้างอยู่สูงไม่ว่าจะฝึกนานแค่ไหน อาการนี้บอกว่ากฎที่ใส่ไปขัดกับข้อมูล จึงใช้ทดสอบทฤษฎีได้
+
+\textbf{ข้อ 8}\quad กรณีสุดขั้ว เพราะได้ค่าเกิน $c$ คำตอบที่ถูกคือ $0.946c$
+\end{solutions}
+
+\section*{เอกสารอ้างอิง}
+\begin{refs}
+Baldi, P., Sadowski, P., \& Whiteson, D. (2014). Searching for exotic particles in high-energy physics with deep learning. \textit{Nature Communications, 5}, 4308. https://doi.org/10.1038/ncomms5308
+
+George, D., \& Huerta, E. A. (2018). Deep learning for real-time gravitational wave detection and parameter estimation: Results with Advanced LIGO data. \textit{Physics Letters B, 778}, 64--70.
+
+Raissi, M., Perdikaris, P., \& Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. \textit{Journal of Computational Physics, 378}, 686--707. https://doi.org/10.1016/j.jcp.2018.10.045
+
+Rumelhart, D. E., Hinton, G. E., \& Williams, R. J. (1986). Learning representations by back-propagating errors. \textit{Nature, 323}, 533--536. https://doi.org/10.1038/323533a0
+
+Udrescu, S.-M., \& Tegmark, M. (2020). AI Feynman: A physics-inspired method for symbolic regression. \textit{Science Advances, 6}(16), eaay2631. https://doi.org/10.1126/sciadv.aay2631
+\end{refs}

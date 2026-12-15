@@ -1,0 +1,159 @@
+% ===== ปก =====
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\begin{tikzpicture}[x=1in,y=1in]
+  \useasboundingbox (0,0) rectangle (6,9);\clip (0,0) rectangle (6,9);
+  \shade[top color=mpNight!70!black,bottom color=mpBlue!80] (0,0) rectangle (6,9);
+  \pgfmathsetseed{11}
+  \foreach \i in {1,...,130}{\pgfmathsetmacro\sx{rnd*6}\pgfmathsetmacro\sy{1.9+rnd*7}\pgfmathsetmacro\sr{0.004+rnd*0.009}\fill[white,opacity=0.6] (\sx,\sy) circle[radius=\sr];}
+  \begin{scope}[yshift=-0.32in]
+  % กรวยแสง
+  \shade[left color=mpLight!10!mpBlue,right color=mpLight!45!mpBlue,opacity=.55] (3,3.6)--(1.55,5.05) arc[start angle=180,end angle=360,x radius=1.45,y radius=.3]--cycle;
+  \shade[left color=mpLight!10!mpBlue,right color=mpLight!45!mpBlue,opacity=.35] (3,3.6)--(1.55,2.15) arc[start angle=180,end angle=360,x radius=1.45,y radius=.3]--cycle;
+  \draw[mpLight,line width=1.3pt] (1.55,5.05)--(4.45,2.15) (4.45,5.05)--(1.55,2.15);
+  \draw[mpLight,line width=1pt] (3,5.05) ellipse[x radius=1.45,y radius=.3] (3,2.15) ellipse[x radius=1.45,y radius=.3];
+  \draw[white,line width=1.6pt] (2.72,2.0) .. controls (2.85,2.9) and (2.95,3.2) .. (3,3.6) .. controls (3.07,4.1) and (3.3,4.5) .. (3.38,5.0);
+  \fill[white] (3,3.6) circle[radius=.06];
+  % โครงข่ายในกรวย
+  \foreach \a in {200,235,270,305,340}{\draw[white,opacity=.45,line width=.6pt] (3,3.6)--($(3,5.05)+({1.45*cos(\a)},{.3*sin(\a)})$);
+    \draw[white,opacity=.45,line width=.6pt] (3,3.6)--($(3,2.15)+({1.45*cos(\a)},{.3*sin(\a)})$);
+    \fill[mpLight!60!white] ($(3,5.05)+({1.45*cos(\a)},{.3*sin(\a)})$) circle[radius=.045] ($(3,2.15)+({1.45*cos(\a)},{.3*sin(\a)})$) circle[radius=.045];}
+  \end{scope}
+\end{tikzpicture}}}
+{\raggedleft\color{white}\thaifont
+\vspace*{0.05in}
+{\fontsize{34}{44}\selectfont\bfseries ฟิสิกส์ยุคใหม่\par}
+{\fontsize{25}{36}\selectfont\bfseries กับปัญญาประดิษฐ์\par}
+\vspace{8pt}
+{\fontsize{15}{22}\selectfont เรียนสัมพัทธภาพด้วย Python และการเรียนรู้เชิงลึก\par}
+\vspace{8pt}
+{\fontsize{17}{24}\selectfont\bfseries\color{mpLight!75!white} ภาค 1 เวลาและอวกาศ\par}
+\vspace*{\fill}
+{\fontsize{17}{24}\selectfont\bfseries ชีวะ ทัศนา\par}
+\vspace{3pt}{\small ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569\par}}
+\clearpage
+% ===== ข้อมูลหนังสือ =====
+\thispagestyle{empty}
+\vspace*{\fill}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\small\raggedright
+\textbf{ฟิสิกส์ยุคใหม่กับปัญญาประดิษฐ์ ภาค 1 เวลาและอวกาศ}\\เรียนสัมพัทธภาพด้วย Python และการเรียนรู้เชิงลึก
+
+ชีวะ ทัศนา\\สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม\\คณะวิทยาศาสตร์และเทคโนโลยี\\มหาวิทยาลัยราชภัฏรำไพพรรณี
+
+ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569
+
+ปรับปรุงและเขียนใหม่จาก \textit{สัมพัทธภาพพิเศษ} (ชีวะ ทัศนา, 2557) เนื้อหาปัญญาประดิษฐ์และโค้ดเขียนขึ้นใหม่ ภาพประกอบทั้งหมดวาดขึ้นใหม่สำหรับหนังสือเล่มนี้
+
+\textbf{สัญญาอนุญาต} © 2569 ชีวะ ทัศนา เนื้อหาและภาพใช้สัญญา CC BY-NC 4.0 คือแจกจ่ายและดัดแปลงได้เมื่ออ้างชื่อผู้เขียน และไม่ใช้เพื่อการค้า ส่วนโค้ดใช้สัญญา MIT
+
+\textbf{ไฟล์ประกอบ} {\footnotesize\url{\mediaurl}}
+
+\textbf{ภาพปก} กรวยแสงในกาลอวกาศ แกนตั้งคือเวลา ผิวกรวยคือเส้นทางของแสง เส้นสีขาวคือเส้นทางของวัตถุ ซึ่งต้องอยู่ภายในกรวยเสมอ เพราะไม่มีวัตถุใดเร็วกว่าแสง เส้นบางที่พุ่งเข้าหาจุดกลางคือโครงข่ายประสาทเทียม
+\par}
+\clearpage
+{\hypersetup{linkcolor=mpInk}
+\tableofcontents
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญภาพ}{\linespread{1.12}\selectfont\listoffigures}
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญตาราง}\listoftables}
+\chapter*{อ่านหนังสือเล่มนี้อย่างไร}
+\addcontentsline{toc}{chapter}{อ่านหนังสือเล่มนี้อย่างไร}
+\markboth{อ่านหนังสือเล่มนี้อย่างไร}{}
+
+ภาคนี้มีห้าบท สี่บทแรกเล่าเรื่องเดียวต่อกัน บทที่ 1 ตั้งปัญหาว่าแสงไม่ยอมทำตามกฎการบวกความเร็ว บทที่ 2 ยอมรับข้อนั้นแล้วพบว่าเวลาและความยาวต้องเปลี่ยน บทที่ 3 ใช้ผลที่ได้กับความเร็วและสีของแสง บทที่ 4 ใช้กับมวลและพลังงาน ส่วนบทที่ 5 ถามว่าเครื่องเรียนเรื่องทั้งหมดนี้ได้แค่ไหน ถ้าอ่านครั้งแรกควรอ่านตามลำดับ
+
+ความรู้ที่ต้องมีคือพีชคณิต ทฤษฎีบทพีทาโกรัส และกลศาสตร์ระดับมัธยมปลาย แคลคูลัสใช้ในส่วนที่มาของสมการท้ายบทที่ 4 ซึ่งข้ามได้ และในหัวข้อปัญญาประดิษฐ์ ซึ่งใช้แค่อนุพันธ์กับกฎลูกโซ่
+
+ทุกบทเดินตามลำดับเดียวกัน
+
+\begin{itemize}[leftmargin=0.75in,itemsep=2pt]
+\item \textbf{ทายก่อนอ่าน} ให้ตอบจริงก่อนพลิกหน้า การทายผิดแล้วรู้ว่าผิดตรงไหน ช่วยให้จำได้นานกว่าการอ่านผ่าน
+\item \textbf{ตัวอย่าง} มีสามระดับ คือแทนค่า วิเคราะห์ และประยุกต์ ทุกข้อปิดด้วย “สมเหตุผลไหม”
+\item \textbf{เข้าใจผิดบ่อย} รวมจุดที่คนส่วนใหญ่พลาด
+\item \textbf{ลองเอง} เป็นโค้ด Python สั้น ๆ ถ้าไม่เคยเขียน ให้อ่านภาคผนวกก่อน
+\item \textbf{สรุปหนึ่งหน้า} กลับไปตอบคำถามเปิดบท
+\end{itemize}
+
+ตัวละครสองคนอยู่กับเราตลอดเล่ม มีนาอยู่บนยานหรือรถไฟ ภูมิอยู่บนพื้น เมื่อสับสน ให้ถามก่อนว่าตอนนี้กำลังมองจากตาของใคร
+
+\clearpage
+\section*{บันไดปัญญาประดิษฐ์ห้าขั้น}
+
+ท้ายบทที่ 1 ถึง 4 มีหัวข้อปัญญาประดิษฐ์บทละหนึ่งหัวข้อ แต่ละหัวข้อใช้ฟิสิกส์ที่เพิ่งเรียนเป็นโจทย์ และเพิ่มแนวคิดใหม่ทีละเรื่อง ถ้าสนใจเฉพาะฟิสิกส์ ข้ามหัวข้อเหล่านี้ได้โดยไม่เสียความต่อเนื่อง แต่ถ้าจะอ่านบทที่ 5 ควรอ่านให้ครบทั้งสี่ขั้นก่อน
+
+\medskip
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+ขั้น & โจทย์ฟิสิกส์ & แนวคิดของเครื่อง\\
+\midrule
+1 & หาความเร็วรถไฟจากข้อมูล & ฟังก์ชันสูญเสีย และการเคลื่อนลงตามความชัน\\
+2 & หาตัวประกอบเวลายืดของมิวออน & ข้อมูลฝึก และข้อมูลทดสอบ\\
+3 & บวกความเร็วแบบไอน์สไตน์ & นิวรอน และลักษณะเด่น\\
+4 & แยกไพออน เคออน โปรตอน & การจำแนก และซอฟต์แมกซ์\\
+5 & รวมทั้งหมด & โครงข่ายลึก การแพร่ย้อนกลับ และฟิสิกส์กำกับ\\
+\bottomrule
+\end{tabular*}\par}
+
+\medskip
+ข้อมูลในหัวข้อเหล่านี้จำลองขึ้นทั้งหมด จึงใช้สาธิตวิธีการ ไม่ใช่หลักฐานของทฤษฎี หลักฐานจริงอยู่ในเนื้อหาฟิสิกส์ของแต่ละบท
+
+\clearpage
+\section*{ไฟล์ประกอบและวิธีเปิด}
+
+กล่องลองเองและภาพเคลื่อนไหวมีไฟล์แจกพร้อมหนังสือในโฟลเดอร์ \texttt{notebooks} เปิดใช้ได้โดยไม่ต้องติดตั้งโปรแกรมเพิ่ม
+
+\begin{itemize}[leftmargin=0.75in,itemsep=2pt]
+\item \textbf{ไฟล์ .ipynb} คือสมุดโค้ดที่มีคำอธิบายกับโค้ดอยู่ด้วยกัน เปิดเว็บ colab.research.google.com ลงชื่อเข้าใช้ด้วยบัญชี Google เลือกอัปโหลดไฟล์ แล้วกดปุ่มเล่นหน้าช่องโค้ด
+\item \textbf{ไฟล์ .html} ดับเบิลคลิกเพื่อเปิดในเบราว์เซอร์ ใช้ได้แม้ไม่มีอินเทอร์เน็ต
+\end{itemize}
+\ifx\mediaurl\empty\else\begin{center}\onecode{\mediaurl}{ดาวน์โหลดไฟล์ประกอบทุกบท}\end{center}\fi
+
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+บท & ไฟล์ & เรื่อง\\
+\midrule
+1 & \texttt{ch01-race.ipynb} & แข่งว่ายน้ำหลายรอบ\\
+1 & \texttt{ch01-learn-u.ipynb} & เครื่องหาความเร็วรถไฟ\\
+2 & \texttt{light-clock.html} & นาฬิกาแสงสองเรือน\\
+2 & \texttt{ch02-muon.ipynb} & มิวออนหนึ่งล้านตัว\\
+2 & \texttt{ch02-learn-gamma.ipynb} & เครื่องหาตัวประกอบเวลายืด\\
+3 & \texttt{ch03-boost.ipynb} & จรวดแปดท่อน\\
+3 & \texttt{ch03-neuron.ipynb} & นิวรอนเรียนบวกความเร็ว\\
+4 & \texttt{ch04-lhc.ipynb} & โปรตอนห้าด่านที่เซิร์น\\
+4 & \texttt{ch04-classify.ipynb} & เครื่องแยกอนุภาค\\
+5 & \texttt{ch05-deep.ipynb} & โครงข่ายลึกแยกอนุภาค\\
+5 & \texttt{ch05-extrapolate.ipynb} & ถามเครื่องนอกห้องเรียน\\
+5 & \texttt{ch05-pinn.ipynb} & ฟิสิกส์ในฟังก์ชันสูญเสีย\\
+\bottomrule
+\end{tabular*}\par}
+
+\clearpage
+\section*{สัญลักษณ์ที่ใช้ตลอดภาค 1}
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.62\linewidth}l@{}}
+\toprule
+สัญลักษณ์ & ความหมาย & พบครั้งแรก\\
+\midrule
+$c$ & อัตราเร็วแสงในสุญญากาศ $3.00\times10^8\unit{m/s}$ & บทที่ 1\\
+$S,\ S'$ & กรอบของภูมิ และกรอบของมีนา & บทที่ 1\\
+$u$ & ความเร็วของกรอบ $S'$ เทียบกับ $S$ & บทที่ 1\\
+$v,\ v'$ & ความเร็วของวัตถุที่วัดใน $S$ และ $S'$ & บทที่ 1\\
+$\lambda$ & ความยาวคลื่น & บทที่ 1\\
+$w,\ J$ & น้ำหนักที่เครื่องเรียน และฟังก์ชันสูญเสีย & บทที่ 1\\
+$\eta$ & อัตราการเรียนรู้ & บทที่ 1\\
+$\beta$ & $u/c$ อัตราเร็วเทียบกับแสง & บทที่ 2\\
+$\gamma$ & $1/\sqrt{1-\beta^2}$ ตัวประกอบลอเรนตซ์ (บทที่ 4 คิดจาก $v$ ของอนุภาค) & บทที่ 2\\
+$\Delta t_0,\ \Delta t$ & เวลาเฉพาะ และเวลาที่วัดในกรอบอื่น & บทที่ 2\\
+$L_0,\ L$ & ความยาวเฉพาะ และความยาวที่วัดในกรอบอื่น & บทที่ 2\\
+$\tau$ & อายุเฉลี่ยของอนุภาค & บทที่ 2\\
+$f,\ T$ & ความถี่ และคาบ & บทที่ 3\\
+$z$ & เรดชิฟต์ $(\lambda-\lambda_0)/\lambda_0$ & บทที่ 3\\
+$\varphi$ & แรพิดิตี นิยามจาก $v/c=\tanh\varphi$ & บทที่ 3\\
+$m$ & มวลเมื่ออยู่นิ่ง เป็นค่าคงที่ & บทที่ 4\\
+$p$ & โมเมนตัม $\gamma mv$ & บทที่ 4\\
+$E,\ K$ & พลังงานรวม $\gamma mc^2$ และพลังงานจลน์ & บทที่ 4\\
+$\mathbf W,\ \mathbf b$ & ตารางน้ำหนัก และไบแอสของโครงข่าย & บทที่ 5\\
+\bottomrule
+\end{tabular*}\par}
+
+\noindent เลขศูนย์ห้อยที่ $\lambda_0$ และ $f_0$ หมายถึงค่าที่วัดในกรอบของแหล่งกำเนิด
