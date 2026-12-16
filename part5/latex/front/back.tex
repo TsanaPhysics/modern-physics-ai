@@ -1,0 +1,7 @@
+% ===== ปกหลัง ===== ไฟล์ปกสร้างจากโฟลเดอร์ ปกหนังสือ/
+\clearpage
+% รุ่นพิมพ์: ปกหลังต้องอยู่หน้าคู่ ถ้ายังเป็นหน้าคี่ให้เว้นหน้าว่างหนึ่งหน้า
+\makeatletter\if@twoside\ifodd\value{page}\thispagestyle{empty}\null\clearpage\fi\fi\makeatother
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=6in,height=9in]{figures/back-cover.pdf}}}
+\null\clearpage
