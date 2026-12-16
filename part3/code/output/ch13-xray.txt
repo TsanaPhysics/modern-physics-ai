@@ -1,0 +1,5 @@
+slope^2 = 10.55 eV   (hydrogen rule: 10.20)
+charge hidden by inner electron = 1.29
+line at  6.930 keV -> Z = 26.92
+line at  8.398 keV -> Z = 29.51
+line at 10.551 keV -> Z = 32.92

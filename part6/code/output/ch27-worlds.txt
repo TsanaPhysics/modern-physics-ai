@@ -1,0 +1,6 @@
+1580 supernovae    matter  Lambda    miss   age (Gyr)
+matter only               1.00    0.00    1331       9.3
+empty                     0.00    0.00     718      14.0
+matter we can weigh       0.30    0.00     817      11.3
+with Lambda               0.30    0.70     688      13.5
+best flat world: matter 0.349 (from 0.331 to 0.368), miss 681

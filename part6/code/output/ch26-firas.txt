@@ -1,0 +1,4 @@
+best temperature        2.7250 K
+total miss, 43 points   49
+typical gap             39 millionths of the peak
+total miss at 2.726 K   16944

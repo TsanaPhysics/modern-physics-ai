@@ -1,0 +1,3 @@
+truth inside 1 error bar: 67%
+truth inside 2 error bars: 95%
+real sky: matter 0.354 +- 0.019

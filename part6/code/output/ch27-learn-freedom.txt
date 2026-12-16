@@ -1,0 +1,5 @@
+dark energy   free numbers   miss, all seen   miss, hidden (stars + rulers)
+constant           0             698.0             703.5   (687.3 + 16.1)
+line               2             689.5             724.8   (682.6 + 42.3)
+           today w = -0.85, long ago w = -1.18
+network           73             682.7            1119.6   (683.6 + 436.0)

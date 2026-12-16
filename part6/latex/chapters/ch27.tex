@@ -1,0 +1,313 @@
+\chapteropen{สสารมืด พลังงานมืด และชะตาของเอกภพ}{%
+  \fill[mpNight!50!black] (0,0) rectangle (6,2.2);
+  \begin{scope}[shift={(0,2.75)}]
+  \draw[white,opacity=.35,line width=1.2pt] plot[domain=0:5.2,samples=60] ({.4+\x},{1.15*(\x/3)^(.667)});
+  \draw[mpLight!70!white,line width=3pt] plot[domain=0:5.1,samples=80] ({.4+\x},{.95*((exp(.62*\x)-exp(-.62*\x))/(exp(1.86)-exp(-1.86)))^(.667)});
+  \fill[white] (3.4,.95) circle[radius=.075];
+  \end{scope}
+}{เราโยนของขึ้นฟ้า\\แล้วมันพุ่งหนีเร็วขึ้นเอง\\อะไรผลักมัน}
+
+\section*{ทายก่อนอ่าน}
+
+แรงโน้มถ่วงดึงทุกอย่างเข้าหากัน การขยายของเอกภพจึงควรช้าลง ปี 1998 สองทีมวัดว่าช้าลงเท่าไร พวกเขาพบอะไร
+
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=0.75in,itemsep=2pt]
+\item ช้าลงมาก วันหนึ่งจะหดกลับ
+\item ช้าลงเล็กน้อย จะขยายต่อไปเรื่อย~ๆ
+\item เร็วขึ้น
+\end{enumerate}
+
+\subsection*{จบบทนี้แล้วคุณจะทำได้}
+\begin{itemize}[leftmargin=0.75in,itemsep=1pt]
+\item คำนวณความหนาแน่นวิกฤตและแปลเป็นจำนวนโปรตอน
+\item ใช้สมการฟรีดมันน์หาอัตราการขยายในอดีตและอนาคต
+\item อ่านหลักฐานจากซูเปอร์โนวาว่าการขยายกำลังเร่ง
+\item ตัดสินว่าควรให้อิสระแก่แบบจำลองแค่ไหนด้วยข้อมูลที่ซ่อนไว้
+\end{itemize}
+
+\section{ชั่งเอกภพ}
+
+โยนลูกบอลขึ้นไป มันจะตกกลับหรือหนีไปเลย ขึ้นกับว่าเร็วแค่ไหนเทียบกับแรงดึง เอกภพที่กำลังขยายก็มีเส้นแบ่งคล้ายกัน คือ \textbf{ความหนาแน่นวิกฤต}
+\begin{equation}
+\rho_c=\frac{3H_0^2}{8\pi G}\label{eq:rhoc}
+\end{equation}
+ถ้าความหนาแน่นรวมเท่ากับค่านี้พอดี ที่ว่างจะแบน เส้นขนานไม่มีวันบรรจบกัน
+
+\begin{example}{ว่างเปล่าแค่ไหน}{แทนค่า}
+จงหาความหนาแน่นวิกฤตเมื่อ $H_0=70\unit{km/s/Mpc}=2.27\times10^{-18}\unit{s^{-1}}$
+\[
+\rho_c=\frac{3(2.27\times10^{-18})^2}{8\pi(6.67\times10^{-11})}=9.2\times10^{-27}\unit{kg/m^3}
+\]
+โปรตอนหนึ่งตัวหนัก $1.67\times10^{-27}\unit{kg}$ จึงเท่ากับโปรตอน 5.5 ตัวต่อลูกบาศก์เมตร
+
+\sense สุญญากาศที่ดีที่สุดในห้องทดลองยังแน่นกว่านี้เป็นล้านเท่า ตัวเราหนาแน่นกว่าค่าเฉลี่ยของเอกภพราว $10^{29}$ เท่า เอกภพเกือบทั้งหมดคือที่ว่าง
+\end{example}
+
+เราบอกปริมาณของแต่ละอย่างเป็นเศษส่วนของ $\rho_c$ เขียนด้วย $\Omega$ ริ้วในบทที่ 26 บอกว่าผลรวมใกล้ 1 มาก แต่สิ่งที่ชั่งได้ไม่ถึงหนึ่งในสาม
+
+\begin{table}[htb]
+\caption{เอกภพวันนี้ทำจากอะไร (ดาวเทียมพลังก์ ปี 2018)}\label{tab:budget}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr>{\raggedright\arraybackslash}p{0.48\linewidth}@{}}
+\toprule
+ส่วน & สัดส่วน & รู้อะไรบ้าง\\
+\midrule
+สสารธรรมดา & 4.9\% & อะตอม ดาว ดาวเคราะห์ แก๊ส และเรา\\
+สสารมืด & 26.6\% & ดึงดูดด้วยแรงโน้มถ่วง ไม่จับกับแสง ยังไม่รู้ว่าเป็นอนุภาคอะไร\\
+พลังงานมืด & 68.5\% & ทำให้การขยายเร่ง แทบไม่เจือจางเมื่อที่ว่างยืด\\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+\section{ชั่งด้วยแสงที่เลี้ยว}
+
+บทที่ 23 เล่าหลักฐานของสสารมืดจากดาวที่โคจรเร็วเกินไป ยังมีวิธีชั่งที่ไม่ต้องรู้เลยว่าอะไรเคลื่อนที่อย่างไร คือดูว่ามวลดัดแสงไปเท่าไร
+
+ถ้าแหล่งแสงอยู่หลังก้อนมวลพอดี แสงจะเลี้ยวเข้ามาทุกด้านจนเห็นเป็นวงแหวน รัศมีเชิงมุมของวงแหวน $\theta$ บอกมวลข้างในได้
+\begin{equation}
+M=\frac{\theta^2c^2}{4G}D\label{eq:ring}
+\end{equation}
+$D$ คือระยะที่รวมตำแหน่งของผู้สังเกต ก้อนมวล และแหล่งแสงไว้แล้ว
+
+\begin{example}{ชั่งกระจุกดาราจักร}{ประยุกต์}
+กระจุกดาราจักรหนึ่งดัดแสงเป็นวงรัศมี 30 พิลิปดา ($1.45\times10^{-4}$ เรเดียน) โดย $D=1{,}500\unit{Mpc}=4.63\times10^{25}\unit{m}$ มวลข้างในวงเป็นเท่าไร
+\[
+M=\frac{(1.45\times10^{-4})^2(3.00\times10^8)^2}{4(6.67\times10^{-11})}(4.63\times10^{25})=3.3\times10^{44}\unit{kg}
+\]
+เท่ากับดวงอาทิตย์ $1.7\times10^{14}$ ดวง
+
+\sense แสงของดาวในกระจุกขนาดนี้รวมแล้วอธิบายมวลได้เพียงไม่กี่เปอร์เซ็นต์ แก๊สร้อนที่เห็นด้วยเอกซเรย์เพิ่มได้อีกราวหนึ่งในสิบ ที่เหลือมองไม่เห็น
+\end{example}
+
+หลักฐานที่ชัดที่สุดมาจากอุบัติเหตุ กระจุกกระสุน (Bullet Cluster) คือกระจุกดาราจักรสองกลุ่มที่พุ่งทะลุกัน แก๊สซึ่งเป็นสสารธรรมดาส่วนใหญ่ชนกันแล้วค้างอยู่ตรงกลาง แต่แสงที่เลี้ยวบอกว่ามวลส่วนใหญ่เลยไปอยู่สองข้าง มวลที่ไม่ชนกับอะไรเลยแยกตัวออกจากสสารธรรมดาให้เห็น ถ้าแค่แก้สูตรแรงโน้มถ่วงโดยไม่มีสสารมืด ภาพนี้อธิบายยาก
+
+\section{สมการที่บอกอนาคต}
+
+ปี 1922 อเล็กซานเดอร์ ฟรีดมันน์ (Alexander Friedmann) แก้สมการของไอน์สไตน์สำหรับเอกภพทั้งก้อน สำหรับที่ว่างแบน ได้
+\begin{equation}
+\frac{H(z)}{H_0}=\sqrt{\Omega_m(1+z)^3+\Omega_\Lambda}\label{eq:fried}
+\end{equation}
+พจน์แรกคือสสาร ย้อนอดีตไป เอกภพเล็กลงทุกด้าน ความหนาแน่นจึงโตตามกำลังสาม พจน์ที่สองคือ $\Omega_\Lambda$ ของที่ความหนาแน่นไม่เปลี่ยนแม้ที่ว่างยืด ตัวอักษร $\Lambda$ คือค่าคงที่ที่ไอน์สไตน์เคยใส่ไว้แล้วถอดออก
+
+สมการนี้ทำนายทั้งระยะ อายุ และอนาคต ใส่ส่วนผสมต่างกัน ได้เอกภพคนละแบบ
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.92\linewidth,height=2.6in,axis lines=left,xlabel={เวลานับจากวันนี้ (พันล้านปี)},ylabel={ขนาด (วันนี้เท่ากับ 1)},xmin=-15,xmax=25,ymin=0,ymax=3,label style={font=\small},tick label style={font=\small},clip=true]
+\addplot[mpLight,line width=2pt] table[x=t,y=a]{figures/fate-lam.dat};
+\addplot[mpBlue,line width=1.5pt] table[x=t,y=a]{figures/fate-open.dat};
+\addplot[mpGray,line width=1.5pt,dashed] table[x=t,y=a]{figures/fate-flat.dat};
+\addplot[mpRed,line width=1.5pt] table[x=t,y=a]{figures/fate-big.dat};
+\fill[mpInk] (axis cs:0,1) circle[radius=2.2pt];
+\node[font=\small,anchor=east,mpLight!80!black] at (axis cs:13.2,2.55){มี $\Lambda$};
+\node[font=\small,anchor=west,mpBlue] at (axis cs:17.8,1.72){ไม่มี $\Lambda$};
+\node[font=\small,anchor=west,mpRed] at (axis cs:8,.72){สสารมากเกิน};
+\node[font=\small,anchor=north west] at (axis cs:.2,.96){วันนี้};
+\end{axis}
+\end{tikzpicture}
+\caption[ขนาดของเอกภพสี่แบบตามเวลา]{ทุกเส้นขยายด้วยอัตราเดียวกันในวันนี้ ต่างกันที่อดีตและอนาคต เส้นประคือสสารเท่าค่าวิกฤตพอดี เส้นแดงคือสี่เท่าของค่าวิกฤต}
+\label{fig:fates}
+\end{figure}
+
+\begin{example}{การเร่งเริ่มเมื่อไร}{วิเคราะห์}
+การขยายเปลี่ยนจากช้าลงเป็นเร็วขึ้นเมื่อความหนาแน่นสสารลดเหลือสองเท่าของ $\Lambda$ (พิสูจน์ท้ายบท) ใช้ $\Omega_m=0.315$ และ $\Omega_\Lambda=0.685$
+
+\lead{ตั้งเงื่อนไข} $0.315(1+z)^3=2(0.685)$
+
+\lead{แก้หา $z$} $1+z=(4.35)^{1/3}=1.63$ หรือ $z=0.63$
+
+\sense ตรงกับราว 6,100 ล้านปีก่อน ก่อนโลกเกิดไม่นานนักในมาตราของเอกภพ ซูเปอร์โนวาที่จะเห็นการเปลี่ยนนี้จึงต้องไกลกว่า $z=0.6$ ซึ่งเพิ่งวัดกันได้ในทศวรรษ 1990
+\end{example}
+
+\section{จางกว่าที่ควร}
+
+ทศวรรษ 1990 สองทีมแข่งกันวัดว่าเอกภพกำลังช้าลงเท่าไร โดยใช้ซูเปอร์โนวาชนิด Ia ถ้าการขยายกำลังช้าลง ซูเปอร์โนวาไกลควรอยู่ใกล้กว่าที่กฎเส้นตรงบอก จึงควรสว่างกว่า ปี 1998 ทั้งสองทีมพบว่ามันจางกว่า คือไกลกว่า แม้เทียบกับเอกภพที่ว่างเปล่าซึ่งไม่มีอะไรมาดึงให้ช้าลงเลย
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.92\linewidth,height=2.3in,axis lines=left,xmode=log,xlabel={เรดชิฟต์ $z$},ylabel={จางกว่าเอกภพว่าง (แมกนิจูด)},xmin=.012,xmax=2.4,ymin=-.55,ymax=.35,xtick={.02,.05,.1,.2,.5,1,2},xticklabels={0.02,0.05,0.1,0.2,0.5,1,2},ytick={-.4,-.2,0,.2},label style={font=\small},tick label style={font=\small},legend style={draw=none,fill=none,font=\small,at={(0.02,0.02)},anchor=south west},legend cell align=left]
+\addplot[mpLight,line width=1.8pt] table[x=z,y=c]{figures/worlds-lines.dat}; \addlegendentry{มี $\Lambda$ (สสาร 0.35)}
+\addplot[mpBlue,line width=1.5pt] table[x=z,y=b]{figures/worlds-lines.dat}; \addlegendentry{สสาร 0.3 ไม่มี $\Lambda$}
+\addplot[mpRed,line width=1.5pt] table[x=z,y=a]{figures/worlds-lines.dat}; \addlegendentry{สสารเท่าค่าวิกฤต}
+\addplot[mpGray,dashed,line width=1pt,domain=.012:2.4]{0};
+\addplot[only marks,mark=*,mark size=1.6pt,mpInk,error bars/.cd,y dir=both,y explicit] table[x=z,y=y,y error=e]{figures/worlds.dat};
+\end{axis}
+\end{tikzpicture}
+\caption[ซูเปอร์โนวาจริงเทียบกับเอกภพสามแบบ]{จุดคือค่าเฉลี่ยจากการวัด 1,580 ครั้งของชุด Pantheon+ อยู่เหนือเส้นประแปลว่าไกลกว่าในเอกภพว่าง มีแต่เส้นที่มี $\Lambda$ ที่โค้งขึ้นไปหาข้อมูล}
+\label{fig:worlds}
+\end{figure}
+
+\clearpage
+\begin{tryit}{ให้ข้อมูลเลือกเอกภพ}
+\texttt{H} คือสมการฟรีดมันน์ที่ยอมให้ที่ว่างโค้งได้ด้วย ไฟล์เต็มชื่อ \mbox{\texttt{ch27-worlds.ipynb}}
+
+\lstinputlisting[firstline=5,lastline=13]{../code/ch27-worlds.py}
+
+ผลลัพธ์ที่ได้ (\texttt{miss} คือค่าผิดกำลังสองรวม)
+\lstinputlisting[language={}]{../code/output/ch27-worlds.txt}
+
+\textbf{ลองเปลี่ยนแล้วสังเกต} ลองสสาร 0.3 กับ $\Lambda$ 0.9 แล้วดูว่าซูเปอร์โนวายอมรับที่ว่างโค้งได้แค่ไหน
+\end{tryit}
+
+ค่าผิดที่ต่างกันเกิน 10 ถือว่าหนักแน่นแล้ว เอกภพที่มีแต่สสารแพ้ไปกว่า 600 ที่สสาร 0.3 เท่ากัน ใส่ $\Lambda$ เข้าไปแล้วค่าผิดลดจาก 817 เหลือ 688
+
+ดูช่องอายุด้วย เอกภพที่สสารเท่าค่าวิกฤตมีอายุแค่ 9.3 พันล้านปี แต่ดาวแก่ที่สุดในทางช้างเผือกอายุราว 12 ถึง 13 พันล้านปี นี่เป็นเบาะแสว่ามีบางอย่างขาดไป ก่อนมีใครวัดซูเปอร์โนวา
+
+\subsection{พลังงานมืดคืออะไร}
+
+คำตอบตรง~ๆ คือไม่รู้ แบบที่ง่ายที่สุดคือ $\Lambda$ เป็นพลังงานของที่ว่างเอง ยืดที่ว่างออกก็ได้พลังงานเพิ่มตามปริมาตร ทฤษฎีควอนตัมบอกว่าที่ว่างควรมีพลังงานจริง แต่ประมาณออกมาได้มากเกินไปราว $10^{120}$ เท่า เป็นการทำนายที่ผิดมากที่สุดครั้งหนึ่งของฟิสิกส์
+
+\section{อีกแสนล้านปี}
+
+ถ้าพลังงานมืดเป็น $\Lambda$ จริง การขยายจะเร่งต่อไป สสารเจือจางลงเรื่อย~ๆ แต่ $\Lambda$ ไม่ลด เอกภพจะโตเป็นสองเท่าทุกราว 12,000 ล้านปี ดาราจักรนอกกลุ่มของเราจะเลื่อนพ้นขอบที่แสงเดินทางถึงได้ทีละแห่ง นักดาราศาสตร์ในอีกหลายแสนล้านปีจะเห็นเพียงดาราจักรเดียวในฟ้ามืด และหาหลักฐานบิกแบงได้ยากมาก
+
+เราเกิดมาในช่วงที่ยังอ่านประวัติเอกภพได้
+
+\section{หรือว่ามันไม่คงที่}\label{sec:w}
+
+ความดันต่อความหนาแน่นของพลังงานมืดเขียนด้วย $w$ ถ้าเป็น $\Lambda$ ต้องได้ $w=-1$ ตลอดเวลา ทางทดสอบที่ดีคือไม้บรรทัดอีกอันที่ไม่ใช่ซูเปอร์โนวา คลื่นเสียงในบทที่ 26 ทิ้งระยะโปรดไว้ในการเรียงตัวของดาราจักรด้วย ยาวราว 480 ล้านปีแสงในมาตราของวันนี้
+
+กล้องสำรวจ DESI วัดไม้บรรทัดนี้จากดาราจักรและควาซาร์กว่า 14 ล้านแห่ง ปี 2025 เมื่อรวมกับแสงแรกและซูเปอร์โนวา พบว่าข้อมูลชอบพลังงานมืดที่กำลังอ่อนลงมากกว่า $\Lambda$ ด้วยระดับ 2.8 ถึง 4.2 ซิกมา ขึ้นกับว่าใช้ซูเปอร์โนวาชุดไหน
+
+ปี 2026 ทีมที่เคยให้ค่าสูงสุดเทียบมาตรฐานกล้องใหม่ แล้วพบว่าเหลือ 3.2 จาก 4.2 และเรียกผลนี้เองว่าเป็นความชอบอย่างอ่อน ซูเปอร์โนวาอีกสองชุดที่แก้แล้วก็ให้ราว 3.2 ถึง 3.4 ยังไม่มีใครตัดสินได้ ขณะที่คุณอ่านอยู่ คำตอบอาจเปลี่ยนไปแล้ว
+
+\input{chapters/ch27-ai}
+
+\begin{misconception}
+\textbf{“สสารมืดกับพลังงานมืดคือเรื่องเดียวกัน”}\\
+สสารมืดดึงเข้าและเกาะกลุ่ม พลังงานมืดกระจายเรียบและทำให้ขยายเร็วขึ้น ชื่อคล้ายกันเพราะเราไม่รู้จักทั้งคู่
+
+\textbf{“เอกภพเร่งขยาย แปลว่า $H$ กำลังเพิ่มขึ้น”}\\
+$H$ ยังลดลงช้า~ๆ ไปหาค่าคงที่ สิ่งที่เพิ่มขึ้นคือความเร็วถอยห่างของดาราจักรแต่ละแห่ง
+
+\textbf{“$\Lambda$ คือความผิดพลาดของไอน์สไตน์”}\\
+ไอน์สไตน์ใส่เพื่อให้เอกภพหยุดนิ่ง ซึ่งผิด แต่พจน์นั้นเองใช้อธิบายข้อมูลวันนี้ได้ดี
+\end{misconception}
+
+\clearpage
+\begin{chapsummary}
+\textbf{คำตอบของคำถามเปิดบท}\\
+ข้อ C ถูก ซูเปอร์โนวาไกลจางกว่าที่ควร การขยายเร่งขึ้นตั้งแต่ราวหกพันล้านปีก่อน เราเรียกสาเหตุว่าพลังงานมืด ซึ่งเป็นแค่ชื่อ ยังไม่ใช่คำอธิบาย
+
+\textbf{แนวคิดหลัก}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item เอกภพแบน และหนาแน่นเฉลี่ยเท่ากับโปรตอนห้าถึงหกตัวต่อลูกบาศก์เมตร
+\item สสารเจือจางเมื่อที่ว่างยืด $\Lambda$ ไม่เจือจาง จึงชนะในที่สุด
+\item 95\% ของเอกภพเป็นสิ่งที่เรารู้จักจากผลของมันเท่านั้น
+\item แบบจำลองที่อิสระกว่าเข้ากับข้อมูลเดิมดีขึ้นเสมอ ต้องสอบด้วยข้อมูลที่ซ่อนไว้
+\end{itemize}
+
+\textbf{สมการที่ต้องใช้เป็น}
+\[
+\rho_c=\frac{3H_0^2}{8\pi G}\qquad \frac{H(z)}{H_0}=\sqrt{\Omega_m(1+z)^3+\Omega_\Lambda}
+\]
+
+\textbf{ถามตัวเองก่อนปิดบท}\\
+ทุกตัวเลขในบทนี้ผ่านการคำนวณที่สมมติว่าเราเข้าใจซูเปอร์โนวาดี ถ้าไม่จริงล่ะ
+\end{chapsummary}
+
+\section*{แบบฝึกหัดบทที่ 27}
+\noindent ให้ $\Omega_m=0.315$ และ $\Omega_\Lambda=0.685$ ข้อคี่มีเฉลยละเอียด ข้อคู่มีเฉพาะคำตอบ
+
+\subsection*{ทบทวนแนวคิด}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1pt]
+\item ในกระจุกกระสุน ถ้าสสารมืดชนกันเองได้เหมือนแก๊ส ภาพจะต่างไปอย่างไร
+\item ทำไมพลังงานมืดจึงแทบไม่มีผลในสี่นาทีแรกของเอกภพ
+\end{enumerate}
+
+\subsection*{ฝึกคำนวณ}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1pt,start=3]
+\item ใช้สมการ (\ref{eq:fried}) หาอัตราการขยายที่ $z=1$ เป็นกี่เท่าของวันนี้ ถ้า $H_0=67.4$ จะเป็นเท่าไร
+\item สสารกับ $\Lambda$ มีความหนาแน่นเท่ากันที่ $z$ เท่าไร
+\item เมื่อเอกภพโตเป็นสองเท่าของวันนี้ สสารจะเหลือกี่เปอร์เซ็นต์ของพลังงานทั้งหมด
+\item วงแหวนแสงของกระจุกหนึ่งกว้างเป็นสองเท่าของตัวอย่างโดย $D$ เท่าเดิม มวลเป็นกี่เท่า
+\item ในอนาคตไกลที่มีแต่ $\Lambda$ อัตราการขยายจะคงที่ที่ $H=H_0\sqrt{\Omega_\Lambda}$ ขนาดโตแบบ $e^{Ht}$ ใช้ $1/H_0=14.5$ พันล้านปี หาเวลาที่ขนาดโตเป็นสองเท่า
+\item ถ้า $\rho_c$ ขึ้นกับ $H_0^2$ ค่า $H_0$ ที่ต่างกัน 9\% ในบทที่ 25 ทำให้ $\rho_c$ ต่างกันกี่เปอร์เซ็นต์
+\end{enumerate}
+
+\subsection*{คิดต่อยอด}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1pt,start=9]
+\item มีคนเสนอว่าซูเปอร์โนวาไกลจางเพราะฝุ่นสีเทา ไม่ใช่เพราะการเร่ง คุณจะใช้ข้อมูลอะไรแยกสองคำอธิบายนี้
+\item ในผลของ \texttt{ch27-learn-freedom} โครงข่ายผิดน้อยที่สุดเมื่อเห็นข้อมูลครบ ทำไมเราจึงไม่เชื่อมัน
+\end{enumerate}
+
+\clearpage
+\section*{เฉลยแบบฝึกหัด}
+\begin{solutions}
+\textbf{ข้อ 1}\quad สสารมืดจะค้างอยู่ตรงกลางพร้อมแก๊ส มวลที่อ่านจากแสงเลี้ยวก็จะอยู่ตรงกลาง ไม่แยกไปสองข้าง ภาพนี้จึงใช้จำกัดด้วยว่าสสารมืดชนกันเองได้แรงแค่ไหน
+
+\textbf{ข้อ 2}\quad ตอนนั้นสสารและแสงหนาแน่นกว่าวันนี้มหาศาล ส่วน $\Lambda$ เท่าเดิม จึงเล็กจนตัดทิ้งได้
+
+\textbf{ข้อ 3}
+\[
+\frac{H}{H_0}=\sqrt{0.315(2)^3+0.685}=\sqrt{3.205}=1.79
+\]
+ได้ $1.79\times67.4=121\unit{km/s/Mpc}$
+
+\textbf{ข้อ 4}\quad 0.30 หรือราว 3,500 ล้านปีก่อน
+
+\textbf{ข้อ 5}\quad ปริมาตรเพิ่มแปดเท่า สสารลดเหลือ $0.315/8=0.039$
+\[
+\frac{0.039}{0.039+0.685}=5.4\%
+\]
+จากวันนี้ 31.5\%
+
+\textbf{ข้อ 6}\quad 4 เท่า
+
+\textbf{ข้อ 7}
+\[
+t=\frac{\ln2}{H_0\sqrt{0.685}}=\frac{0.693\times14.5}{0.828}=12.1\text{ พันล้านปี}
+\]
+
+\textbf{ข้อ 8}\quad ราว 19\%
+
+\textbf{ข้อ 9}\quad ฝุ่นทำให้จางลงเรื่อย~ๆ ตามระยะ ส่วนเอกภพที่เคยช้าลงก่อนแล้วค่อยเร่งทำนายว่าเลย $z=1$ ไป ซูเปอร์โนวาจะกลับมาสว่างกว่าที่แบบฝุ่นบอก ข้อมูลไกลตรงกับแบบหลัง และไม้บรรทัดของ DESI ไม่ใช้ความสว่างเลย ฝุ่นจึงหลอกมันไม่ได้
+
+\textbf{ข้อ 10}\quad เพราะข้อมูลที่ซ่อนไว้ โดยเฉพาะไม้บรรทัด มันทำนายผิดมากที่สุด
+\end{solutions}
+
+\section*{ที่มาของสมการฟรีดมันน์ (ข้ามได้)}
+
+\lead{ขั้นที่ 1 ลูกบอลที่ขอบทรงกลม} คิดทรงกลมรัศมี $r=ax$ ที่มีความหนาแน่น $\rho$ ดาราจักรมวล $m$ ที่ขอบมีพลังงานรวมคงที่
+\[
+\tfrac12mv^2-\frac{GMm}{r}=E\qquad M=\tfrac43\pi r^3\rho
+\]
+
+\lead{ขั้นที่ 2 แทน $v=Hr$} เมื่อ $E=0$ ซึ่งตรงกับที่ว่างแบน
+\[
+H^2=\frac{8\pi G}{3}\rho
+\]
+แทนค่าวันนี้แล้วย้ายข้างได้สมการ (\ref{eq:rhoc}) สัมพัทธภาพทั่วไปให้รูปเดียวกัน โดย $\rho$ รวมพลังงานทุกชนิด
+
+\lead{ขั้นที่ 3 แยกส่วนผสม} สสารเจือจางตามปริมาตร $\rho_m\propto(1+z)^3$ ส่วน $\Lambda$ คงที่ หารด้วยค่าวันนี้ได้สมการ (\ref{eq:fried})
+
+\lead{ขั้นที่ 4 เมื่อไรเริ่มเร่ง} เขียนความเร็วของ $a$ เป็น
+\[
+\left(\frac{da}{dt}\right)^2=H_0^2\left(\frac{\Omega_m}{a}+\Omega_\Lambda a^2\right)
+\]
+ความเร็วต่ำสุดเมื่ออนุพันธ์ของวงเล็บเทียบกับ $a$ เป็นศูนย์ คือ $-\Omega_m/a^2+2\Omega_\Lambda a=0$ หรือ $\Omega_m/a^3=2\Omega_\Lambda$ ตามที่ใช้ในตัวอย่าง
+
+\section*{เอกสารอ้างอิง}
+\begin{refs}
+Abdul Karim, M., et al. (DESI Collaboration). (2025). DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints. \textit{Physical Review D, 112}(8), 083515. https://doi.org/10.1103/tr6y-kpc6
+
+Brout, D., et al. (2022). The Pantheon+ analysis: Cosmological constraints. \textit{The Astrophysical Journal, 938}(2), 110. https://doi.org/10.3847/1538-4357/ac8e04
+
+Clowe, D., et al. (2006). A direct empirical proof of the existence of dark matter. \textit{The Astrophysical Journal, 648}(2), L109--L113. https://doi.org/10.1086/508162
+
+Friedman, A. (1922). Über die Krümmung des Raumes. \textit{Zeitschrift für Physik, 10}(1), 377--386. https://doi.org/10.1007/BF01332580
+
+Hoyt, T. J., et al. (2026). Union3.1: Reducing systematics in supernova cosmology with self-consistent measurements of host galaxy properties for 2000 Type Ia supernovae. \textit{The Astrophysical Journal, 1012}, 151. https://doi.org/10.3847/1538-4357/aeb099
+
+Perlmutter, S., et al. (1999). Measurements of $\Omega$ and $\Lambda$ from 42 high-redshift supernovae. \textit{The Astrophysical Journal, 517}(2), 565--586. https://doi.org/10.1086/307221
+
+Planck Collaboration. (2020). Planck 2018 results. VI. Cosmological parameters. \textit{Astronomy \& Astrophysics, 641}, A6. https://doi.org/10.1051/0004-6361/201833910
+
+Popovic, B., et al. (2026). The Dark Energy Survey Supernova Program: A reanalysis of cosmology results and evidence for evolving dark energy with an updated Type Ia supernova calibration. \textit{Monthly Notices of the Royal Astronomical Society}. https://doi.org/10.1093/mnras/stag632
+
+Riess, A. G., et al. (1998). Observational evidence from supernovae for an accelerating universe and a cosmological constant. \textit{The Astronomical Journal, 116}(3), 1009--1038. https://doi.org/10.1086/300499
+
+Rubin, V. C., \& Ford, W. K. (1970). Rotation of the Andromeda Nebula from a spectroscopic survey of emission regions. \textit{The Astrophysical Journal, 159}, 379--403. https://doi.org/10.1086/150317
+\end{refs}

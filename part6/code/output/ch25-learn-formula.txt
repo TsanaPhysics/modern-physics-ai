@@ -1,0 +1,7 @@
+22176 formulas tried
+size   miss seen   miss unseen   distance = scale times
+   1       1.366         7.688   z
+   4       0.462         4.627   (exp(z)-1)
+   5       0.452         0.586   ((2+z)*z)
+   6       0.440         0.535   (log((2+z))*z)
+   7       0.434         0.514   ((2+exp(sqrt(z)))*z)

@@ -1,0 +1,142 @@
+% ===== ปก =====
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\begin{tikzpicture}[x=1in,y=1in]
+  \useasboundingbox (0,0) rectangle (6,9);\clip (0,0) rectangle (6,9);
+  \shade[top color=mpNight!70!black,bottom color=mpBlue!80] (0,0) rectangle (6,9);
+  \pgfmathsetseed{11}
+  \foreach \i in {1,...,130}{\pgfmathsetmacro\sx{rnd*6}\pgfmathsetmacro\sy{1.9+rnd*7}\pgfmathsetmacro\sr{0.004+rnd*0.009}\fill[white,opacity=0.6] (\sx,\sy) circle[radius=\sr];}
+  % ซูเปอร์โนวา 1,580 การวัดจากชุด Pantheon+
+  \begin{axis}[at={(.55in,1.05in)},anchor=south west,width=4.9in,height=4.1in,scale only axis,hide axis,xmode=log,xmin=.0095,xmax=2.6,ymin=32.3,ymax=47,enlargelimits=false]
+  \addplot[only marks,mark=*,mark size=1.15pt,mark options={draw=mpLight!30!white,fill=mpLight!30!white}] table[x=z,y=mu]{figures/cover.dat};
+  \end{axis}
+\end{tikzpicture}}}
+{\raggedleft\color{white}\thaifont
+\vspace*{0.05in}
+{\fontsize{34}{44}\selectfont\bfseries ฟิสิกส์ยุคใหม่\par}
+{\fontsize{25}{36}\selectfont\bfseries กับปัญญาประดิษฐ์\par}
+\vspace{8pt}
+{\fontsize{15}{22}\selectfont เรียนเอกภพด้วย Python และการเรียนรู้เชิงลึก\par}
+\vspace{8pt}
+{\fontsize{17}{24}\selectfont\bfseries\color{mpLight!75!white} ภาค 6 เอกภพ\par}
+\vspace*{\fill}
+{\fontsize{17}{24}\selectfont\bfseries ชีวะ ทัศนา\par}
+\vspace{3pt}{\small ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569\par}}
+\clearpage
+% ===== ข้อมูลหนังสือ =====
+\thispagestyle{empty}
+\vspace*{\fill}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\small\raggedright
+\textbf{ฟิสิกส์ยุคใหม่กับปัญญาประดิษฐ์ ภาค 6 เอกภพ}\\เรียนเอกภพด้วย Python และการเรียนรู้เชิงลึก
+
+ชีวะ ทัศนา\\สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม\\คณะวิทยาศาสตร์และเทคโนโลยี\\มหาวิทยาลัยราชภัฏรำไพพรรณี
+
+ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569
+
+เขียนขึ้นใหม่ โดยใช้บทที่ว่าด้วยจักรวาลวิทยาใน \textit{ฟิสิกส์แผนใหม่และการจำลองด้วย Python ผสานเทคโนโลยีภาพเสมือนจริง AR/XR} (ชีวะ ทัศนา, 2569) เป็นโครงตั้งต้น ปัญญาประดิษฐ์และโค้ดเขียนขึ้นใหม่ ภาพประกอบทั้งหมดวาดขึ้นใหม่สำหรับหนังสือเล่มนี้
+
+\textbf{สัญญาอนุญาต} © 2569 ชีวะ ทัศนา เนื้อหาและภาพใช้สัญญา CC BY-NC 4.0 คือแจกจ่ายและดัดแปลงได้เมื่ออ้างชื่อผู้เขียน และไม่ใช้เพื่อการค้า ส่วนโค้ดใช้สัญญา MIT
+
+\textbf{ไฟล์ประกอบ} {\footnotesize\url{\mediaurl}}
+
+\textbf{ข้อมูลที่ใช้} ซูเปอร์โนวา Pantheon+ (Scolnic et al., 2022) แสงพื้นหลังจาก COBE/FIRAS (NASA LAMBDA) และดาวเทียมพลังก์ (ESA) ไม้บรรทัดของ DESI DR2 (2025) ย่อเฉพาะส่วนที่ต้องใช้ สิทธิ์ในข้อมูลเป็นของแต่ละทีม ผลวิเคราะห์ในหนังสือเป็นของผู้เขียน ไม่ใช่ผลที่ทีมเหล่านั้นรับรอง
+
+\textbf{ภาพปก} ซูเปอร์โนวาจริง 1,580 การวัดจากชุด Pantheon+ แกนนอนคือเรดชิฟต์ แกนตั้งคือระยะ จุดที่เรียงเป็นแนวคือหลักฐานว่าเอกภพขยายตัว
+\par}
+\clearpage
+{\hypersetup{linkcolor=mpInk}
+\tableofcontents
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญภาพ}{\linespread{1.12}\selectfont\listoffigures}
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญตาราง}\listoftables}
+\chapter*{อ่านหนังสือเล่มนี้อย่างไร}
+\addcontentsline{toc}{chapter}{อ่านหนังสือเล่มนี้อย่างไร}
+\markboth{อ่านหนังสือเล่มนี้อย่างไร}{}
+
+ภาคนี้เป็นภาคสุดท้ายของชุด มีสี่บท นับต่อจากภาค 5 ซึ่งจบที่บทที่ 24 บทที่ 25 เริ่มจากสีของดาราจักรที่บอกว่าเอกภพกำลังขยาย บทที่ 26 ย้อนกลับไปสี่นาทีแรก แล้ววัดไข้เอกภพจากแสงที่เก่าที่สุด บทที่ 27 ชั่งเอกภพ พบว่าส่วนใหญ่เป็นของที่เราไม่รู้จัก และถามว่าจะจบอย่างไร ส่วนบทที่ 28 สร้างเอกภพในคอมพิวเตอร์หกหมื่นแห่งเพื่อสอนเครื่อง แล้วดูว่ามันพังเมื่อไร
+
+ความรู้ที่ต้องมีคือพีชคณิต เลขยกกำลัง และลอการิทึมระดับมัธยมปลาย ถ้าไม่ได้อ่านภาคก่อน ขอให้จำสามข้อ ของร้อนเปล่งแสงเป็นเส้นโค้งวัตถุดำที่บอกอุณหภูมิได้ แต่ละธาตุมีเส้นสเปกตรัมประจำตัว และมวลดัดแสงได้ ส่วนที่มาของสมการอยู่ท้ายบทและข้ามได้
+
+ทุกบทเดินตามลำดับเดียวกัน
+
+\begin{itemize}[leftmargin=0.75in,itemsep=2pt]
+\item \textbf{ทายก่อนอ่าน} ให้ตอบจริงก่อนพลิกหน้า การทายผิดแล้วรู้ว่าผิดตรงไหน ช่วยให้จำได้นานกว่าการอ่านผ่าน
+\item \textbf{ตัวอย่าง} มีสามระดับ คือแทนค่า วิเคราะห์ และประยุกต์ ทุกข้อปิดด้วย “สมเหตุผลไหม”
+\item \textbf{เข้าใจผิดบ่อย} รวมจุดที่คนส่วนใหญ่พลาด
+\item \textbf{ลองเอง} เป็นโค้ด Python สั้น~ๆ ถ้าไม่เคยเขียน ให้อ่านภาคผนวกก่อน
+\item \textbf{สรุปหนึ่งหน้า} กลับไปตอบคำถามเปิดบท
+\end{itemize}
+
+\clearpage
+\section*{บันไดปัญญาประดิษฐ์ขั้นที่ 25 ถึง 28}
+
+ทุกขั้นของภาคนี้ถามเรื่องเดียวกัน คือเมื่อออกไปนอกสิ่งที่เคยเห็น เครื่องยังเชื่อได้ไหม ถ้าสนใจเฉพาะฟิสิกส์ ข้ามหัวข้อท้ายบทที่ 25 ถึง 27 ได้
+
+\medskip
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+ขั้น & โจทย์ฟิสิกส์ & แนวคิดของเครื่อง\\
+\midrule
+25 & ระยะกับเรดชิฟต์ & ตอบเป็นสูตรที่คนอ่านได้\\
+26 & ฮีเลียมในสี่นาทีแรก & เรียนแทนโปรแกรมที่ช้า\\
+27 & พลังงานมืดคงที่ไหม & ให้อิสระแค่พอดี\\
+28 & ปริมาณสสารของเอกภพ & เรียนจากโลกจำลอง ใช้ในโลกจริง\\
+\bottomrule
+\end{tabular*}\par}
+
+\medskip
+บทที่ 25, 27 และ 28 ใช้ซูเปอร์โนวาจริง บทที่ 26 ใช้สเปกตรัมจริงของแสงพื้นหลัง ส่วนโปรแกรมฮีเลียมและเอกภพจำลองเป็นแบบย่อ ใช้สาธิตวิธีการ ตัวเลขที่ได้ใกล้กับงานวิจัย แต่ไม่ควรใช้อ้างแทนงานวิจัย
+
+\subsection*{อ่านเพื่อสอบหรืออ่านเพื่อไปต่อ}
+
+ถ้าใช้ประกอบรายวิชาฟิสิกส์ยุคใหม่ที่มีเวลาจำกัด ให้อ่านบทที่ 25 ถึง 27 โดยข้ามหัวข้อปัญญาประดิษฐ์และที่มาของสูตร บทที่ 28 เหมาะกับงานกลุ่มหรือโครงงาน
+
+\clearpage
+\section*{ไฟล์ประกอบและวิธีเปิด}
+
+กล่องลองเองทุกกล่องมีสมุดโค้ด (ไฟล์ .ipynb) แจกพร้อมหนังสือในโฟลเดอร์ \texttt{notebooks} มีคำอธิบายกับโค้ดอยู่ด้วยกัน เปิดใช้ได้โดยไม่ต้องติดตั้งโปรแกรม
+
+\begin{enumerate}[leftmargin=0.75in,itemsep=2pt]
+\item เปิดเว็บ colab.research.google.com แล้วลงชื่อเข้าใช้ด้วยบัญชี Google
+\item เลือกอัปโหลด แล้วเลือกไฟล์ที่ต้องการ
+\item กดปุ่มเล่นหน้าช่องโค้ดจากบนลงล่าง
+\end{enumerate}
+\ifx\mediaurl\empty\else\begin{center}\onecode{\mediaurl}{ดาวน์โหลดไฟล์ประกอบทุกบท}\end{center}\fi
+
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+บท & ไฟล์ & เรื่อง\\
+\midrule
+25 & \texttt{ch25-hubble.ipynb} & วัดการขยายด้วยข้อมูลจริง\\
+25 & \texttt{ch25-learn-formula.ipynb} & สองหมื่นสูตร\\
+26 & \texttt{ch26-firas.ipynb} & วัดไข้เอกภพ\\
+26 & \texttt{ch26-learn-helium.ipynb} & ถามหกสิบครั้ง ตอบได้ล้านครั้ง\\
+27 & \texttt{ch27-worlds.ipynb} & ให้ข้อมูลเลือกเอกภพ\\
+27 & \texttt{ch27-learn-freedom.ipynb} & สอบด้วยข้อมูลที่ซ่อนไว้\\
+28 & \texttt{ch28-simulate.ipynb} & เรียนจากเอกภพจำลอง\\
+28 & \texttt{ch28-mismatch.ipynb} & ฝึกในโลกสะอาด ใช้ในโลกจริง\\
+\bottomrule
+\end{tabular*}\par}
+
+\clearpage
+\section*{สัญลักษณ์ที่ใช้ตลอดภาค 6}
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.59\linewidth}l@{}}
+\toprule
+สัญลักษณ์ & ความหมาย & พบครั้งแรก\\
+\midrule
+$z$ & เรดชิฟต์ แสงยืดออก $1+z$ เท่า & บทที่ 25\\
+$\mu$ & มอดูลัสระยะทาง หน่วยแมกนิจูด & บทที่ 25\\
+$d$ & ระยะ มักใช้หน่วย Mpc & บทที่ 25\\
+$H,\ H_0$ & อัตราการขยาย และค่าวันนี้ & บทที่ 25\\
+$a$ & ตัวประกอบขนาด วันนี้เท่ากับ 1 & บทที่ 25\\
+$T_0$ & อุณหภูมิของแสงพื้นหลังวันนี้ $2.725\unit{K}$ & บทที่ 26\\
+$n/p$ & จำนวนนิวตรอนต่อโปรตอน & บทที่ 26\\
+$Y$ & ส่วนของมวลที่เป็นฮีเลียม & บทที่ 26\\
+$\rho_c$ & ความหนาแน่นวิกฤต & บทที่ 27\\
+$\Omega_m,\ \Omega_\Lambda$ & สัดส่วนของสสารและของ $\Lambda$ ในวันนี้ & บทที่ 27\\
+$w$ & ความดันต่อความหนาแน่นของพลังงานมืด & บทที่ 27\\
+\bottomrule
+\end{tabular*}\par}
+
+\noindent หนึ่งเมกะพาร์เซก (Mpc) เท่ากับ 3.26 ล้านปีแสง หรือ $3.09\times10^{22}\unit{m}$ ส่วน $H_0=70\unit{km/s/Mpc}$ เท่ากับ $2.27\times10^{-18}$ ต่อวินาที และ $1/H_0$ เท่ากับ 14.0 พันล้านปี แมกนิจูดคือหน่วยความสว่างแบบลอการิทึม ยิ่งมากยิ่งจาง ต่างกัน 5 คือต่างกัน 100 เท่า
