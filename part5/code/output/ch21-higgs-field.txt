@@ -1,0 +1,10 @@
+start       end
++0.000      +0.0 GeV
++0.001    +246.0 GeV
+-0.001    -246.0 GeV
+
+particle  grip on field   mass = grip*246/1.414
+electron     2.94e-06      0.0005114 GeV
+muon         6.07e-04         0.1056 GeV
+bottom       2.41e-02          4.192 GeV
+top          9.92e-01          172.6 GeV

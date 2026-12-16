@@ -1,0 +1,18 @@
+laws found: strong only 3 | all 4 | with neutrino mixing 3
+
+particle    u   d   s   (minus = antiquark)
+Sigma+      2   0   1
+Sigma-      0   2   1
+Xi-         0   1   2
+Omega-      0   0   3
+pi+         1  -1   0
+K+          1   0  -1
+K0          0   1  -1
+
+never used in training        strong   any force
+K+ n > K0 p                  allowed   allowed   
+p p > n K+ Sigma+            allowed   allowed   
+pi- p > n K0                 no        allowed   
+p > e+ pi0                   no        no        
+n > p pi-                    allowed   allowed   
+mu- > e- gamma               no        no        

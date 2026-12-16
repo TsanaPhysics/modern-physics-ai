@@ -1,0 +1,6 @@
+from reactor   at 4 MeV   averaged over energy
+     0.0 km        1.00          1.00
+     1.6 km        0.92          0.93
+    52.5 km        0.19          0.33
+   180.0 km        0.25          0.59
+  5000.0 km        0.36          0.57

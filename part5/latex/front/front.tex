@@ -1,0 +1,144 @@
+% ===== ปก =====
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\begin{tikzpicture}[x=1in,y=1in]
+  \useasboundingbox (0,0) rectangle (6,9);\clip (0,0) rectangle (6,9);
+  \shade[top color=mpNight!70!black,bottom color=mpBlue!80] (0,0) rectangle (6,9);
+  \pgfmathsetseed{11}
+  \foreach \i in {1,...,130}{\pgfmathsetmacro\sx{rnd*6}\pgfmathsetmacro\sy{1.9+rnd*7}\pgfmathsetmacro\sr{0.004+rnd*0.009}\fill[white,opacity=0.6] (\sx,\sy) circle[radius=\sr];}
+  % มวลคงตัวของคู่มิวออนจากข้อมูลจริงของ CMS
+  \begin{axis}[at={(.55in,0in)},anchor=south west,width=4.9in,height=4.65in,scale only axis,hide axis,xmode=log,ymode=log,xmin=.4,xmax=112,ymin=.35,ymax=9000,enlargelimits=false]
+  \addplot[draw=none,fill=mpLight,fill opacity=.13] table[x=m,y=n]{figures/dimuon.dat} \closedcycle;
+  \addplot[mpLight,line width=1.7pt,line join=round] table[x=m,y=n]{figures/dimuon.dat};
+  \end{axis}
+\end{tikzpicture}}}
+{\raggedleft\color{white}\thaifont
+\vspace*{0.05in}
+{\fontsize{34}{44}\selectfont\bfseries ฟิสิกส์ยุคใหม่\par}
+{\fontsize{25}{36}\selectfont\bfseries กับปัญญาประดิษฐ์\par}
+\vspace{8pt}
+{\fontsize{15}{22}\selectfont เรียนอนุภาคด้วย Python และการเรียนรู้เชิงลึก\par}
+\vspace{8pt}
+{\fontsize{17}{24}\selectfont\bfseries\color{mpLight!75!white} ภาค 5 อนุภาคมูลฐาน\par}
+\vspace*{\fill}
+{\fontsize{17}{24}\selectfont\bfseries ชีวะ ทัศนา\par}
+\vspace{3pt}{\small ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569\par}}
+\clearpage
+% ===== ข้อมูลหนังสือ =====
+\thispagestyle{empty}
+\vspace*{\fill}
+{\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\small\raggedright
+\textbf{ฟิสิกส์ยุคใหม่กับปัญญาประดิษฐ์ ภาค 5 อนุภาคมูลฐาน}\\เรียนอนุภาคด้วย Python และการเรียนรู้เชิงลึก
+
+ชีวะ ทัศนา\\สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม\\คณะวิทยาศาสตร์และเทคโนโลยี\\มหาวิทยาลัยราชภัฏรำไพพรรณี
+
+ฉบับร่างเพื่อตรวจทาน ธันวาคม 2569
+
+เขียนขึ้นใหม่ โดยใช้บทที่ว่าด้วยอนุภาคมูลฐานใน \textit{ฟิสิกส์แผนใหม่และการจำลองด้วย Python ผสานเทคโนโลยีภาพเสมือนจริง AR/XR} (ชีวะ ทัศนา, 2569) เป็นโครงตั้งต้น ปัญญาประดิษฐ์และโค้ดเขียนขึ้นใหม่ ภาพประกอบทั้งหมดวาดขึ้นใหม่สำหรับหนังสือเล่มนี้
+
+\textbf{สัญญาอนุญาต} © 2569 ชีวะ ทัศนา เนื้อหาและภาพใช้สัญญา CC BY-NC 4.0 คือแจกจ่ายและดัดแปลงได้เมื่ออ้างชื่อผู้เขียน และไม่ใช้เพื่อการค้า ส่วนโค้ดใช้สัญญา MIT
+
+\textbf{ไฟล์ประกอบ} {\footnotesize\url{\mediaurl}}
+
+\textbf{ข้อมูลจากเซิร์น} ใช้ข้อมูลเปิดของการทดลอง CMS และ ATLAS ซึ่งเซิร์นเผยแพร่แบบ CC0 ผลวิเคราะห์ในหนังสือเป็นของผู้เขียน ไม่ใช่ผลที่ทั้งสองทีมรับรอง
+
+\textbf{ภาพปก} มวลของคู่มิวออนหนึ่งแสนคู่ที่เครื่อง CMS จับได้จริง ยอดแต่ละยอดคืออนุภาคหนึ่งชนิด ยอดขวาสุดคือ $Z$
+\par}
+\clearpage
+{\hypersetup{linkcolor=mpInk}
+\tableofcontents
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญภาพ}{\linespread{1.12}\selectfont\listoffigures}
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{สารบัญตาราง}\listoftables}
+\chapter*{อ่านหนังสือเล่มนี้อย่างไร}
+\addcontentsline{toc}{chapter}{อ่านหนังสือเล่มนี้อย่างไร}
+\markboth{อ่านหนังสือเล่มนี้อย่างไร}{}
+
+ภาคนี้มีห้าบท นับต่อจากภาค 4 ซึ่งจบที่บทที่ 19 บทที่ 20 เริ่มจากอนุภาคหลายร้อยชนิดที่ไม่มีใครสั่ง แล้วพบว่าประกอบจากควาร์กไม่กี่แบบ บทที่ 21 ว่าด้วยแรงและที่มาของมวล บทที่ 22 เข้าไปในเครื่องชนอนุภาคและชั่งอนุภาคจากข้อมูลจริง บทที่ 23 ตามนิวทริโนที่หายไป แล้วดูว่าอะไรที่เรายังไม่รู้ ส่วนบทที่ 24 ให้เครื่องค้นหาของใหม่เอง แล้วจับให้ได้ว่ามันโกหกเมื่อไร
+
+ความรู้ที่ต้องมีคือพีชคณิต เลขยกกำลัง และตรีโกณมิติระดับมัธยมปลาย ถ้าไม่ได้อ่านภาคก่อน ขอให้จำสี่ข้อ มวลกับพลังงานแลกกันได้ตาม $E=mc^2$ แรงและแสงมาเป็นก้อนได้ ยิ่งช่วงเวลาสั้น พลังงานยิ่งไม่แน่นอน และอนุภาคเดินทางแบบคลื่น ส่วนที่มาของสมการอยู่ท้ายบทและข้ามได้
+
+ทุกบทเดินตามลำดับเดียวกัน
+
+\begin{itemize}[leftmargin=0.75in,itemsep=2pt]
+\item \textbf{ทายก่อนอ่าน} ให้ตอบจริงก่อนพลิกหน้า การทายผิดแล้วรู้ว่าผิดตรงไหน ช่วยให้จำได้นานกว่าการอ่านผ่าน
+\item \textbf{ตัวอย่าง} มีสามระดับ คือแทนค่า วิเคราะห์ และประยุกต์ ทุกข้อปิดด้วย “สมเหตุผลไหม”
+\item \textbf{เข้าใจผิดบ่อย} รวมจุดที่คนส่วนใหญ่พลาด
+\item \textbf{ลองเอง} เป็นโค้ด Python สั้น ๆ ถ้าไม่เคยเขียน ให้อ่านภาคผนวกก่อน
+\item \textbf{สรุปหนึ่งหน้า} กลับไปตอบคำถามเปิดบท
+\end{itemize}
+
+\clearpage
+\section*{บันไดปัญญาประดิษฐ์ขั้นที่ 20 ถึง 24}
+
+ทุกขั้นของภาคนี้ถามเรื่องเดียวกัน คือเราควรบอกอะไรเครื่อง และห้ามบอกอะไร ถ้าสนใจเฉพาะฟิสิกส์ ข้ามหัวข้อท้ายบทที่ 20 ถึง 23 ได้ บทที่ 24 อ่านได้หลังจบบทที่ 22
+
+\medskip
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+ขั้น & โจทย์ฟิสิกส์ & แนวคิดของเครื่อง\\
+\midrule
+20 & หากฎอนุรักษ์ & หาสิ่งที่ไม่เคยเปลี่ยนจากรายการเหตุการณ์\\
+21 & ทำนายการชน & ใส่ความสมมาตรก่อนฝึก\\
+22 & คัดฮิกส์ & เลือกเกณฑ์เมื่อสัญญาณหายาก\\
+23 & หามุมผสมของนิวทริโน & ตอบเป็นการกระจาย ไม่ใช่เลขเดียว\\
+24 & ค้นหาอนุภาคใหม่ & ฝึกโดยไม่มีฉลาก และลองกับที่ว่าง\\
+\bottomrule
+\end{tabular*}\par}
+
+\medskip
+กล่องลองเองของบทที่ 22 และทั้งบทที่ 24 ใช้ข้อมูลการชนจริงจากการทดลอง CMS เครื่องคัดฮิกส์ในบทที่ 22 ใช้ข้อมูลที่ทีม ATLAS จำลองไว้ บทที่ 20 ใช้รายการปฏิกิริยาที่พบจริง ส่วนบทที่ 21 และ 23 สร้างข้อมูลจากทฤษฎีที่รู้แล้ว จึงใช้สาธิตวิธีการ ไม่ใช่หลักฐานของทฤษฎี
+
+\clearpage
+\section*{ไฟล์ประกอบและวิธีเปิด}
+
+กล่องลองเองทุกกล่องมีสมุดโค้ด (ไฟล์ .ipynb) แจกพร้อมหนังสือในโฟลเดอร์ \texttt{notebooks} มีคำอธิบายกับโค้ดอยู่ด้วยกัน เปิดใช้ได้โดยไม่ต้องติดตั้งโปรแกรม
+
+\begin{enumerate}[leftmargin=0.75in,itemsep=2pt]
+\item เปิดเว็บ colab.research.google.com แล้วลงชื่อเข้าใช้ด้วยบัญชี Google
+\item เลือกอัปโหลด แล้วเลือกไฟล์ที่ต้องการ
+\item กดปุ่มเล่นหน้าช่องโค้ดจากบนลงล่าง
+\end{enumerate}
+\ifx\mediaurl\empty\else\begin{center}\onecode{\mediaurl}{ดาวน์โหลดไฟล์ประกอบทุกบท}\end{center}\fi
+
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+บท & ไฟล์ & เรื่อง\\
+\midrule
+20 & \texttt{ch20-quarks.ipynb} & นับแบบที่ประกอบได้\\
+20 & \texttt{ch20-learn-laws.ipynb} & เครื่องที่อ่านรายการปฏิกิริยา\\
+21 & \texttt{ch21-higgs-field.ipynb} & กลิ้งลงจากยอด\\
+21 & \texttt{ch21-learn-symmetry.ipynb} & ดิบกับไม่แปรเปลี่ยน\\
+22 & \texttt{ch22-mass.ipynb} & ชั่งอนุภาคจากข้อมูลจริง\\
+22 & \texttt{ch22-learn-higgs.ipynb} & เลื่อนเกณฑ์หาฮิกส์\\
+23 & \texttt{ch23-oscillate.ipynb} & เดินออกห่างจากเครื่องปฏิกรณ์\\
+23 & \texttt{ch23-learn-angle.ipynb} & หนึ่งตัวเลขหรือเก้าสิบช่อง\\
+24 & \texttt{ch24-scan.ipynb} & เครื่องล่ายอด\\
+24 & \texttt{ch24-no-label.ipynb} & ช่วงที่มีของกับช่วงที่ว่าง\\
+\bottomrule
+\end{tabular*}\par}
+
+\clearpage
+\section*{สัญลักษณ์ที่ใช้ตลอดภาค 5}
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.59\linewidth}l@{}}
+\toprule
+สัญลักษณ์ & ความหมาย & พบครั้งแรก\\
+\midrule
+$S$ & ความแปลก & บทที่ 20\\
+$u,\ d,\ s,\ c,\ b,\ t$ & ควาร์กหกชนิด (ในบทที่ 22 $s$ และ $b$ คือจำนวนสัญญาณและพื้นหลัง) & บทที่ 20\\
+$q$ & ค่าประจำตัวอนุภาคที่เครื่องหา & บทที่ 20\\
+$R$ & ระยะของแรง (ในหัวข้อปัญญาประดิษฐ์ของบทที่ 20 คือตารางปฏิกิริยา) & บทที่ 21\\
+$W,\ Z,\ g,\ \gamma$ & อนุภาคพาแรง & บทที่ 21\\
+$h,\ v$ & ค่าสนามฮิกส์ และค่าที่ก้นหลุม $246\unit{GeV}$ & บทที่ 21\\
+$y$ & แรงเกาะของอนุภาคกับสนามฮิกส์ & บทที่ 21\\
+$s,\ t$ & ปริมาณไม่แปรเปลี่ยนของการชน & บทที่ 21\\
+$M$ & มวลคงตัวของกลุ่มอนุภาค & บทที่ 22\\
+$s/\sqrt b$ & ความเด่นโดยประมาณ หน่วยซิกมา & บทที่ 22\\
+$P$ & โอกาสที่นิวทริโนยังเป็นชนิดเดิม & บทที่ 23\\
+$\theta,\ \Delta m^2$ & มุมผสม และผลต่างของมวลยกกำลังสอง & บทที่ 23\\
+$L,\ E$ & ระยะทาง (km) และพลังงาน (GeV) & บทที่ 23\\
+\bottomrule
+\end{tabular*}\par}
+
+\noindent จิกะอิเล็กตรอนโวลต์ (GeV) คือหน่วยพลังงาน $1\unit{GeV}=1{,}000\unit{MeV}=1.60\times10^{-10}\unit{J}$ มวลจึงเขียนเป็น GeV/$c^2$ โปรตอนหนัก 0.938 ในหน่วยนี้ ส่วน $\hbar c=197\unit{MeV\cdot fm}$ และ $1\unit{fm}=10^{-15}\unit{m}$

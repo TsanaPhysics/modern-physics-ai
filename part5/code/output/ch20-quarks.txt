@@ -1,0 +1,11 @@
+quarks  charge  strangeness  known in 1962
+uuu        +2           0      Delta++
+uud        +1           0      Delta+
+uus        +1          -1      Sigma*+
+udd        +0           0      Delta0
+uds        +0          -1      Sigma*0
+uss        +0          -2      Xi*0
+ddd        -1           0      Delta-
+dds        -1          -1      Sigma*-
+dss        -1          -2      Xi*-
+sss        -1          -3      ??? not seen yet

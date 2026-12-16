@@ -1,0 +1,6 @@
+100000 collisions, the first pair has M = 17.5 GeV
+
+look between      pairs   middle mass   table
+  2.9 to  3.3 GeV   8005       3.09      3.097 J/psi
+  9.2 to  9.7 GeV   4015       9.45      9.460 Upsilon
+ 86.0 to 96.0 GeV   4455      90.86     91.190 Z

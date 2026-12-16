@@ -1,0 +1,289 @@
+\chapteropen{เครื่องชนและฮิกส์}{%
+  \fill[mpNight!50!black] (0,0) rectangle (6,2.2);
+  \foreach \r in {.55,.95,1.35}{\draw[white,opacity=.35,line width=1.4pt] (3,4.35) circle[radius=\r];}
+  \pgfmathsetseed{22}
+  \foreach \i in {1,...,26}{\pgfmathsetmacro\a{rnd*360}\pgfmathsetmacro\b{(rnd-.5)*70}\pgfmathsetmacro\px{3+.95*cos(\a+\b/2)}\pgfmathsetmacro\py{4.35+.95*sin(\a+\b/2)}\pgfmathsetmacro\q{\a+180+\b}\draw[mpBlue!40!white,opacity=.8,line width=1pt] (3,4.35) to[out=\a,in=\q] (\px,\py);}
+  \draw[mpLight,line width=3pt] (3,4.35)--({3+1.75*cos(35)},{4.35+1.75*sin(35)}) (3,4.35)--({3+1.75*cos(200)},{4.35+1.75*sin(200)});
+}{ชั่งของที่หายไป\\ก่อนใครจะทันเห็น\\ได้อย่างไร}
+
+\section*{ทายก่อนอ่าน}
+
+อนุภาคหนัก $91\unit{GeV}/c^2$ อยู่นิ่ง แล้วสลายเป็นมิวออนสองตัว มิวออนแต่ละตัวหนักแค่ $0.106\unit{GeV}/c^2$ มวลที่เหลือไปไหน
+
+\begin{enumerate}[label=\textbf{\Alph*.},leftmargin=0.75in,itemsep=2pt]
+\item หายไป มวลไม่ต้องคงที่
+\item กลายเป็นพลังงานของมิวออน และคำนวณกลับเป็น 91 ได้
+\item กลายเป็นโฟตอนที่มองไม่เห็น
+\end{enumerate}
+
+\subsection*{จบบทนี้แล้วคุณจะทำได้}
+\begin{itemize}[leftmargin=0.75in,itemsep=1pt]
+\item คำนวณมวลคงตัวจากอนุภาคที่วัดได้สองตัว
+\item อ่านชั้นของเครื่องวัดว่าอนุภาคใดทิ้งรอยที่ไหน
+\item อธิบายว่าห้าซิกมาหมายถึงอะไร และไม่ได้หมายถึงอะไร
+\item เลือกเกณฑ์ให้เครื่องตามเป้าหมาย ไม่ใช่ตามความแม่น
+\end{itemize}
+
+\section{ชนเพื่อสร้าง ไม่ใช่เพื่อผ่า}
+
+หลายคนคิดว่าเครื่องชนอนุภาคทุบโปรตอนให้แตกเพื่อดูข้างใน นั่นเป็นแค่ครึ่งเดียว จากบทที่ 4 พลังงานกลายเป็นมวลได้ ชนแรงพอ ของที่ไม่เคยอยู่ในโปรตอนเลยก็เกิดขึ้นใหม่
+
+เครื่อง LHC ที่\mbox{เซิร์น}เป็นวงแหวนยาว 27 กิโลเมตร รอบการเดินเครื่องล่าสุดชนโปรตอนที่พลังงานรวม 13.6 เทระอิเล็กตรอนโวลต์ ราวหมื่นสี่พันเท่าของพลังงานมวลของโปรตอน เครื่องหยุดยาวตั้งแต่กลางปี 2026 เพื่อปรับปรุงให้ชนได้ถี่ขึ้นหลายเท่า มีกำหนดเดินใหม่ปี 2030
+
+\begin{example}{ฮิกส์เกิดกี่ตัว}{แทนค่า}
+โอกาสที่โปรตอนสองตัวชนแล้วได้ฮิกส์ วัดเป็นพื้นที่เป้าได้ 56.8 พิโคบาร์นที่ 13 TeV ช่วงปี 2015 ถึง 2018 เครื่อง ATLAS เก็บข้อมูลไว้ราว 140 ต่อเฟมโตบาร์น จะมีฮิกส์กี่ตัว และสลายเป็นสองโฟตอนกี่ตัวถ้าโอกาสคือ 0.25\%
+
+\lead{จำนวนฮิกส์} หนึ่งพิโคบาร์นคือ 1,000 เฟมโตบาร์น
+\[
+N=(56{,}800\unit{fb})(140\unit{fb^{-1}})=8.0\times10^6
+\]
+
+\lead{สองโฟตอน} $0.0025\times8.0\times10^6=2.0\times10^4$
+
+\sense แปดล้านฟังดูมาก แต่ช่วงเดียวกันมีการชนราวหมื่นล้านล้านครั้ง ฮิกส์หนึ่งตัวต่อการชนกว่าพันล้านครั้ง เครื่องจึงต้องทิ้งเกือบทุกอย่างทันที โดยไม่ทิ้งตัวที่หา
+\end{example}
+
+\section{กล้องที่มีสี่ชั้น}
+
+เครื่องวัดห่อรอบจุดชนเป็นชั้น ๆ แต่ละชั้นออกแบบให้อนุภาคคนละชนิดทิ้งรอย
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1in,y=1in,font=\small]
+\fill[mpBlue!10] (0.35,0) rectangle (1.15,1.75); \fill[mpBlue!28] (1.15,0) rectangle (1.75,1.75);
+\fill[mpBlue!50] (1.75,0) rectangle (2.6,1.75); \fill[mpGray!22] (2.6,0) rectangle (3.75,1.75);
+\foreach \x/\t in {.75/{รอยทาง},1.45/{แคลอริ-\\มิเตอร์\\ไฟฟ้า},2.17/{แคลอริ-\\มิเตอร์\\ฮาดรอน},3.17/{ห้องมิวออน}}{\node[align=center,anchor=north] at (\x,-.04){\t};}
+\foreach \y/\n in {1.55/มิวออน,1.2/อิเล็กตรอน,.87/โฟตอน,.54/โปรตอน,.2/นิวทริโน}{\node[anchor=east] at (.3,\y){\n};}
+\begin{scope}[line width=1.6pt]
+\draw[mpRed,-{Stealth}] (.35,1.55)--(3.75,1.55);
+\draw[mpRed] (.35,1.2)--(1.25,1.2); \foreach \d in {-.1,-.04,.04,.1}{\draw[mpRed,line width=1pt] (1.25,1.2)--(1.6,1.2+\d);}
+\draw[mpRed,dashed] (.35,.87)--(1.25,.87); \foreach \d in {-.1,-.04,.04,.1}{\draw[mpRed,line width=1pt] (1.25,.87)--(1.6,.87+\d);}
+\draw[mpRed] (.35,.54)--(1.95,.54); \foreach \d in {-.12,-.05,.05,.12}{\draw[mpRed,line width=1pt] (1.95,.54)--(2.45,.54+\d);}
+\draw[mpRed,dashed,-{Stealth}] (.35,.2)--(3.75,.2);
+\end{scope}
+\end{tikzpicture}
+\caption[ชั้นของเครื่องวัดและรอยที่อนุภาคทิ้งไว้]{จุดชนอยู่ซ้ายมือ เส้นประคือผ่านไปโดยไม่ทิ้งรอย โฟตอนเผยตัวเมื่อแตกเป็นฝอยในชั้นที่สอง มิวออนทะลุทุกชั้น นิวทริโนไม่ทิ้งอะไรเลย}
+\label{fig:det}
+\end{figure}
+
+ในชั้นรอยทางมีสนามแม่เหล็ก อนุภาคประจุโค้งตามวงกลม ยิ่งโมเมนตัมมากยิ่งโค้งน้อย เราจึงอ่านโมเมนตัมจากความโค้งและอ่านเครื่องหมายประจุจากทิศที่โค้ง นิวทริโนไม่ทิ้งรอย แต่รู้ได้จากบัญชีโมเมนตัมแนวขวางที่ไม่ลงตัว
+
+\section{มวลคงตัว}
+
+อนุภาคหนักตายก่อนถึงเครื่องวัดชั้นแรก แต่ลูกของมันหอบพลังงานและโมเมนตัมทั้งหมดไป พลังงานรวม $E$ กับโมเมนตัมรวม $\vec p$ ของลูกเท่ากับของแม่ ใช้ความสัมพันธ์ในบทที่ 4 ได้มวลแม่คืนมา
+\begin{equation}
+Mc^2=\sqrt{(E_1+E_2)^2-|\vec p_1+\vec p_2|^2c^2}\label{eq:inv}
+\end{equation}
+เรียกว่า \textbf{มวลคงตัว} (invariant mass) เพราะทุกคนคำนวณได้เท่ากันไม่ว่าแม่จะวิ่งเร็วแค่ไหน ถ้าลูกเบามากเมื่อเทียบกับพลังงาน จะเหลือแค่พลังงานกับมุมระหว่างกัน
+\begin{equation}
+Mc^2\approx\sqrt{2E_1E_2(1-\cos\theta)}\label{eq:inv2}
+\end{equation}
+
+\begin{example}{ชั่งแม่จากโฟตอนสองตัว}{แทนค่า}
+โฟตอนพลังงาน 70.0 และ 60.0 GeV พุ่งออกทำมุมกัน $150^\circ$ ถ้ามาจากแม่ตัวเดียวกัน แม่หนักเท่าไร
+\[
+Mc^2=\sqrt{2(70.0)(60.0)(1-\cos150^\circ)}=125\unit{GeV}
+\]
+
+\sense ตรงกับมวลฮิกส์ แต่คู่เดียวยังบอกอะไรไม่ได้ โฟตอนสองตัวที่ไม่เกี่ยวกันก็ให้ 125 โดยบังเอิญได้ ต้องเก็บหลายคู่แล้วดูว่ากองอยู่ที่เดียวกันไหม
+\end{example}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.97\linewidth,height=2.65in,axis lines=left,xmode=log,ymode=log,xlabel={มวลคงตัวของคู่มิวออน (GeV/$c^2$)},ylabel={จำนวนคู่},xmin=.45,xmax=180,ymin=1,ymax=20000,xtick={1,3,10,30,100},xticklabels={1,3,10,30,100},label style={font=\small},tick label style={font=\small},clip=false]
+\addplot[mpBlue,const plot mark mid,line width=1.1pt,unbounded coords=jump,restrict expr to domain={\thisrow{m}}{.47:175}] table[x=m,y=n]{figures/dimuon.dat};
+\node[font=\small,anchor=south] at (axis cs:.8,230){$\omega,\rho$}; \node[font=\small,anchor=south] at (axis cs:1.1,330){$\phi$};
+\node[font=\small,anchor=south] at (axis cs:2.9,4400){$J/\psi$}; \node[font=\small,anchor=south west] at (axis cs:3.55,280){$\psi(2S)$};
+\node[font=\small,anchor=south] at (axis cs:9.7,1900){$\Upsilon$}; \node[font=\small,anchor=south] at (axis cs:91,1500){$Z$};
+\end{axis}
+\end{tikzpicture}
+\caption[มวลของคู่มิวออนหนึ่งแสนคู่จาก CMS]{คู่มิวออนจริงหนึ่งแสนคู่จากการทดลอง CMS ปี 2011 ทุกยอดคือการค้นพบหนึ่งครั้งในประวัติศาสตร์ รูปเดียวกันอยู่บนปก}
+\label{fig:dimuon}
+\end{figure}
+
+ภาพที่ \ref{fig:dimuon} คือการค้นพบยี่สิบกว่าปีในกราฟเดียว ปี 1974 สองทีมพบเจไซ ($J/\psi$) พร้อมกัน มันคือชาร์มกับปฏิชาร์ม ทำให้คนเชื่อว่าควาร์กมีจริง ปี 1977 พบอุปซิลอน ($\Upsilon$) จากคู่มิวออนแบบนี้ นั่นคือควาร์กบอตทอม ปี 1983 \mbox{เซิร์น}พบ $Z$
+
+\begin{tryit}{ชั่งอนุภาคจากข้อมูลจริง}
+\mbox{เซิร์น}เปิดข้อมูลชุดนี้ให้ใช้เพื่อการศึกษา เราย่อให้เหลือแต่ตัวเลขที่ต้องใช้ ไฟล์เต็มชื่อ \mbox{\texttt{ch22-mass.ipynb}}
+
+\lstinputlisting[firstline=8,lastline=9]{../code/ch22-mass.py}
+
+ผลลัพธ์ที่ได้ (หน่วย GeV/$c^2$)
+\lstinputlisting[language={}]{../code/output/ch22-mass.txt}
+
+\textbf{ลองเปลี่ยนแล้วสังเกต} เพิ่มช่วง 3.6 ถึง 3.8 ในรายการ จะพบอนุภาคที่หนักกว่าเจไซเล็กน้อย
+\end{tryit}
+
+สมการเดียวกับข้อมูลหนึ่งแสนแถว ได้มวลสามตัวถูกต้องภายในครึ่งเปอร์เซ็นต์ ค่าของ $Z$ ต่ำกว่าตารางเล็กน้อย สาเหตุหนึ่งคือมิวออนบางตัวปล่อยโฟตอนออกไปก่อนถูกวัด
+
+\subsection{ยอดกว้างเพราะอะไร}
+
+ยอดกว้างได้จากสองเหตุ เครื่องวัดไม่คมพอ กับธรรมชาติของอนุภาคเอง ของที่อายุสั้นมีพลังงานไม่แน่นอน ตามหลักในบทที่ 8 ความกว้าง $\Gamma$ กับอายุเฉลี่ย $\tau$ ผูกกันด้วย $\Gamma\tau=\hbar$ ตัว $Z$ กว้าง 2.50 GeV จึงอยู่ได้ราว $2.6\times10^{-25}$ วินาที แม้แสงก็ยังเดินทางไม่พ้นโปรตอนหนึ่งตัว
+
+\section{เมื่อไรจึงพูดว่าพบ}
+
+วันที่ 4 กรกฎาคม 2012 ทีม ATLAS และ CMS ประกาศว่าพบอนุภาคใหม่แถว 125 GeV/$c^2$ แต่ละทีมมีหลักฐานระดับห้าซิกมาและไม่ได้เห็นตัวเลขของกันก่อน ปีถัดมาอ็องแกลร์ (François Englert) และฮิกส์ได้รางวัลโนเบล ค่าเฉลี่ยล่าสุดของมวลคือ $125.13\pm0.11$
+
+ถ้ามีแต่พื้นหลังเฉลี่ย $b$ ครั้ง ความบังเอิญทำให้นับได้ต่างไปราว $\sqrt b$ ส่วนที่เกินมา $s$ จึงต้องเทียบกับค่านี้
+\begin{equation}
+\text{ความเด่น}\approx\frac{s}{\sqrt b}\label{eq:sb}
+\end{equation}
+เรียกหน่วยว่า \textbf{ซิกมา} สามซิกมาหมายถึงพื้นหลังล้วนให้ผลสูงขนาดนี้ได้ราวหนึ่งใน 740 ห้าซิกมาคือหนึ่งใน 3.5 ล้าน วงการนี้ใช้สามเรียกว่าหลักฐาน ใช้ห้าเรียกว่าการค้นพบ
+
+\begin{example}{ต้องเดินเครื่องอีกนานแค่ไหน}{วิเคราะห์}
+เก็บข้อมูลหนึ่งปีได้ความเด่น 3.3 ซิกมา ต้องเก็บทั้งหมดกี่ปีจึงถึง 5
+
+\lead{หลักคิด} ข้อมูล $n$ เท่าให้ $s$ และ $b$ เพิ่ม $n$ เท่าทั้งคู่
+\[
+\frac{ns}{\sqrt{nb}}=\sqrt n\,\frac s{\sqrt b}
+\]
+
+\lead{คำนวณ} $\sqrt n=5/3.3$ ได้ $n=2.3$ ปี
+
+\sense ความเด่นโตช้า อยากได้สองเท่าต้องรอสี่เท่า ถ้าเครื่องเรียนรู้คัดพื้นหลังออกได้ดีขึ้น ก็ประหยัดเวลาได้เป็นปี
+\end{example}
+
+ห้าซิกมาไม่ได้แปลว่ามีโอกาสผิดหนึ่งใน 3.5 ล้าน มันตอบแค่คำถามว่า \textbf{ถ้าไม่มีอะไรใหม่} จะเห็นแบบนี้ยากแค่ไหน มันไม่ครอบคลุมสายไฟหลวมหรือสูตรพื้นหลังที่ผิด นั่นคือเหตุผลที่ต้องมีสองทีม
+
+หลังพบแล้วงานเพิ่งเริ่ม ต้องตรวจว่ามันจับกับอนุภาคต่าง ๆ แรงตามมวลจริงไหมตามสมการ (\ref{eq:yukawa}) จนถึงวันนี้ยังตรงกับแบบจำลองมาตรฐาน ภายในความคลาดเคลื่อนของการวัด
+
+\input{chapters/ch22-ai}
+
+\begin{misconception}
+\textbf{“เครื่องวัดถ่ายภาพฮิกส์ได้”}\\
+ไม่มีใครเห็นฮิกส์ เห็นแต่ลูกของมัน และบอกไม่ได้ว่าคู่ใดมาจากฮิกส์ รู้แค่ว่ามีคู่เกินมาที่มวลนั้น
+
+\textbf{“มวลรวมของลูกต้องเท่ากับมวลแม่”}\\
+มวลคงตัวของทั้งระบบเท่ากับแม่ แต่ผลบวกมวลของลูกทีละตัวน้อยกว่าได้มาก
+
+\textbf{“ห้าซิกมาแปลว่าแน่นอน”}\\
+ใช้ได้กับความบังเอิญเท่านั้น ความผิดพลาดของคนไม่มีซิกมา
+\end{misconception}
+
+\clearpage
+\begin{chapsummary}
+\textbf{คำตอบของคำถามเปิดบท}\\
+ข้อ B ถูก เราชั่งของที่หายไปแล้วจากพลังงานกับโมเมนตัมที่ลูกหอบมา สมการเดียวกันใช้ได้ตั้งแต่เจไซถึงฮิกส์
+
+\textbf{แนวคิดหลัก}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item ชนแรงพอ พลังงานกลายเป็นอนุภาคใหม่ที่ไม่เคยอยู่ในโปรตอน
+\item มวลคงตัวเท่ากันสำหรับทุกผู้สังเกต อนุภาคจริงจึงเป็นยอดในกราฟ
+\item ความเด่นโตตามรากที่สองของข้อมูล
+\item เกณฑ์ที่ดีขึ้นกับว่าจะเอาไปทำอะไร และรู้พื้นหลังดีแค่ไหน
+\end{itemize}
+
+\textbf{สมการที่ต้องใช้เป็น}
+\[
+Mc^2\approx\sqrt{2E_1E_2(1-\cos\theta)}\qquad \text{ความเด่น}\approx\frac s{\sqrt b}
+\]
+
+\textbf{ถามตัวเองก่อนปิดบท}\\
+ถ้าฮิกส์ให้มวลแก่อิเล็กตรอนได้ ทำไมนิวทริโนจึงเบากว่าอิเล็กตรอนเป็นล้านเท่า
+\end{chapsummary}
+
+\section*{แบบฝึกหัดบทที่ 22}
+\noindent ให้ $\hbar=6.58\times10^{-25}\unit{GeV\cdot s}$ ข้อคี่มีเฉลยละเอียด ข้อคู่มีเฉพาะคำตอบ
+
+\subsection*{ทบทวนแนวคิด}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1pt]
+\item อนุภาคตัวหนึ่งไม่ทิ้งรอยในชั้นรอยทาง แต่ทิ้งพลังงานทั้งหมดในแคลอริมิเตอร์ไฟฟ้า คืออะไร แล้วถ้าทิ้งในแคลอริมิเตอร์ฮาดรอนแทน อาจเป็นอะไร
+\item ทำไมเครื่อง LHC ต้องใช้สนามแม่เหล็กแรงมากเพื่อให้โปรตอนวิ่งเป็นวง
+\end{enumerate}
+
+\subsection*{ฝึกคำนวณ}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1pt,start=3]
+\item มิวออนสองตัวพลังงาน 50.0 และ 40.0 GeV ทำมุมกัน $170^\circ$ จงหามวลคงตัวและบอกว่าน่าจะมาจากอะไร
+\item โฟตอนสองตัวพลังงานเท่ากัน $E$ พุ่งตรงข้ามกัน มวลคงตัวเท่ากับเท่าไร
+\item ท็อปมีความกว้าง 1.42 GeV มันอยู่ได้นานเท่าไร เทียบกับเวลาราว $10^{-23}$ วินาทีที่ควาร์กใช้จับกันเป็นฮาดรอน
+\item ในช่วงมวลหนึ่งมีพื้นหลังเฉลี่ย 400 ครั้ง นับได้ 480 ครั้ง ความเด่นเท่าไร
+\item โปรตอนพลังงาน 6,800 GeV สองตัวชนประสานงา กับโปรตอน 6,800 GeV ชนโปรตอนที่อยู่นิ่ง มวลสูงสุดที่สร้างได้ต่างกันกี่เท่า
+\item จากผลของ \texttt{ch22-learn-higgs} ที่เกณฑ์ 0.9 ต้องมีข้อมูลกี่เท่าจึงถึงห้าซิกมา ถ้ารู้พื้นหลังแม่น
+\end{enumerate}
+
+\subsection*{คิดต่อยอด}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=1pt,start=9]
+\item ถ้ารู้พื้นหลังแค่บวกลบ 5\% ความเด่นคือ $s/\sqrt{b+(0.05b)^2}$ เมื่อข้อมูลมากขึ้นไปเรื่อย ๆ ความเด่นจะโตไม่หยุดไหม
+\item โรงพยาบาลใช้เครื่องคัดกรองโรคที่พบหนึ่งในพันคน บริษัทบอกว่าแม่น 99.9\% คุณจะถามอะไรต่อ
+\end{enumerate}
+
+\clearpage
+\section*{เฉลยแบบฝึกหัด}
+\begin{solutions}
+\textbf{ข้อ 1}\quad ไม่มีรอยทางแปลว่าไม่มีประจุ ทิ้งหมดในชั้นไฟฟ้าคือโฟตอน ทิ้งในชั้นฮาดรอนคือฮาดรอนที่เป็นกลาง เช่น นิวตรอน
+
+\textbf{ข้อ 2}\quad โมเมนตัมสูงโค้งยาก และวงแหวนมีรัศมีจำกัด
+
+\textbf{ข้อ 3}
+\[
+Mc^2=\sqrt{2(50.0)(40.0)(1-\cos170^\circ)}=89.1\unit{GeV}
+\]
+อยู่ในยอดของ $Z$ ซึ่งกว้าง 2.5 แต่คู่เดียวยืนยันไม่ได้
+
+\textbf{ข้อ 4}\quad $2E$ (หารด้วย $c^2$)
+
+\textbf{ข้อ 5}
+\[
+\tau=\frac{6.58\times10^{-25}}{1.42}=4.6\times10^{-25}\unit{s}
+\]
+สั้นกว่าเวลาจับตัวราวยี่สิบเท่า ท็อปจึงสลายก่อนได้เป็นฮาดรอน เป็นควาร์กเดียวที่เราได้เห็นแทบเปลือย
+
+\textbf{ข้อ 6}\quad 4 ซิกมา
+
+\textbf{ข้อ 7}\quad ประสานงาโมเมนตัมรวมเป็นศูนย์ ใช้ได้หมด $2\times6{,}800=13{,}600\unit{GeV}$ เป้านิ่งมีโมเมนตัมติดไปด้วย ใช้สมการ (\ref{eq:inv}) กับ $E_1=6{,}800$ และ $E_2=m_pc^2=0.938$
+\[
+Mc^2\approx\sqrt{2E_1m_pc^2}=\sqrt{2(6{,}800)(0.938)}=113\unit{GeV}
+\]
+ต่างกันราว 120 เท่า ชนเป้านิ่งสร้างฮิกส์ที่ 125 ไม่ได้ด้วยซ้ำ
+
+\textbf{ข้อ 8}\quad ราว 2.7 เท่า
+
+\textbf{ข้อ 9}\quad ไม่ เมื่อ $b$ ใหญ่ พจน์ $(0.05b)^2$ ชนะ ความเด่นเข้าหา
+\[
+\frac{s}{0.05\,b}
+\]
+ซึ่งไม่ขึ้นกับจำนวนข้อมูล ถ้า $s/b$ คือ 4\% จะตันที่ 0.8 ซิกมาตลอดไป ต้องวัดพื้นหลังให้ดีขึ้นหรือคัดให้ $s/b$ สูงขึ้น เก็บข้อมูลเพิ่มอย่างเดียวไม่ช่วย
+
+\textbf{ข้อ 10}\quad ถามว่าพบผู้ป่วยจริงกี่เปอร์เซ็นต์ และในคนที่เครื่องบอกว่าป่วย ป่วยจริงกี่คน เครื่องที่ตอบว่าไม่ป่วยทุกคนก็แม่น 99.9\%
+\end{solutions}
+
+\section*{ที่มาของสูตรมวลคงตัว (ข้ามได้)}
+
+\lead{ขั้นที่ 1 ลูกเบามาก} มวลลูกเล็กเมื่อเทียบกับพลังงาน จึงใช้ $|\vec p_1|c\approx E_1$ และ $|\vec p_2|c\approx E_2$
+
+\lead{ขั้นที่ 2 บวกโมเมนตัมแบบเวกเตอร์}
+\[
+|\vec p_1+\vec p_2|^2c^2=E_1^2+E_2^2+2E_1E_2\cos\theta
+\]
+
+\lead{ขั้นที่ 3 ลบออกจากพลังงานรวม}
+\[
+(E_1+E_2)^2-\left(E_1^2+E_2^2+2E_1E_2\cos\theta\right)=2E_1E_2(1-\cos\theta)
+\]
+ถ้าสองตัวพุ่งไปทางเดียวกัน ($\theta=0$) มวลเป็นศูนย์ ถ้าพุ่งตรงข้ามกัน มวลมากที่สุด
+
+\section*{เอกสารอ้างอิง}
+\begin{refs}
+Aad, G., et al. (ATLAS Collaboration). (2012). Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC. \textit{Physics Letters B, 716}(1), 1--29. https://doi.org/10.1016/j.physletb.2012.08.020
+
+Adam-Bourdarios, C., et al. (2015). The Higgs machine learning challenge. \textit{Journal of Physics: Conference Series, 664}, 072015. https://doi.org/10.1088/1742-6596/664/7/072015
+
+Arnison, G., et al. (1983). Experimental observation of lepton pairs of invariant mass around 95 GeV/c$^2$ at the CERN SPS collider. \textit{Physics Letters B, 126}(5), 398--410. https://doi.org/10.1016/0370-2693(83)90188-0
+
+ATLAS Collaboration. (2014). \textit{Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014}. CERN Open Data Portal. https://doi.org/10.7483/OPENDATA.ATLAS.ZBP2.M5T8
+
+Aubert, J. J., et al. (1974). Experimental observation of a heavy particle $J$. \textit{Physical Review Letters, 33}(23), 1404--1406. https://doi.org/10.1103/PhysRevLett.33.1404
+
+Augustin, J.-E., et al. (1974). Discovery of a narrow resonance in $e^+e^-$ annihilation. \textit{Physical Review Letters, 33}(23), 1406--1408. https://doi.org/10.1103/PhysRevLett.33.1406
+
+Chatrchyan, S., et al. (CMS Collaboration). (2012). Observation of a new boson at a mass of 125 GeV with the CMS experiment at the LHC. \textit{Physics Letters B, 716}(1), 30--61. https://doi.org/10.1016/j.physletb.2012.08.021
+
+Guest, D., Cranmer, K., \& Whiteson, D. (2018). Deep learning and its application to LHC physics. \textit{Annual Review of Nuclear and Particle Science, 68}, 161--181. https://doi.org/10.1146/annurev-nucl-101917-021019
+
+Herb, S. W., et al. (1977). Observation of a dimuon resonance at 9.5 GeV in 400-GeV proton-nucleus collisions. \textit{Physical Review Letters, 39}(5), 252--255. https://doi.org/10.1103/PhysRevLett.39.252
+
+McCauley, T. (2017). \textit{Datasets derived from the Run2011A SingleElectron, SingleMu, DoubleElectron, and DoubleMu primary datasets} [ข้อมูลจากการทดลอง CMS]. CERN Open Data Portal. https://opendata.cern.ch/record/545
+
+Takahashi, F., et al. (Particle Data Group). (2026). Review of particle physics. \textit{International Journal of Modern Physics A, 41}, 2630011. https://pdg.lbl.gov
+\end{refs}

@@ -1,0 +1,5 @@
+true angle 33.6, one-number answer 45.6
+
+chance that the angle is   below 45   above 45
+reactor                        50%        50%
+reactor + Sun                 100%         0%
